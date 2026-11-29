@@ -39,7 +39,7 @@ export default function ServiceSculpture() {
     const element = track.current;
     const figure = scene.current;
     if (!element || !figure) return;
-    const mobile = window.matchMedia("(max-width: 767px) and (min-height: 600px) and (prefers-reduced-motion: no-preference)");
+    const mobile = window.matchMedia("(max-width: 767px)");
     let frame = 0;
     let near = false;
     let lastStage: number | null | undefined;
@@ -50,7 +50,11 @@ export default function ServiceSculpture() {
       if (figure.contains(document.activeElement) && document.activeElement?.matches(":focus-visible")) return;
       const bounds = element.getBoundingClientRect();
       const travel = bounds.height - figure.getBoundingClientRect().height;
-      const next = travel > 0 ? sculptureStage((84 - bounds.top) / travel) : null;
+      // Short landscape screens scroll normally instead of pinning a panel taller than the viewport.
+      const progress = travel > 1
+        ? (84 - bounds.top) / travel
+        : (window.innerHeight - bounds.top) / (window.innerHeight + bounds.height);
+      const next = sculptureStage(progress);
       // A tap or Escape remains effective until scrolling reaches another stage.
       if (next !== lastStage) { lastStage = next; setActive(next); }
     };

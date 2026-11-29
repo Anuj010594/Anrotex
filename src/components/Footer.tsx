@@ -136,7 +136,7 @@ const Footer = () => (
         </div>
       </div>
 
-      <div className="footer-wordmark" aria-hidden="true">Anrotex<span>↗</span></div>
+      <div className="footer-wordmark" aria-hidden="true">Anrotex<ArrowUpRight weight="light" /></div>
       <nav aria-label="Policies" className="flex flex-wrap items-center gap-x-6 gap-y-3 pt-7 text-xs text-brand-stone">
         <Link to="/privacy-policy" className="underline underline-offset-2 hover:text-brand-off-white">Privacy policy</Link>
         <Link to="/terms-of-use" className="underline underline-offset-2 hover:text-brand-off-white">Website terms</Link>
