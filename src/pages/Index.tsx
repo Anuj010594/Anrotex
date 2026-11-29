@@ -8,7 +8,7 @@ import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import SEO from "@/components/SEO";
 import StartingProjects from "@/components/StartingProjects";
-import CloudOperationsCard from "@/components/CloudOperationsCard";
+import EngineeringStatement from "@/components/EngineeringStatement";
 
 const Index = () => (
   <>
@@ -22,8 +22,8 @@ const Index = () => (
     <main id="main-content" tabIndex={-1}>
       <Hero />
       <Services />
-      <CloudOperationsCard source="homepage" />
       <CaseStudies />
+      <EngineeringStatement />
       <StartingProjects />
       <Process />
       <Team />

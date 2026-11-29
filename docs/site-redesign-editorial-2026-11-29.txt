@@ -1,0 +1,47 @@
+Anrotex editorial redesign — 29 November 2026
+
+Status: local review on main. Production has not been changed.
+Revises the unpublished 08aad20 design using the user's chosen direction:
+Light editorial, with dark project visuals.
+
+Design references read:
+https://github.com/elayadesign/ai-design-skills/blob/main/skills/landing-page-design/SKILL.md
+https://github.com/elayadesign/redesign-skill/blob/main/skills/redesign-existing-projects/SKILL.md
+
+Implementation:
+- Manrope, neutral surfaces, sage accents and a single Phosphor icon family.
+- Floating navigation and a full-height mobile menu with focus containment,
+  Escape dismissal, focus restoration and body-scroll restoration.
+- New homepage composition with an interactive, animated Lambda release diagram,
+  open service rows, visible case-study detail and clear engagement pricing.
+- Revised process, team, footer and service-offer layouts.
+- Shared styles for the service, project, About, guide, policy and enquiry pages.
+- One-time scroll reveals and pointer feedback; pause control and OS reduced-motion support.
+- Manrope served locally as a 24,436-byte WOFF2 with its OFL license.
+- Existing page paths, metadata, structured data, downloads and enquiry handling retained.
+- No new client claims, stock imagery, fake dashboards or generated photographs added.
+
+Checks:
+- Production build and 27-page prerender completed.
+- SEO checker passed all 27 public pages, hosting routes and missing-page responses.
+- Application/API TypeScript checks and scoped ESLint passed.
+- All 18 existing tests passed (analytics, lead delivery, lead security, error boundary).
+- All 27 public routes plus the 404 page rendered at 320px with one H1 each,
+  no document-level horizontal overflow and no page-load fallback.
+- Desktop/mobile visual review of homepage, Services, article, project visual and enquiry page.
+- Review/Release/Recover controls update their selected state and explanation.
+- Mobile menu Escape and route change restore scrolling; Escape restores toggle focus.
+- Motion toggle disables animation/cursor. In-view reveal elements become visible.
+- Services offer details expand; AWS enquiry link selects AWS Infrastructure Review.
+- No enquiry was submitted. No social post, deployment or branch-protection change made.
+- Browser checks used the local preview; no new errors in the production-preview routes.
+  Earlier stale development-server icon-cache errors were resolved by restarting Vite.
+
+Local preview:
+http://127.0.0.1:8098/?analytics=off
+
+Visual evidence and narrow-screen route checks:
+docs/analytics/2026-11-29/redesign-editorial/
+
+Not included: unrelated marketing/linkedin/2026-10-12/guide-distribution.md edits
+or unrelated private/untracked research and marketing records.

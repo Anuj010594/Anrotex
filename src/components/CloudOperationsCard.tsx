@@ -1,4 +1,4 @@
-import { ArrowUpRight, GitBranch, Database, Braces, Check } from "lucide-react";
+import { ArrowUpRightIcon as ArrowUpRight, GitBranchIcon as GitBranch, DatabaseIcon as Database, BracketsCurlyIcon as Braces, CheckIcon as Check } from "@phosphor-icons/react";
 import TrackedLink from "./TrackedLink";
 
 export default function CloudOperationsCard({ source }: { source: string }) {

@@ -1,83 +1,14 @@
-import {
-  Activity,
-  ArrowUpRight,
-  Blocks,
-  Boxes,
-  CloudCog,
-  GitBranch,
-  ShieldCheck,
-} from "lucide-react";
+import { ArrowUpRightIcon } from "@phosphor-icons/react";
 import TrackedLink from "./TrackedLink";
-
 const services = [
-  {
-    icon: CloudCog,
-    title: "Cloud cost optimization",
-    description:
-      "Find waste, right-size workloads, and put practical controls around AWS spend without trading away performance.",
-    link: "/aws-cost-optimization",
-    linkText: "Explore cost optimization",
-  },
-  {
-    icon: GitBranch,
-    title: "CI/CD & platform engineering",
-    description:
-      "Turn slow, fragile releases into automated delivery pipelines your team can trust.",
-    link: "/ci-cd-automation",
-    linkText: "Explore CI/CD automation",
-  },
-  {
-    icon: Boxes,
-    title: "Kubernetes reliability",
-    description:
-      "Build production-grade clusters with resilient scaling, safer releases, and clear operational ownership.",
-    link: "/kubernetes-scaling",
-    linkText: "Explore Kubernetes scaling",
-  },
-  {
-    icon: Activity,
-    title: "Observability & incident readiness",
-    description:
-      "Make failures visible sooner with useful telemetry, actionable alerts, and response playbooks.",
-    link: "/devops-consulting",
-    linkText: "Explore DevOps consulting",
-  },
-  {
-    icon: Blocks,
-    title: "Infrastructure as Code",
-    description:
-      "Set up AWS environments with Terraform, clear access controls, tested configuration and a handover your team can use.",
-    link: "/terraform-aws",
-    linkText: "Explore Terraform AWS setup",
-  },
-  {
-    icon: ShieldCheck,
-    title: "Secure cloud architecture",
-    description:
-      "Strengthen access, secrets, network boundaries, and auditability across your delivery lifecycle.",
-    link: "/devops-consulting",
-    linkText: "Discuss your architecture",
-  },
+  { title: "Spend less on the right things.", name: "AWS cost optimization", description: "Find the waste worth fixing. Understand cost, performance and risk before changing your infrastructure.", link: "/aws-cost-optimization" },
+  { title: "Make releases routine.", name: "CI/CD automation", description: "Build a repeatable route from commit to deployment, with checks and a recovery path your team understands.", link: "/ci-cd-automation" },
+  { title: "Build a foundation you can repeat.", name: "Terraform & AWS", description: "Put environments, permissions and networking into code. Leave with a setup your engineers can maintain.", link: "/terraform-aws" },
+  { title: "Keep the application dependable.", name: "Kubernetes & operations", description: "Improve scaling, monitoring and recovery around the way your application actually behaves.", link: "/kubernetes-scaling" },
 ];
-
-const Services = () => (
-  <section id="services" className="services-section">
-    <div className="site-container">
-      <div className="section-heading">
-        <div><p className="section-kicker">01 / Engineering services</p><h2>The infrastructure behind<br />your next stage.</h2></div>
-        <p>From a single release pipeline to the cloud it runs on. Bring us the part your team needs help delivering.</p>
-      </div>
-      <div className="service-list">
-        {services.map((service, index) => <TrackedLink key={service.title} to={service.link} eventName="Service Click" eventSource={`services-card:${service.title}`} className="service-row">
-          <span className="service-index">0{index+1}</span>
-          <service.icon size={26} strokeWidth={1.4} aria-hidden="true" />
-          <h3>{service.title}</h3>
-          <p>{service.description}</p>
-          <span className="service-arrow"><ArrowUpRight size={23} aria-hidden="true" /></span>
-        </TrackedLink>)}
-      </div>
-      <TrackedLink to="/services" eventSource="services-intro" className="text-link">Compare services and starting points <ArrowUpRight size={17} aria-hidden="true" /></TrackedLink>
-    </div>
-  </section>
-);
-export default Services;
+export default function Services() {
+  return <section id="services" className="services-section"><div className="site-container services-layout">
+    <div className="services-intro" data-reveal><p className="section-kicker">What we help you change</p><h2 className="heading-2">Good products need<br />solid foundations.</h2><p className="body-3">Bring us the infrastructure work holding your team back. We will agree a useful first step and build it with you.</p><TrackedLink to="/services" eventSource="services-intro" className="text-link button-sm">Compare all services <ArrowUpRightIcon size={20} aria-hidden="true" /></TrackedLink><TrackedLink to="/solutions" eventName="Service Click" eventSource="homepage-agency" className="agency-note caption-1">Delivering for a client? Explore agency support <ArrowUpRightIcon size={16} aria-hidden="true" /></TrackedLink></div>
+    <div className="service-list">{services.map((service,index)=><TrackedLink key={service.name} to={service.link} eventName="Service Click" eventSource={`services-card:${service.name}`} className="service-row" data-reveal><span className="service-index caption-4">0{index+1}</span><div><p className="service-name caption-2">{service.name}</p><h3 className="heading-5">{service.title}</h3><p className="body-6">{service.description}</p></div><ArrowUpRightIcon size={24} aria-hidden="true" /></TrackedLink>)}</div>
+  </div></section>;
+}

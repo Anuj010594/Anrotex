@@ -1,12 +1,4 @@
-import {
-  ArrowRight,
-  Check,
-  Database,
-  Gauge,
-  GitBranch,
-  Layers3,
-  ShieldCheck,
-} from "lucide-react";
+import { ArrowRightIcon as ArrowRight, CheckIcon as Check, DatabaseIcon as Database, GaugeIcon as Gauge, GitBranchIcon as GitBranch, StackIcon as Layers3, ShieldCheckIcon as ShieldCheck } from "@phosphor-icons/react";
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
 import SEO from "@/components/SEO";

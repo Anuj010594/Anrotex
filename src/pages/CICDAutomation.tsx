@@ -1,4 +1,4 @@
-import { ArrowRight, Check, GitBranch, ShieldCheck } from "lucide-react";
+import { ArrowRightIcon as ArrowRight, CheckIcon as Check, GitBranchIcon as GitBranch, ShieldCheckIcon as ShieldCheck } from "@phosphor-icons/react";
 import { Link } from "react-router-dom";
 import Navbar from "@/components/Navbar";
 import CloudOperationsCard from "@/components/CloudOperationsCard";

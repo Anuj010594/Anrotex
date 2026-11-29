@@ -1,4 +1,4 @@
-import { ArrowRight, Check, Layers } from "lucide-react";
+import { ArrowRightIcon as ArrowRight, CheckIcon as Check, StackIcon as Layers } from "@phosphor-icons/react";
 import { Link } from "react-router-dom";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";

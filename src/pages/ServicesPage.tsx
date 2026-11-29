@@ -5,7 +5,7 @@ import Footer from "@/components/Footer";
 import PageHero from "@/components/PageHero";
 import SEO from "@/components/SEO";
 import TrackedLink from "@/components/TrackedLink";
-import { ArrowRight, CheckCircle2 } from "lucide-react";
+import { ArrowRightIcon as ArrowRight, CheckCircleIcon as CheckCircle2 } from "@phosphor-icons/react";
 import { breadcrumbSchema, projectCatalogSchema } from "@/lib/seo";
 import { STARTING_PROJECTS } from "@/lib/starting-projects";
 
@@ -72,14 +72,17 @@ export default function ServicesPage() {
           <div className="container">
             <h2 id="starting-projects-heading" className="text-3xl font-bold tracking-tight text-brand-navy md:text-4xl">Start with one project.</h2>
             <p className="mt-4 max-w-3xl leading-relaxed text-brand-teal">Choose a focused piece of work with a clear price, scope and handover. Each option is a separate engagement. We confirm fit and agree the scope in writing before work starts.</p>
-            <div className="mt-8 grid items-start gap-6 xl:grid-cols-3">
+            <div className="service-offer-list">
               {STARTING_PROJECTS.map((project) => (
-                <article id={project.focus} key={project.focus} className="offer-card scroll-mt-24 rounded-3xl border border-brand-navy/15 bg-brand-stone/45 p-6 md:p-8">
+                <article id={project.focus} key={project.focus} className="service-offer scroll-mt-24" data-reveal>
+                  <div className="service-offer-intro">
                   <h3 className="text-2xl font-bold tracking-tight text-brand-navy">{project.name}</h3>
                   <p className="mt-5 text-3xl font-bold text-brand-navy">{project.price}<span className="ml-2 text-sm font-normal">one-time fee</span></p>
                   <p className="mt-2 font-semibold text-brand-teal">{project.days} business days after agreed access and inputs</p>
                   <p className="mt-5 leading-relaxed text-brand-teal">{project.scope}</p>
-                  <h4 className="mt-6 font-bold text-brand-navy">What you receive</h4>
+                  </div>
+                  <div className="service-offer-detail">
+                  <h4 className="font-bold text-brand-navy">What you receive</h4>
                   <ul className="mt-3 space-y-3">
                     {project.deliverables.map((deliverable) => (
                       <li key={deliverable} className="flex gap-3 leading-relaxed text-brand-teal"><CheckCircle2 className="mt-1 h-4 w-4 shrink-0" aria-hidden="true" /><span>{deliverable}</span></li>
@@ -99,6 +102,7 @@ export default function ServicesPage() {
                   </TrackedLink>
                   {project.focus === "aws-review" && <TrackedLink to="/aws-review-preview" eventName="Service Click" eventSource="services-aws-preview" className="mt-4 inline-block font-semibold text-brand-navy underline underline-offset-4">Preview the findings and action plan</TrackedLink>}
                   {project.focus === "terraform-foundation" && <TrackedLink to="/terraform-aws" eventName="Service Click" eventSource="services-terraform-details" className="mt-4 inline-block font-semibold text-brand-navy underline underline-offset-4">Explore the Terraform setup and handover</TrackedLink>}
+                  </div>
                 </article>
               ))}
             </div>

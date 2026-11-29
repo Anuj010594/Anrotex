@@ -1,102 +1,11 @@
-import { motion } from "framer-motion";
-import { ArrowRight, CheckCircle2 } from "lucide-react";
-import { Link } from "react-router-dom";
-
 const steps = [
-  {
-    number: "01",
-    title: "Diagnose",
-    description:
-      "We map the bottlenecks, risk, and cost drivers across your current platform.",
-  },
-  {
-    number: "02",
-    title: "Prioritize",
-    description:
-      "You get a focused plan ranked by business impact, effort, and urgency.",
-  },
-  {
-    number: "03",
-    title: "Implement",
-    description:
-      "We work directly with your team to ship measurable improvements in small, safe releases.",
-  },
-  {
-    number: "04",
-    title: "Enable",
-    description:
-      "Your team gets the code, documentation and walkthrough needed to run what we build.",
-  },
+  { title: "Understand the problem", description: "We review your workload, constraints and the outcome your team needs." },
+  { title: "Agree the work", description: "You get a defined scope, deliverables and a practical plan before implementation." },
+  { title: "Build and hand over", description: "We deliver the changes with checks, documentation and a walkthrough for your engineers." },
 ];
-
-const Process = () => (
-  <section className="process-section overflow-hidden bg-brand-navy px-6 py-24 text-brand-off-white md:py-32">
-    <div className="container">
-      <div className="grid gap-14 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
-        <motion.div
-          initial={false}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.55 }}
-        >
-          <span className="text-xs font-bold uppercase tracking-[0.2em] text-brand-mint">
-            A low-friction engagement
-          </span>
-          <h2 className="mt-4 text-4xl font-bold leading-tight tracking-[-0.04em] md:text-6xl">
-            From first conversation to a working handover.
-          </h2>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-brand-stone">
-            You work with the people doing the work. Progress stays visible,
-            decisions stay practical, and every engagement is designed to make
-            your internal team more capable.
-          </p>
-
-          <div className="mt-8 space-y-3 text-sm font-semibold text-brand-mint">
-            {[
-              "Clear scope before implementation",
-              "Weekly progress and decision visibility",
-              "Documentation your team can actually use",
-            ].map((item) => (
-              <p key={item} className="flex items-center gap-3">
-                <CheckCircle2 className="h-5 w-5 text-brand-yellow" />
-                {item}
-              </p>
-            ))}
-          </div>
-
-          <Link
-            to="/contact"
-            className="mt-9 inline-flex items-center gap-2 rounded-full bg-brand-yellow px-7 py-4 font-bold text-brand-navy transition hover:-translate-y-0.5"
-          >
-            Start with a free assessment
-            <ArrowRight className="h-4 w-4" />
-          </Link>
-        </motion.div>
-
-        <div className="grid gap-4 sm:grid-cols-2">
-          {steps.map((step, index) => (
-            <motion.article
-              key={step.number}
-              className="rounded-xl border border-brand-mint/20 bg-brand-off-white/[0.06] p-7"
-              initial={false}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.45, delay: index * 0.08 }}
-            >
-              <div className="mb-10 flex items-center justify-between">
-                <span className="text-sm font-bold text-brand-yellow">{step.number}</span>
-                <span className="h-px w-16 bg-brand-mint/40" />
-              </div>
-              <h3 className="text-2xl font-bold">{step.title}</h3>
-              <p className="mt-3 leading-relaxed text-brand-stone">
-                {step.description}
-              </p>
-            </motion.article>
-          ))}
-        </div>
-      </div>
-    </div>
-  </section>
-);
-
-export default Process;
+export default function Process() {
+  return <section className="process-section"><div className="site-container process-layout">
+    <div data-reveal><p className="section-kicker">How we work</p><h2 className="heading-2">The people on the call<br />do the engineering.</h2><p className="body-3">Direct communication, visible progress and a handover that leaves your team in control.</p></div>
+    <ol className="process-list">{steps.map((step,index)=><li key={step.title} data-reveal><span className="caption-4">0{index+1}</span><div><h3 className="heading-5">{step.title}</h3><p className="body-6">{step.description}</p></div></li>)}</ol>
+  </div></section>;
+}

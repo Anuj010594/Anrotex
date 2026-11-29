@@ -1,4 +1,4 @@
-import { ArrowUpRight, Linkedin } from "lucide-react";
+import { ArrowUpRightIcon as ArrowUpRight, LinkedinLogoIcon as Linkedin } from "@phosphor-icons/react";
 import { Link } from "react-router-dom";
 import TrackedLink from "./TrackedLink";
 import { ANALYTICS_PREFERENCES_EVENT, GA4_CONFIGURED } from "@/lib/analytics";
@@ -23,7 +23,7 @@ const Footer = () => (
   <footer className="site-footer bg-brand-navy px-6 pb-8 pt-20 text-brand-off-white">
     <div className="container">
       <div className="footer-invitation">
-        <div><p className="engineering-label">Your next release starts here</p><h2>Let’s build what’s next.</h2></div>
+        <div><p className="engineering-label">Let’s talk about the work</p><h2>A better foundation<br />for your next release.</h2></div>
         <TrackedLink to="/contact" eventSource="footer-project" className="footer-arrow" aria-label="Discuss your next project"><ArrowUpRight aria-hidden="true" /></TrackedLink>
       </div>
       <div className="grid gap-12 border-b border-brand-mint/20 pb-16 md:grid-cols-2 lg:grid-cols-[1.4fr_0.8fr_0.8fr]">
@@ -59,7 +59,7 @@ const Footer = () => (
             LinkedIn
           </a>
           <p className="mt-5 max-w-md leading-relaxed text-brand-stone">
-            Founder-led cloud, DevOps, and platform engineering for teams that
+            Cloud, DevOps and platform engineering for teams that
             need to ship faster, run reliably, and spend less.
           </p>
           <TrackedLink
@@ -67,7 +67,7 @@ const Footer = () => (
             to="/contact"
             className="mt-7 inline-flex items-center gap-2 font-bold text-brand-yellow"
           >
-            Book a free strategy call
+            Discuss your project
             <ArrowUpRight className="h-4 w-4" />
           </TrackedLink>
         </div>

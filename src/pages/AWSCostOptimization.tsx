@@ -1,18 +1,4 @@
-import {
-  ArrowRight,
-  Check,
-  CircleDollarSign,
-  Clock3,
-  CloudCog,
-  Database,
-  Eye,
-  FileCheck2,
-  Gauge,
-  ListChecks,
-  Network,
-  ShieldCheck,
-  Users,
-} from "lucide-react";
+import { ArrowRightIcon as ArrowRight, CheckIcon as Check, CurrencyDollarIcon as CircleDollarSign, ClockIcon as Clock3, CloudIcon as CloudCog, DatabaseIcon as Database, EyeIcon as Eye, FileTextIcon as FileCheck2, GaugeIcon as Gauge, ListChecksIcon as ListChecks, TreeStructureIcon as Network, ShieldCheckIcon as ShieldCheck, UsersIcon as Users } from "@phosphor-icons/react";
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
 import SEO from "@/components/SEO";

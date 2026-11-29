@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { ArrowDown, Download } from "lucide-react";
+import { ArrowDownIcon as ArrowDown, DownloadSimpleIcon as Download } from "@phosphor-icons/react";
 import InsightArticle from "@/components/InsightArticle";
 import SEO from "@/components/SEO";
 import TrackedLink from "@/components/TrackedLink";

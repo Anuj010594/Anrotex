@@ -1,0 +1,170 @@
+[
+  {
+    "failed": false,
+    "h1": 1,
+    "overflow": false,
+    "path": "/"
+  },
+  {
+    "failed": false,
+    "h1": 1,
+    "overflow": false,
+    "path": "/services/"
+  },
+  {
+    "failed": false,
+    "h1": 1,
+    "overflow": false,
+    "path": "/about/"
+  },
+  {
+    "failed": false,
+    "h1": 1,
+    "overflow": false,
+    "path": "/aws-review-preview/"
+  },
+  {
+    "failed": false,
+    "h1": 1,
+    "overflow": false,
+    "path": "/privacy-policy/"
+  },
+  {
+    "failed": false,
+    "h1": 1,
+    "overflow": false,
+    "path": "/terms-of-use/"
+  },
+  {
+    "failed": false,
+    "h1": 1,
+    "overflow": false,
+    "path": "/downloads-policy/"
+  },
+  {
+    "failed": false,
+    "h1": 1,
+    "overflow": false,
+    "path": "/portfolio/cloud-operations/"
+  },
+  {
+    "failed": false,
+    "h1": 1,
+    "overflow": false,
+    "path": "/blog/aws-lambda-rollback-github-actions/"
+  },
+  {
+    "failed": false,
+    "h1": 1,
+    "overflow": false,
+    "path": "/solutions/"
+  },
+  {
+    "failed": false,
+    "h1": 1,
+    "overflow": false,
+    "path": "/case-studies/"
+  },
+  {
+    "failed": false,
+    "h1": 1,
+    "overflow": false,
+    "path": "/case-studies/fintech-aws-cost-reduction/"
+  },
+  {
+    "failed": false,
+    "h1": 1,
+    "overflow": false,
+    "path": "/contact/"
+  },
+  {
+    "failed": false,
+    "h1": 1,
+    "overflow": false,
+    "path": "/aws-cost-optimization/"
+  },
+  {
+    "failed": false,
+    "h1": 1,
+    "overflow": false,
+    "path": "/kubernetes-scaling/"
+  },
+  {
+    "failed": false,
+    "h1": 1,
+    "overflow": false,
+    "path": "/ci-cd-automation/"
+  },
+  {
+    "failed": false,
+    "h1": 1,
+    "overflow": false,
+    "path": "/devops-consulting/"
+  },
+  {
+    "failed": false,
+    "h1": 1,
+    "overflow": false,
+    "path": "/terraform-aws/"
+  },
+  {
+    "failed": false,
+    "h1": 1,
+    "overflow": false,
+    "path": "/blog/"
+  },
+  {
+    "failed": false,
+    "h1": 1,
+    "overflow": false,
+    "path": "/blog/ecs-fargate-task-keeps-stopping/"
+  },
+  {
+    "failed": false,
+    "h1": 1,
+    "overflow": false,
+    "path": "/blog/ecs-fargate-nat-gateway-vpc-endpoints/"
+  },
+  {
+    "failed": false,
+    "h1": 1,
+    "overflow": false,
+    "path": "/blog/fixed-price-aws-cost-audit/"
+  },
+  {
+    "failed": false,
+    "h1": 1,
+    "overflow": false,
+    "path": "/blog/cluster-autoscaling-limits-quotas/"
+  },
+  {
+    "failed": false,
+    "h1": 1,
+    "overflow": false,
+    "path": "/blog/scheduled-predictive-kubernetes-autoscaling/"
+  },
+  {
+    "failed": false,
+    "h1": 1,
+    "overflow": false,
+    "path": "/blog/reduce-aws-costs/"
+  },
+  {
+    "failed": false,
+    "h1": 1,
+    "overflow": false,
+    "path": "/blog/cicd-best-practices/"
+  },
+  {
+    "failed": false,
+    "h1": 1,
+    "overflow": false,
+    "path": "/blog/kubernetes-scaling-best-practices/"
+  },
+  {
+    "failed": false,
+    "h1": 1,
+    "overflow": false,
+    "path": "/404.html"
+  }
+]

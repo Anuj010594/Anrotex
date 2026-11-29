@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { ArrowRight, CheckCircle2, LockKeyhole, Mail } from "lucide-react";
+import { ArrowRightIcon as ArrowRight, CheckCircleIcon as CheckCircle2, LockKeyIcon as LockKeyhole, EnvelopeIcon as Mail } from "@phosphor-icons/react";
 import { FormEvent, useCallback, useEffect, useRef, useState } from "react";
 import { Link, useLocation, useSearchParams } from "react-router-dom";
 import TurnstileWidget from "@/components/TurnstileWidget";
@@ -168,7 +168,7 @@ const Contact = ({ standalone = false }: { standalone?: boolean }) => {
   };
 
   const fieldClass =
-    "mt-2 w-full rounded-xl border border-brand-navy/15 bg-brand-off-white px-4 py-3.5 text-brand-navy outline-none transition placeholder:text-brand-teal/60 focus:border-brand-teal focus:ring-2 focus:ring-brand-mint";
+    "mt-2 w-full rounded-xl border border-brand-navy/15 bg-brand-off-white px-4 py-3.5 text-brand-navy outline-none transition placeholder:text-brand-teal focus:border-brand-teal focus:ring-2 focus:ring-brand-mint";
 
   return (
     <section id="contact" className={`contact-section scroll-mt-24 bg-brand-mint px-6 ${standalone ? "pb-16 pt-28 md:pb-24 md:pt-36" : "py-24 md:py-32"}`}>

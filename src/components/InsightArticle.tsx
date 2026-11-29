@@ -1,4 +1,4 @@
-import { ArrowRight, Clock3 } from "lucide-react";
+import { ArrowRightIcon as ArrowRight, ClockIcon as Clock3 } from "@phosphor-icons/react";
 import { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import Footer from "@/components/Footer";

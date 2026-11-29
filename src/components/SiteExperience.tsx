@@ -2,10 +2,47 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { MotionConfig } from "framer-motion";
 
 import { MotionPreference } from "@/hooks/use-motion-preference";
+import { useLocation } from "react-router-dom";
 
 export default function SiteExperience({ children }: { children: ReactNode }) {
   const [paused, setPaused] = useState(false);
   const cursor = useRef<HTMLDivElement>(null);
+  const { pathname } = useLocation();
+  useEffect(() => {
+    if (paused || !('IntersectionObserver' in window)) return;
+    const reveal = new IntersectionObserver(entries => {
+      for (const entry of entries) if (entry.isIntersecting) {
+        entry.target.setAttribute('data-visible', 'true');
+        reveal.unobserve(entry.target);
+      }
+    }, { threshold: 0.08 });
+    const words = new IntersectionObserver(entries => {
+      for (const entry of entries) if (entry.isIntersecting) {
+        entry.target.setAttribute('data-visible', 'true');
+        words.unobserve(entry.target);
+      }
+    }, { rootMargin: '0px 0px -15% 0px', threshold: 0.5 });
+    const setup = () => {
+      document.querySelectorAll<HTMLElement>('[data-reveal]:not([data-observed])').forEach(el => {
+        el.dataset.observed = 'true';
+        if (el.getBoundingClientRect().top > window.innerHeight) el.dataset.revealPending = 'true';
+        reveal.observe(el);
+      });
+      document.querySelectorAll<HTMLElement>('[data-word-reveal]:not([data-observed])').forEach((el,index) => {
+        el.dataset.observed = 'true';
+        el.style.setProperty('--word-delay', `${index * 45}ms`);
+        words.observe(el);
+      });
+    };
+    setup();
+    // Lazy routes can mount after this effect; watch their insertion once.
+    const changes = new MutationObserver(setup);
+    changes.observe(document.getElementById('root')!, {childList:true,subtree:true});
+    return () => {
+      reveal.disconnect(); words.disconnect(); changes.disconnect();
+      document.querySelectorAll('[data-observed]').forEach(el=>{el.removeAttribute('data-observed'); el.removeAttribute('data-reveal-pending');});
+    };
+  }, [pathname, paused]);
   useEffect(() => {
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
     const sync = () => {

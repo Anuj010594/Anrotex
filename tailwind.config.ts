@@ -21,18 +21,18 @@ export default {
 
     extend: {
       fontFamily: {
-        heading: ["Space Grotesk", "ui-sans-serif", "system-ui", "sans-serif"],
-        body: ["Inter", "ui-sans-serif", "system-ui", "sans-serif"],
+        heading: ["Manrope", "ui-sans-serif", "system-ui", "sans-serif"],
+        body: ["Manrope", "ui-sans-serif", "system-ui", "sans-serif"],
       },
 
       colors: {
         brand: {
-          navy: "#112C40",
-          "off-white": "#F7F9FA",
-          mint: "#C9DFDB",
-          yellow: "#C9F46B",
-          teal: "#3B5969",
-          stone: "#E5EBEF",
+          navy: "#181818",
+          "off-white": "#FAFAFA",
+          mint: "#E1E9E4",
+          yellow: "#DCE8DF",
+          teal: "#626262",
+          stone: "#F0F0F0",
         },
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
@@ -77,9 +77,9 @@ export default {
       },
 
       borderRadius: {
-        xl: "0.5rem",
-        "2xl": "0.65rem",
-        "3xl": "0.75rem",
+        xl: "0.75rem",
+        "2xl": "1rem",
+        "3xl": "1.5rem",
         lg: "var(--radius)",
         md: "calc(var(--radius) - 2px)",
         sm: "calc(var(--radius) - 4px)",

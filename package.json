@@ -16,10 +16,10 @@
     "typecheck:api": "tsc -p tsconfig.api.json --pretty false"
   },
   "dependencies": {
+    "@phosphor-icons/react": "^2.1.10",
     "@vercel/analytics": "^2.0.1",
     "@vercel/speed-insights": "^2.0.0",
     "framer-motion": "^11.0.0",
-    "lucide-react": "^0.462.0",
     "nodemailer": "^8.0.6",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
