@@ -3,7 +3,6 @@ import { Helmet } from "react-helmet";
 import { Link } from "react-router-dom";
 import { ArrowDownIcon, ArrowUpRightIcon } from "@phosphor-icons/react";
 import TrackedLink from "./TrackedLink";
-import "./service-studio.css";
 
 const pages = {
   aws: {

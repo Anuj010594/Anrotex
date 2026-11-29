@@ -44,6 +44,24 @@ for (const url of urls) {
   assert.doesNotMatch(html, /<!--\$[!?]-->|Loading page…/, `Incomplete prerender: ${url.pathname}`);
   const preloads = [...html.matchAll(/rel="modulepreload"[^>]*href="([^"]+)"/g)].map((match) => match[1]);
   const styles = [...html.matchAll(/rel="stylesheet"[^>]*href="([^"]+)"/g)].map((match) => match[1]);
+  const inlineStyles = [...html.matchAll(/<style data-stylesheet="([^"]+)">([\s\S]*?)<\/style>/g)];
+  for (const [, file, css] of inlineStyles) {
+    let expected = await readFile(`dist${file}`, "utf8");
+    for (const [asset, type] of [["/fonts/geist-latin.woff2", "font/woff2"], ["/images/studio/sculpture-paper.webp", "image/webp"]]) {
+      const bytes = await readFile(`dist${asset}`);
+      const data = `data:${type};base64,${bytes.toString("base64")}`;
+      assert.equal(css.split(data).length, 2, `Embed the asset once: ${url.pathname} -> ${asset}`);
+      assert(!css.includes(asset) && !html.includes(`href="${asset}"`), `Avoid a duplicate asset request: ${url.pathname} -> ${asset}`);
+      expected = asset.endsWith(".webp")
+        ? `:root{--anrotex-paper:url(${data})}` + expected.replaceAll(`url(${asset})`, "var(--anrotex-paper)")
+        : expected.replaceAll(asset, data);
+    }
+    assert.equal(css, expected, `Incomplete shared styles: ${url.pathname}`);
+    styles.push(file);
+  }
+  for (const css of manifest["index.html"].css ?? []) {
+    assert(inlineStyles.some(([, file]) => file === `/${css}`), `Shared styles must arrive with the page: ${url.pathname}`);
+  }
   assert.equal(styles.length, new Set(styles).size, `Duplicate page styles: ${url.pathname}`);
   for (const file of preloads) {
     const chunk = Object.values(manifest).find(chunk => `/${chunk.file}` === file);

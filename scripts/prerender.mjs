@@ -34,7 +34,26 @@ const routes = [
 
 const projectRoot = process.cwd();
 const distDirectory = path.join(projectRoot, "dist");
-const template = await readFile(path.join(distDirectory, "index.html"), "utf8");
+let template = await readFile(path.join(distDirectory, "index.html"), "utf8");
+const embeddedAssets = new Map();
+for (const [file, type] of [
+  ["/fonts/geist-latin.woff2", "font/woff2"],
+  ["/images/studio/sculpture-paper.webp", "image/webp"],
+]) {
+  const bytes = await readFile(path.join(distDirectory, file.slice(1)));
+  embeddedAssets.set(file, `data:${type};base64,${bytes.toString("base64")}`);
+  template = template.replace(/<link\b[^>]*>/g, tag => tag.includes(`href="${file}"`) ? "" : tag);
+}
+// Preserve the original asset bytes while removing first-paint network round trips.
+for (const [tag, href] of template.matchAll(/<link rel="stylesheet" crossorigin href="([^"]+)"[^>]*>/g)) {
+  let css = await readFile(path.join(distDirectory, href.slice(1)), "utf8");
+  for (const [file, data] of embeddedAssets) {
+    if (file.endsWith(".webp")) {
+      css = `:root{--anrotex-paper:url(${data})}` + css.replaceAll(`url(${file})`, "var(--anrotex-paper)");
+    } else css = css.replaceAll(file, data);
+  }
+  template = template.replace(tag, () => `<style data-stylesheet="${href}">${css}</style>`);
+}
 const serverEntry = pathToFileURL(
   path.join(projectRoot, "dist-ssr", "entry-server.js"),
 ).href;
@@ -55,7 +74,7 @@ for (const [route, page] of [...routes, ["/404", "NotFound"]]) {
     .map((key) => `<link rel="modulepreload" crossorigin href="/${manifest[key].file}" />`)
     .join("\n    ");
   const styles = [...new Set([...chunks].flatMap(key => manifest[key].css ?? []))]
-    .filter(file => !template.includes(`href="/${file}"`))
+    .filter(file => !template.includes(`href="/${file}"`) && !template.includes(`data-stylesheet="/${file}"`))
     .map(file => `<link rel="stylesheet" crossorigin href="/${file}" />`)
     .join("\n    ");
   const { html, head } = await render(route);
