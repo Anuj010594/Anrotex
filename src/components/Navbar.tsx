@@ -1,99 +1,43 @@
-import { useEffect, useState } from "react";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { ArrowUpRight, Menu, Pause, Play, X } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import TrackedLink from "@/components/TrackedLink";
+import { useMotionPreference } from "@/hooks/use-motion-preference";
 
 const links = [
   { label: "Services", path: "/services" },
-  { label: "Results", path: "/case-studies" },
+  { label: "Our work", path: "/case-studies" },
   { label: "About", path: "/about" },
   { label: "Insights", path: "/blog" },
 ];
-
-const Navbar = () => {
+export default function Navbar() {
   const [open, setOpen] = useState(false);
-  const location = useLocation();
-
+  const { pathname } = useLocation();
+  const { paused, toggle } = useMotionPreference();
+  const menuButton = useRef<HTMLButtonElement>(null);
+  useEffect(() => { setOpen(false); }, [pathname]);
   useEffect(() => {
-    setOpen(false);
-  }, [location.pathname]);
-
-  const navItem = (link: (typeof links)[number], mobile = false) => {
-    const classes = mobile
-      ? "block w-full py-3 text-left text-base font-medium text-brand-navy"
-      : "text-sm font-medium text-brand-navy/70 transition-colors hover:text-brand-navy";
-
-    return (
-      <Link key={link.label} to={link.path} className={classes} onClick={() => setOpen(false)}>
-        {link.label}
-      </Link>
-    );
-  };
-
-  return (
-    <nav className="fixed inset-x-0 top-0 z-50 border-b border-brand-navy/10 bg-brand-off-white/90 backdrop-blur-xl">
-      <div className="container flex h-20 items-center justify-between px-6">
-        <Link
-          to="/"
-          className="group inline-flex items-center gap-2.5 font-heading text-2xl font-bold tracking-[-0.04em] text-brand-navy"
-          aria-label="Anrotex home"
-        >
-          <img
-            src="/Anrotex-mark.png"
-            alt=""
-            width="40"
-            height="40"
-            decoding="async"
-            className="h-10 w-10 shrink-0 object-contain"
-            aria-hidden="true"
-          />
-          <span className="inline-flex items-center gap-2">
-            Anrotex
-            <span className="h-2.5 w-2.5 rounded-full bg-brand-yellow transition-transform group-hover:scale-125" />
-          </span>
-        </Link>
-
-        <div className="hidden items-center gap-8 md:flex">
-          {links.map((link) => navItem(link))}
-          <TrackedLink
-            to="/contact"
-            eventSource="desktop-navigation"
-            className="inline-flex items-center gap-2 rounded-full bg-brand-navy px-5 py-2.5 text-sm font-semibold text-brand-off-white transition hover:-translate-y-0.5 hover:bg-brand-teal"
-          >
-            Book a consultation
-            <ArrowUpRight className="h-4 w-4" />
-          </TrackedLink>
+    if (!open) return;
+    const close = (event: KeyboardEvent) => {
+      if (event.key === "Escape") { setOpen(false); menuButton.current?.focus(); }
+    };
+    document.addEventListener("keydown", close);
+    return () => document.removeEventListener("keydown", close);
+  }, [open]);
+  const navLinks = () => links.map(link => <Link key={link.path} to={link.path} aria-current={pathname === link.path || pathname.startsWith(link.path+'/') ? 'page' : undefined} onClick={() => setOpen(false)}>{link.label}</Link>);
+  return <>
+    <a href="#main-content" className="skip-link">Skip to content</a>
+    <nav className="site-nav" aria-label="Main navigation">
+      <div className="site-container nav-inner">
+        <Link to="/" className="brand-lockup" aria-label="Anrotex home"><img src="/Anrotex-mark.png" width="34" height="34" alt="" aria-hidden="true" /><span>Anrotex<span className="brand-period">.</span></span></Link>
+        <div className="nav-links">{navLinks()}</div>
+        <div className="nav-actions">
+          <button type="button" className="motion-toggle" onClick={toggle} aria-label={paused ? "Enable animation" : "Pause animation"} title={paused ? "Enable animation" : "Pause animation"}>{paused ? <Play size={15} aria-hidden="true" /> : <Pause size={15} aria-hidden="true" />}</button>
+          <TrackedLink to="/contact" eventSource="desktop-navigation" className="nav-contact">Let’s talk <ArrowUpRight size={16} aria-hidden="true" /></TrackedLink>
+          <button ref={menuButton} type="button" className="menu-toggle" aria-label={open ? 'Close navigation' : 'Open navigation'} aria-expanded={open} aria-controls="mobile-navigation" onClick={() => setOpen(!open)}>{open ? <X size={22} /> : <Menu size={22} />}</button>
         </div>
-
-        <button
-          type="button"
-          className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-brand-navy/15 text-brand-navy md:hidden"
-          onClick={() => setOpen((value) => !value)}
-          aria-label={open ? "Close navigation" : "Open navigation"}
-          aria-expanded={open}
-        >
-          {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-        </button>
       </div>
-
-      {open && (
-        <div className="border-t border-brand-navy/10 bg-brand-off-white px-6 pb-7 pt-3 md:hidden">
-          <div className="divide-y divide-brand-navy/10">
-            {links.map((link) => navItem(link, true))}
-          </div>
-          <TrackedLink
-            to="/contact"
-            eventSource="mobile-navigation"
-            onClick={() => setOpen(false)}
-            className="mt-5 flex items-center justify-center gap-2 rounded-full bg-brand-navy px-5 py-3.5 text-sm font-semibold text-brand-off-white"
-          >
-            Book a consultation
-            <ArrowUpRight className="h-4 w-4" />
-          </TrackedLink>
-        </div>
-      )}
+      {open && <div id="mobile-navigation" className="mobile-navigation">{navLinks()}<TrackedLink to="/contact" eventSource="mobile-navigation" onClick={() => setOpen(false)}>Discuss your project <ArrowUpRight size={18} aria-hidden="true" /></TrackedLink></div>}
     </nav>
-  );
-};
-
-export default Navbar;
+  </>;
+}

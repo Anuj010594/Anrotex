@@ -62,7 +62,7 @@ export default function ServicesPage() {
         structuredData={[breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Services", path: "/services" }]), projectCatalogSchema]}
       />
       <Navbar />
-      <main className="min-h-screen">
+      <main id="main-content" tabIndex={-1} className="services-page min-h-screen">
         <PageHero
           eyebrow="Cloud and platform engineering"
           title="DevOps help for your product or your next client project."
@@ -74,7 +74,7 @@ export default function ServicesPage() {
             <p className="mt-4 max-w-3xl leading-relaxed text-brand-teal">Choose a focused piece of work with a clear price, scope and handover. Each option is a separate engagement. We confirm fit and agree the scope in writing before work starts.</p>
             <div className="mt-8 grid items-start gap-6 xl:grid-cols-3">
               {STARTING_PROJECTS.map((project) => (
-                <article id={project.focus} key={project.focus} className="scroll-mt-24 rounded-3xl border border-brand-navy/15 bg-brand-stone/45 p-6 md:p-8">
+                <article id={project.focus} key={project.focus} className="offer-card scroll-mt-24 rounded-3xl border border-brand-navy/15 bg-brand-stone/45 p-6 md:p-8">
                   <h3 className="text-2xl font-bold tracking-tight text-brand-navy">{project.name}</h3>
                   <p className="mt-5 text-3xl font-bold text-brand-navy">{project.price}<span className="ml-2 text-sm font-normal">one-time fee</span></p>
                   <p className="mt-2 font-semibold text-brand-teal">{project.days} business days after agreed access and inputs</p>

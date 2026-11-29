@@ -62,8 +62,8 @@ export default function CICDAutomation() {
         ]}
       />
       <Navbar />
-      <main className="bg-brand-off-white text-brand-navy">
-        <section className="px-6 pb-20 pt-32 md:pb-24 md:pt-40">
+      <main id="main-content" tabIndex={-1} className="bg-brand-off-white text-brand-navy">
+        <section className="service-hero px-6 pb-20 pt-32 md:pb-24 md:pt-40">
           <div className="mx-auto max-w-6xl">
             <nav aria-label="Breadcrumb" className="flex flex-wrap gap-2 text-sm font-semibold text-brand-teal">
               <Link to="/">Home</Link><span aria-hidden="true">/</span>
@@ -87,7 +87,7 @@ export default function CICDAutomation() {
                 </div>
                 <p className="mt-5 text-sm text-brand-teal">Free initial consultation · Scope agreed before implementation</p>
               </div>
-              <aside className="rounded-[2rem] bg-brand-navy p-7 text-brand-off-white md:p-9" aria-label="A release path your team can operate">
+              <aside className="rounded-xl bg-brand-navy p-7 text-brand-off-white md:p-9" aria-label="A release path your team can operate">
                 <GitBranch className="h-8 w-8 text-brand-yellow" aria-hidden="true" />
                 <h2 className="mt-6 text-2xl font-bold">A release path your team can operate.</h2>
                 <ol className="mt-6 space-y-5">
@@ -108,7 +108,7 @@ export default function CICDAutomation() {
         </section>
 
         <section id="cicd-setup" aria-labelledby="pipeline-setup-heading" className="scroll-mt-24 px-6 pb-20 md:pb-24">
-          <div className="mx-auto grid max-w-6xl gap-10 rounded-[2rem] border border-brand-navy/10 bg-brand-mint/50 p-6 md:p-10 lg:grid-cols-[1.1fr_1fr]">
+          <div className="mx-auto grid max-w-6xl gap-10 rounded-xl border border-brand-navy/10 bg-brand-mint/50 p-6 md:p-10 lg:grid-cols-[1.1fr_1fr]">
             <div>
               <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand-navy">Start with one application</p>
               <h2 id="pipeline-setup-heading" className="mt-4 text-3xl font-bold tracking-tight md:text-4xl">{pipelineSetup.name}</h2>

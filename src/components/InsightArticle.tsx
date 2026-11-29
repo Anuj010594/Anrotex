@@ -45,8 +45,8 @@ const InsightArticle = ({
   <>
     <Navbar />
 
-    <header className="relative overflow-hidden bg-brand-off-white px-6 pb-16 pt-36 md:pb-20 md:pt-44">
-      <div className="pointer-events-none absolute -right-40 top-20 h-96 w-96 rounded-full bg-brand-stone/70" />
+    <header className="insight-hero relative overflow-hidden bg-brand-off-white px-6 pb-16 pt-36 md:pb-20 md:pt-44">
+      <div className="article-grid" aria-hidden="true" />
       <div className="container relative">
         <nav
           className="flex flex-wrap items-center gap-2 text-sm font-semibold text-brand-teal"
@@ -117,14 +117,14 @@ const InsightArticle = ({
       </div>
     </header>
 
-    <main className="bg-brand-off-white px-6 pb-24 md:pb-32">
+    <main id="main-content" tabIndex={-1} className="insight-body bg-brand-off-white px-6 pb-24 md:pb-32">
       <div className="container grid gap-12 lg:grid-cols-[minmax(0,1fr)_19rem] lg:gap-20">
         <article className="article-content min-w-0">{children}</article>
 
         <aside className="lg:pt-2">
           <div className="space-y-5 lg:sticky lg:top-28">
             <nav
-              className="hidden rounded-[1.5rem] border border-brand-navy/10 bg-brand-stone/55 p-6 lg:block"
+              className="hidden rounded-xl border border-brand-navy/10 bg-brand-stone/55 p-6 lg:block"
               aria-label="Article contents"
             >
               <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand-navy">
@@ -147,7 +147,7 @@ const InsightArticle = ({
               </ol>
             </nav>
 
-            <div className="rounded-[1.5rem] bg-brand-navy p-6 text-brand-off-white shadow-soft">
+            <div className="rounded-xl bg-brand-navy p-6 text-brand-off-white shadow-soft">
               <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand-mint">
                 Need a second set of eyes?
               </p>

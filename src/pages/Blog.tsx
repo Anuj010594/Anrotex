@@ -124,7 +124,7 @@ export default function Blog() {
       />
       <Navbar />
 
-      <main className="bg-brand-off-white text-brand-navy">
+      <main id="main-content" tabIndex={-1} className="bg-brand-off-white text-brand-navy">
         <PageHero
           eyebrow="Insights from Anrotex"
           title="DevOps insights and engineering guides"
@@ -133,13 +133,13 @@ export default function Blog() {
         <section aria-labelledby="engineering-guides" className="px-6 pb-20 md:pb-28">
           <div className="container">
             <h2 id="engineering-guides" className="mb-8 text-2xl font-bold tracking-tight">Choose a guide for your next decision.</h2>
-            <div className="grid gap-6 lg:grid-cols-2">
-              {posts.map((post) => (
+            <div className="guide-grid">
+              {posts.map((post, index) => (
                 <article
                   key={post.title}
-                  className="flex flex-col rounded-3xl border border-brand-navy/15 bg-brand-stone/45 p-6 md:p-8"
+                  className={`guide-entry ${index === 0 ? "guide-featured" : ""}`}
                 >
-                  <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand-teal">{post.topic}</p>
+                  <p className="section-kicker">{index === 0 ? "Latest / " : `${String(index + 1).padStart(2, "0")} / `}{post.topic}</p>
                   <h3 className="mt-4 text-2xl font-bold tracking-tight">
                     <TrackedLink to={post.link} eventName="Article Click" eventSource="blog-list-title" className="hover:underline">
                       {post.title}

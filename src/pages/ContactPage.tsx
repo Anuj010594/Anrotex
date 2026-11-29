@@ -12,7 +12,7 @@ export default function ContactPage() {
         path="/contact"
       />
       <Navbar />
-      <main className="min-h-screen">
+      <main id="main-content" tabIndex={-1} className="min-h-screen">
         <Contact standalone />
       </main>
       <Footer />

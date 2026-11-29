@@ -25,16 +25,16 @@ const steps = [
     number: "04",
     title: "Enable",
     description:
-      "Clear documentation, knowledge transfer, and ownership keep the gains compounding.",
+      "Your team gets the code, documentation and walkthrough needed to run what we build.",
   },
 ];
 
 const Process = () => (
-  <section className="overflow-hidden bg-brand-navy px-6 py-24 text-brand-off-white md:py-32">
+  <section className="process-section overflow-hidden bg-brand-navy px-6 py-24 text-brand-off-white md:py-32">
     <div className="container">
       <div className="grid gap-14 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={false}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.55 }}
@@ -43,7 +43,7 @@ const Process = () => (
             A low-friction engagement
           </span>
           <h2 className="mt-4 text-4xl font-bold leading-tight tracking-[-0.04em] md:text-6xl">
-            Senior engineering, without the consulting theatre.
+            From first conversation to a working handover.
           </h2>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-brand-stone">
             You work with the people doing the work. Progress stays visible,
@@ -77,8 +77,8 @@ const Process = () => (
           {steps.map((step, index) => (
             <motion.article
               key={step.number}
-              className="rounded-[1.75rem] border border-brand-mint/20 bg-brand-off-white/[0.06] p-7"
-              initial={{ opacity: 0, y: 24 }}
+              className="rounded-xl border border-brand-mint/20 bg-brand-off-white/[0.06] p-7"
+              initial={false}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.45, delay: index * 0.08 }}

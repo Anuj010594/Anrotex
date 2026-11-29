@@ -21,18 +21,18 @@ export default {
 
     extend: {
       fontFamily: {
-        heading: ["Urbanist", "ui-sans-serif", "system-ui", "sans-serif"],
-        body: ["Urbanist", "ui-sans-serif", "system-ui", "sans-serif"],
+        heading: ["Space Grotesk", "ui-sans-serif", "system-ui", "sans-serif"],
+        body: ["Inter", "ui-sans-serif", "system-ui", "sans-serif"],
       },
 
       colors: {
         brand: {
-          navy: "#09324A",
-          "off-white": "#F3F2EA",
-          mint: "#AED0C9",
-          yellow: "#FFFB08",
-          teal: "#1B6F81",
-          stone: "#DAD7C8",
+          navy: "#112C40",
+          "off-white": "#F7F9FA",
+          mint: "#C9DFDB",
+          yellow: "#C9F46B",
+          teal: "#3B5969",
+          stone: "#E5EBEF",
         },
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
@@ -77,6 +77,9 @@ export default {
       },
 
       borderRadius: {
+        xl: "0.5rem",
+        "2xl": "0.65rem",
+        "3xl": "0.75rem",
         lg: "var(--radius)",
         md: "calc(var(--radius) - 2px)",
         sm: "calc(var(--radius) - 4px)",

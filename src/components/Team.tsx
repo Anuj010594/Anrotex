@@ -25,7 +25,7 @@ export default function Team() {
       <div className="container">
         <div className="grid gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:items-start lg:gap-20">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
           >
@@ -33,7 +33,7 @@ export default function Team() {
               Who you work with
             </span>
             <h2 className="mt-4 text-4xl font-bold leading-tight tracking-[-0.04em] text-brand-navy md:text-6xl">
-              Senior engineers, not account managers.
+              Meet the engineers behind the work.
             </h2>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-brand-teal">
               Anrotex is founder-led by design. The people in your strategy
@@ -44,7 +44,7 @@ export default function Team() {
             <div className="mt-8 space-y-3">
               {[
                 "Direct access to technical decision-makers",
-                "No opaque hand-offs or outsourced delivery",
+                "Architecture, implementation and handover from one team",
                 "Recommendations grounded in your actual constraints",
               ].map((item) => (
                 <p key={item} className="flex items-start gap-3 font-semibold text-brand-navy">
@@ -59,11 +59,11 @@ export default function Team() {
             {team.map((member, index) => (
               <motion.article
                 key={member.name}
-                initial={{ opacity: 0, y: 24 }}
+                initial={false}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1 }}
-                className="rounded-[1.75rem] border border-brand-navy/10 bg-brand-stone p-7"
+                className="rounded-xl border border-brand-navy/10 bg-brand-stone p-7"
               >
                 <div className="mb-12 flex h-16 w-16 items-center justify-center rounded-full bg-brand-navy text-lg font-bold text-brand-yellow">
                   {member.initials}

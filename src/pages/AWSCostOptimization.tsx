@@ -187,8 +187,8 @@ export default function AwsCostOptimization() {
       />
       <Navbar />
 
-      <main className="bg-brand-off-white text-brand-navy">
-        <section className="relative overflow-hidden px-6 pb-24 pt-36 md:pb-28 md:pt-44">
+      <main id="main-content" tabIndex={-1} className="bg-brand-off-white text-brand-navy">
+        <section className="service-hero relative overflow-hidden px-6 pb-24 pt-36 md:pb-28 md:pt-44">
           <div className="pointer-events-none absolute -right-40 top-16 h-[34rem] w-[34rem] rounded-full bg-brand-stone/70" />
           <div className="pointer-events-none absolute -left-28 bottom-0 h-64 w-64 rounded-full bg-brand-mint/60" />
           <div className="container relative grid items-center gap-14 lg:grid-cols-[1.08fr_0.92fr] lg:gap-20">
@@ -235,8 +235,8 @@ export default function AwsCostOptimization() {
             </div>
 
             <div className="relative">
-              <div className="absolute -inset-4 rotate-3 rounded-[2rem] bg-brand-yellow" />
-              <div className="relative rounded-[2rem] bg-brand-navy p-7 text-brand-off-white shadow-lift md:p-9">
+              <div className="absolute -inset-4 rotate-3 rounded-xl bg-brand-yellow" />
+              <div className="relative rounded-xl bg-brand-navy p-7 text-brand-off-white shadow-lift md:p-9">
                 <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand-mint">
                   The audit at a glance
                 </p>
@@ -330,7 +330,7 @@ export default function AwsCostOptimization() {
                 Follow the worked EC2 example <ArrowRight className="h-4 w-4 shrink-0" />
               </TrackedLink>
             </div>
-            <article className="rounded-[2rem] border border-brand-navy/10 bg-brand-off-white p-7 md:p-9">
+            <article className="rounded-xl border border-brand-navy/10 bg-brand-off-white p-7 md:p-9">
               <p className="text-xs font-bold uppercase tracking-[0.16em] text-brand-teal">EC2 rightsizing example</p>
               <h3 className="mt-4 text-2xl font-bold">Test a smaller EC2 size while retaining three replicas</h3>
               <dl className="mt-7 space-y-5 text-sm leading-relaxed">
@@ -375,7 +375,7 @@ export default function AwsCostOptimization() {
                 {reviewAreas.map((area) => (
                   <article
                     key={area.title}
-                    className="rounded-[1.5rem] border border-brand-navy/10 bg-brand-stone/45 p-6"
+                    className="rounded-xl border border-brand-navy/10 bg-brand-stone/45 p-6"
                   >
                     <area.icon className="h-6 w-6 text-brand-teal" />
                     <h3 className="mt-6 text-2xl font-bold">{area.title}</h3>
@@ -408,7 +408,7 @@ export default function AwsCostOptimization() {
               {fitSignals.map((signal) => (
                 <p
                   key={signal}
-                  className="flex items-start gap-3 rounded-[1.5rem] bg-brand-off-white p-6 font-semibold leading-relaxed"
+                  className="flex items-start gap-3 rounded-xl bg-brand-off-white p-6 font-semibold leading-relaxed"
                 >
                   <ListChecks className="mt-0.5 h-5 w-5 shrink-0 text-brand-teal" />
                   {signal}
@@ -460,7 +460,7 @@ export default function AwsCostOptimization() {
               {process.map((item) => (
                 <article
                   key={item.step}
-                  className="rounded-[1.75rem] border border-brand-navy/10 bg-brand-stone/45 p-7"
+                  className="rounded-xl border border-brand-navy/10 bg-brand-stone/45 p-7"
                 >
                   <p className="text-sm font-bold text-brand-teal">{item.step}</p>
                   <h3 className="mt-10 text-2xl font-bold">{item.title}</h3>
@@ -493,7 +493,7 @@ export default function AwsCostOptimization() {
                 {accessPrinciples.map((principle) => (
                   <article
                     key={principle.title}
-                    className="rounded-[1.5rem] border border-brand-navy/10 bg-brand-stone/45 p-6"
+                    className="rounded-xl border border-brand-navy/10 bg-brand-stone/45 p-6"
                   >
                     <principle.icon className="h-6 w-6 text-brand-teal" />
                     <h3 className="mt-7 text-xl font-bold">{principle.title}</h3>

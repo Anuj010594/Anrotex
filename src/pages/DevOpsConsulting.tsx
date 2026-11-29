@@ -37,8 +37,8 @@ export default function DevOpsConsulting() {
         breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Services", path: "/services" }, { name: "DevOps Consulting", path: "/devops-consulting" }]),
       ]} />
       <Navbar />
-      <main className="bg-brand-off-white text-brand-navy">
-        <section className="px-6 pb-20 pt-32 md:pb-24 md:pt-40">
+      <main id="main-content" tabIndex={-1} className="bg-brand-off-white text-brand-navy">
+        <section className="service-hero px-6 pb-20 pt-32 md:pb-24 md:pt-40">
           <div className="mx-auto max-w-6xl">
             <nav aria-label="Breadcrumb" className="flex flex-wrap gap-2 text-sm font-semibold text-brand-teal">
               <Link to="/">Home</Link><span aria-hidden="true">/</span><Link to="/services">Services</Link><span aria-hidden="true">/</span><span aria-current="page">DevOps consulting</span>
@@ -54,7 +54,7 @@ export default function DevOpsConsulting() {
                 </div>
                 <p className="mt-5 text-sm text-brand-teal">Free initial consultation · Scope agreed before implementation</p>
               </div>
-              <aside className="rounded-[2rem] bg-brand-navy p-7 text-brand-off-white md:p-9" aria-label="Engagement stages">
+              <aside className="rounded-xl bg-brand-navy p-7 text-brand-off-white md:p-9" aria-label="Engagement stages">
                 <GitBranch className="h-8 w-8 text-brand-yellow" aria-hidden="true" />
                 <h2 className="mt-6 text-2xl font-bold">From a recurring problem to a maintainable solution.</h2>
                 <ol className="mt-6 space-y-5">

@@ -14,7 +14,7 @@ export default function PolicyPage({ title, description, path, children }: {
   return <>
     <SEO title={`${title} | Anrotex`} description={description} path={path} structuredData={breadcrumbSchema([{ name: "Home", path: "/" }, { name: title, path }])} />
     <Navbar />
-    <main className="bg-brand-off-white text-brand-navy">
+    <main id="main-content" tabIndex={-1} className="bg-brand-off-white text-brand-navy">
       <PageHero eyebrow="Using our website" title={title} description={description} />
       <div className="container px-6 pb-24">
         <p className="mb-8 text-sm text-brand-teal">Effective 3 November 2026</p>

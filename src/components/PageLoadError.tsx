@@ -9,7 +9,7 @@ export default function PageLoadError({ retryUrl }: { retryUrl: string }) {
   }, []);
 
   return (
-    <main className="flex min-h-screen items-center bg-brand-off-white px-6 py-20 text-brand-navy">
+    <main id="main-content" tabIndex={-1} className="flex min-h-screen items-center bg-brand-off-white px-6 py-20 text-brand-navy">
       <div className="container max-w-2xl">
         <a href="/" className="text-2xl font-bold">Anrotex<span className="text-brand-teal">.</span></a>
         <h1 ref={heading} tabIndex={-1} className="mt-10 text-4xl font-bold tracking-tight outline-none sm:text-5xl">

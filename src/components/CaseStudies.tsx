@@ -45,7 +45,7 @@ const CaseStudies = () => {
       <div className="container">
         <motion.div
           className="mb-14 flex flex-col justify-between gap-6 md:flex-row md:items-end"
-          initial={{ opacity: 0, y: 20 }}
+          initial={false}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.55 }}
@@ -55,7 +55,7 @@ const CaseStudies = () => {
               Client outcomes
             </span>
             <h2 className="mt-4 max-w-3xl text-4xl font-bold leading-tight tracking-[-0.04em] text-brand-navy md:text-6xl">
-              Results you can explain to the board.
+              Engineering that changes the outcome.
             </h2>
           </div>
           <p className="max-w-md text-base leading-relaxed text-brand-navy/75">
@@ -70,8 +70,8 @@ const CaseStudies = () => {
             return (
               <motion.article
                 key={caseStudy.title}
-                className="overflow-hidden rounded-[1.75rem] border border-brand-navy/10 bg-brand-off-white"
-                initial={{ opacity: 0, y: 22 }}
+                className="overflow-hidden rounded-xl border border-brand-navy/10 bg-brand-off-white"
+                initial={false}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: index * 0.08 }}

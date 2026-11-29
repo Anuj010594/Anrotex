@@ -76,7 +76,7 @@ export default function AwsCostReductionBlog() {
         ctaHref="/aws-cost-optimization"
         ctaLabel="Explore the AWS cost review"
       >
-        <div className="rounded-[1.75rem] border border-brand-navy/10 bg-brand-stone/55 p-6 md:p-8">
+        <div className="rounded-xl border border-brand-navy/10 bg-brand-stone/55 p-6 md:p-8">
           <p className="m-0 text-xs font-bold uppercase tracking-[0.18em] text-brand-navy">
             The short answer
           </p>
@@ -136,7 +136,7 @@ export default function AwsCostReductionBlog() {
           ))}
         </div>
 
-        <section aria-labelledby="worksheet" className="mt-8 rounded-[1.75rem] border border-brand-navy/10 bg-brand-mint p-6 md:p-8">
+        <section aria-labelledby="worksheet" className="mt-8 rounded-xl border border-brand-navy/10 bg-brand-mint p-6 md:p-8">
           <h2 id="worksheet" className="!pt-0">Plan your AWS cost review</h2>
           <p>
             Use the free worksheet to record your cost baseline, assign an owner,
@@ -161,7 +161,7 @@ export default function AwsCostReductionBlog() {
           <DownloadNotice />
         </section>
 
-        <section aria-labelledby="aws-review-heading" className="mt-8 rounded-[1.75rem] border border-brand-navy/15 bg-brand-stone/55 p-6 md:p-8">
+        <section aria-labelledby="aws-review-heading" className="mt-8 rounded-xl border border-brand-navy/15 bg-brand-stone/55 p-6 md:p-8">
           <p className="!m-0 text-xs font-bold uppercase tracking-[0.18em] text-brand-navy">{awsReview.name}</p>
           <h2 id="aws-review-heading" className="!pt-4">Want help reducing your AWS bill?</h2>
           <p>{awsReview.scope} Get a review of costs, access and reliability, a practical action plan and a 60-minute walkthrough.</p>
@@ -668,7 +668,7 @@ export default function AwsCostReductionBlog() {
           <li>Treating FinOps as a finance-only responsibility.</li>
         </ul>
 
-        <div className="mt-14 rounded-[2rem] bg-brand-mint p-7 md:p-10">
+        <div className="mt-14 rounded-xl bg-brand-mint p-7 md:p-10">
           <h2 className="!pt-0">Need a review across your wider platform?</h2>
           <p>
             Reviewing several accounts or a wider platform?{" "}

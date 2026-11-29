@@ -171,11 +171,11 @@ const Contact = ({ standalone = false }: { standalone?: boolean }) => {
     "mt-2 w-full rounded-xl border border-brand-navy/15 bg-brand-off-white px-4 py-3.5 text-brand-navy outline-none transition placeholder:text-brand-teal/60 focus:border-brand-teal focus:ring-2 focus:ring-brand-mint";
 
   return (
-    <section id="contact" className={`scroll-mt-24 bg-brand-mint px-6 ${standalone ? "pb-16 pt-28 md:pb-24 md:pt-36" : "py-24 md:py-32"}`}>
+    <section id="contact" className={`contact-section scroll-mt-24 bg-brand-mint px-6 ${standalone ? "pb-16 pt-28 md:pb-24 md:pt-36" : "py-24 md:py-32"}`}>
       <div className="container">
         <div className="grid items-start gap-8 lg:grid-cols-[0.82fr_1.18fr] lg:gap-x-20 lg:gap-y-8">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
           >
@@ -199,8 +199,8 @@ const Contact = ({ standalone = false }: { standalone?: boolean }) => {
           </motion.div>
 
           <motion.div
-            className="shadow-soft rounded-[2rem] bg-brand-off-white p-6 md:p-9 lg:col-start-2 lg:row-span-2 lg:row-start-1"
-            initial={{ opacity: 0, y: 24 }}
+            className="shadow-soft rounded-xl bg-brand-off-white p-6 md:p-9 lg:col-start-2 lg:row-span-2 lg:row-start-1"
+            initial={false}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
           >

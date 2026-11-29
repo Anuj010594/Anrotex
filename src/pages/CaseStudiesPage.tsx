@@ -14,7 +14,7 @@ export default function CaseStudiesPage() {
         path="/case-studies"
       />
       <Navbar />
-      <main className="min-h-screen">
+      <main id="main-content" tabIndex={-1} className="min-h-screen">
         <PageHero
           eyebrow="Client results"
           title="Cloud engineering outcomes you can measure."

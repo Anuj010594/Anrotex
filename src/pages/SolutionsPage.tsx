@@ -30,7 +30,7 @@ export default function SolutionsPage() {
         breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Services", path: "/services" }, { name: "For agencies", path: "/solutions" }]),
       ]} />
       <Navbar />
-      <main className="bg-brand-off-white text-brand-navy">
+      <main id="main-content" tabIndex={-1} className="bg-brand-off-white text-brand-navy">
         <PageHero eyebrow="For development agencies" title="DevOps support for your next client project." description="Keep your developers focused on the application. Anrotex can take on an agreed part of the AWS, release or Terraform work, alongside your delivery lead." />
         <section className="px-6 pb-20">
           <div className="container grid gap-10 lg:grid-cols-2">

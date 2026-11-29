@@ -1,6 +1,5 @@
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
-import Solutions from "@/components/Solutions" ;
 import Services from "@/components/Services";
 import Process from "@/components/Process";
 import CaseStudies from "@/components/CaseStudies";
@@ -20,14 +19,13 @@ const Index = () => (
       imageAlt="Anrotex — DevOps consulting, cloud cost optimization, and platform engineering"
     />
     <Navbar />
-    <main>
+    <main id="main-content" tabIndex={-1}>
       <Hero />
-      <StartingProjects />
-      <CloudOperationsCard source="homepage" />
-      <Solutions />
       <Services />
-      <Process />
+      <CloudOperationsCard source="homepage" />
       <CaseStudies />
+      <StartingProjects />
+      <Process />
       <Team />
       <Contact />
     </main>

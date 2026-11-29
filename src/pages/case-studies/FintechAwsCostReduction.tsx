@@ -80,7 +80,7 @@ export default function FintechAwsCostReduction() {
       />
       <Navbar />
 
-      <main className="bg-brand-off-white text-brand-navy">
+      <main id="main-content" tabIndex={-1} className="bg-brand-off-white text-brand-navy">
         <section className="relative overflow-hidden px-6 pb-24 pt-36 md:pb-28 md:pt-44">
           <div className="pointer-events-none absolute -right-32 top-14 h-[30rem] w-[30rem] rounded-full bg-brand-stone/75" />
           <div className="pointer-events-none absolute -left-24 bottom-0 h-56 w-56 rounded-full bg-brand-mint/60" />
@@ -166,7 +166,7 @@ export default function FintechAwsCostReduction() {
                 be connected to workload behaviour, release mechanics, and the
                 configuration the client team would own after the engagement.
               </p>
-              <div className="rounded-[1.5rem] border border-brand-navy/10 bg-brand-mint/45 p-6 text-base text-brand-navy">
+              <div className="rounded-xl border border-brand-navy/10 bg-brand-mint/45 p-6 text-base text-brand-navy">
                 <p className="flex items-start gap-3 font-semibold">
                   <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-brand-teal" />
                   The programme treated reliability and engineering ownership
@@ -196,7 +196,7 @@ export default function FintechAwsCostReduction() {
               {workstreams.map((workstream) => (
                 <article
                   key={workstream.title}
-                  className="rounded-[1.75rem] border border-brand-mint/15 bg-brand-off-white/[0.05] p-7"
+                  className="rounded-xl border border-brand-mint/15 bg-brand-off-white/[0.05] p-7"
                 >
                   <workstream.icon className="h-7 w-7 text-brand-yellow" />
                   <h3 className="mt-8 text-2xl font-bold">
@@ -230,7 +230,7 @@ export default function FintechAwsCostReduction() {
               ].map((outcome) => (
                 <p
                   key={outcome}
-                  className="flex items-start gap-4 rounded-[1.5rem] bg-brand-stone/50 p-6 font-semibold leading-relaxed"
+                  className="flex items-start gap-4 rounded-xl bg-brand-stone/50 p-6 font-semibold leading-relaxed"
                 >
                   <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand-yellow">
                     <Check className="h-4 w-4" />

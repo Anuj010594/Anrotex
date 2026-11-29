@@ -17,7 +17,7 @@ export default function CloudOperations() {
   return <>
     <SEO title="Cloud Operations: AWS Engineering Project | Anrotex" description="Explore Anrotex’s AWS operations API: Terraform infrastructure, Lambda release checks, rollback tests and a documented recovery procedure." path="/portfolio/cloud-operations" structuredData={[breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Cloud Operations", path: "/portfolio/cloud-operations" }])]} />
     <Navbar />
-    <main className="bg-brand-off-white text-brand-navy">
+    <main id="main-content" tabIndex={-1} className="bg-brand-off-white text-brand-navy">
       <PageHero eyebrow="Built by Anrotex" title="Reliable operations. Checked releases. Clear recovery." description="Cloud Operations brings an authenticated requests API, repeatable AWS infrastructure and a tested release procedure together in one engineering project." />
       <section className="px-6 pb-20">
         <div className="container">

@@ -63,14 +63,14 @@ export default function CICDBestPractices() {
         ctaHref="/contact?focus=cicd"
         ctaLabel="Discuss your pipeline"
       >
-        <div className="rounded-[1.75rem] border border-brand-navy/10 bg-brand-stone/55 p-6 md:p-8">
+        <div className="rounded-xl border border-brand-navy/10 bg-brand-stone/55 p-6 md:p-8">
           <p className="!mt-0 text-xs font-bold uppercase tracking-[0.18em] text-brand-navy">A reliable release starts here</p>
           <p className="mt-3 text-xl font-semibold leading-relaxed text-brand-navy">
             Check every change, build from a known commit, control access to
             production, and confirm that the application works after deployment.
           </p>
         </div>
-        <section aria-labelledby="release-kit" className="mt-8 rounded-[1.75rem] bg-brand-mint p-6 md:p-8">
+        <section aria-labelledby="release-kit" className="mt-8 rounded-xl bg-brand-mint p-6 md:p-8">
           <h2 id="release-kit" className="!mt-0 !pt-0">Prepare your next release</h2>
           <p>
             Save the free checklist to record the release owner, tested version,
@@ -307,7 +307,7 @@ export default function CICDBestPractices() {
           <li>The previous release remains available for the agreed recovery period.</li>
         </ul>
 
-        <div className="mt-14 rounded-[1.75rem] border border-brand-navy/10 bg-brand-stone/55 p-6 md:p-8">
+        <div className="mt-14 rounded-xl border border-brand-navy/10 bg-brand-stone/55 p-6 md:p-8">
           <p className="!mt-0 text-xs font-bold uppercase tracking-[0.18em] text-brand-navy">Improve your release process</p>
           <h2 className="!pt-4">Spend less time fixing deployments.</h2>
           <p>

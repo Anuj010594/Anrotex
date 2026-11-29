@@ -71,7 +71,7 @@ export default function KubernetesScalingBestPractices() {
         ctaHref="/kubernetes-scaling"
         ctaLabel="Explore the cluster review"
       >
-        <div className="rounded-[1.75rem] border border-brand-navy/10 bg-brand-stone/55 p-6 md:p-8">
+        <div className="rounded-xl border border-brand-navy/10 bg-brand-stone/55 p-6 md:p-8">
           <p className="m-0 text-xs font-bold uppercase tracking-[0.18em] text-brand-navy">
             The operating principle
           </p>
@@ -515,7 +515,7 @@ kubectl -n scaling-demo describe pod <pending-pod-name>`}</code></pre>
           <li>Optimizing node utilisation without protecting workload reliability.</li>
         </ul>
 
-        <div className="mt-14 rounded-[2rem] bg-brand-mint p-7 md:p-10">
+        <div className="mt-14 rounded-xl bg-brand-mint p-7 md:p-10">
           <p className="!m-0 text-xs font-bold uppercase tracking-[0.18em] text-brand-navy">
             From autoscaling symptoms to a safe plan
           </p>

@@ -22,7 +22,7 @@ export default function About() {
       breadcrumbSchema([{ name: "Home", path: "/" }, { name: "About", path: "/about" }]),
     ]} />
     <Navbar />
-    <main className="bg-brand-off-white text-brand-navy">
+    <main id="main-content" tabIndex={-1} className="bg-brand-off-white text-brand-navy">
       <PageHero eyebrow="About Anrotex" title="Work directly with the engineers building your cloud infrastructure." description="We help small product teams and development agencies with AWS costs, release pipelines and infrastructure. Start with a defined piece of work, agree how it will be checked, and leave your team with code and instructions they can use." />
       <section className="px-6 pb-16">
         <div className="container grid gap-8 lg:grid-cols-2">

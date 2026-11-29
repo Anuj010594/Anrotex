@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, useState } from "react";
 import { Routes, Route, useLocation } from "react-router-dom";
+import SiteExperience from "./components/SiteExperience";
 import ScrollToTop from "./components/ScrollToTop";
 import AnalyticsPreferences from "./components/AnalyticsPreferences";
 import ErrorBoundary from "./components/ErrorBoundary";
@@ -82,7 +83,7 @@ function App() {
   const { pathname, search, hash } = useLocation();
 
   return (
-    <>
+    <SiteExperience>
       <ErrorBoundary key={pathname} fallback={<PageLoadError retryUrl={`${pathname}${search}${hash}`} />}>
         <Suspense fallback={<p role="status" className="p-8 text-brand-navy">Loading page…</p>}>
           <ScrollToTop />
@@ -130,7 +131,7 @@ function App() {
         <DeferredTelemetry />
       </ErrorBoundary>
       <AnalyticsPreferences />
-    </>
+    </SiteExperience>
   );
 }
 

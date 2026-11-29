@@ -50,7 +50,7 @@ export default function Solutions() {
             <motion.div
               key={outcome.label}
               className="bg-brand-off-white p-6 md:p-7"
-              initial={{ opacity: 0, y: 18 }}
+              initial={false}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.45, delay: index * 0.06 }}

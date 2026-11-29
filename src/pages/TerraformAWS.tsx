@@ -27,7 +27,7 @@ export default function TerraformAWS() {
         breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Services", path: "/services" }, { name: "Terraform AWS setup", path: "/terraform-aws" }]),
       ]} />
       <Navbar />
-      <main className="bg-brand-off-white text-brand-navy">
+      <main id="main-content" tabIndex={-1} className="bg-brand-off-white text-brand-navy">
         <PageHero eyebrow="Terraform AWS Foundation" title="Terraform AWS setup for your next application." description="Give your team AWS environments they can review, rebuild and maintain. We use Terraform to define the infrastructure in code, then test the agreed setup and hand it over to your engineers." />
         <section id="terraform-foundation" aria-labelledby="foundation-heading" className="scroll-mt-24 px-6 pb-20">
           <div className="container grid gap-10 lg:grid-cols-[1.1fr_1fr]">
