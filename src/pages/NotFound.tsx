@@ -15,7 +15,7 @@ export default function NotFound() {
         <h1>404</h1>
         <h2>This page isn’t here.</h2>
         <p>The address may have changed. Explore our services or head back to the homepage.</p>
-        <div className="mt-8 flex flex-wrap gap-6"><Link to="/" className="button-primary">Return to home <ArrowUpRight size={18} aria-hidden="true" /></Link><Link to="/services" className="text-link !mt-0">Explore services <ArrowUpRight size={18} aria-hidden="true" /></Link></div>
+        <div className="mt-8 flex flex-wrap gap-6"><Link to="/" className="studio-button">Return to home <span><ArrowUpRight size={18} aria-hidden="true" /></span></Link><Link to="/services" className="text-link !mt-0">Explore services <ArrowUpRight size={18} aria-hidden="true" /></Link></div>
       </div>
     </main>
     <Footer />

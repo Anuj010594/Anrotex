@@ -1,0 +1,56 @@
+Anrotex infrastructure-studio redesign — 29 November 2026
+
+Local review on main. Production has not been changed.
+Supersedes the unpublished editorial preview at 398a015.
+
+References inspected live, including their desktop visual presentation:
+https://www.baseten.co/ — large typography and a substantial technical visual.
+https://oxide.computer/ — engineering explained through material, product and system detail.
+https://www.metalab.com/ — distinctive art direction and generous project presentation.
+These informed the design principles; their assets, copy and code were not reused.
+
+Implemented:
+- A new homepage composition, full-width navigation and locally hosted Geist type.
+- Original silver/graphite/copper architectural infrastructure artwork, with gentle
+  transform-only motion and responsive WebP sources (1942x809 and 960x400).
+- Clear service capabilities, an interactive pass/fail release explanation linked
+  to the real Cloud Operations project and Lambda guide, and a stronger case-study layout.
+- Visible engagement prices, new engineering-guide previews and a simplified founder section.
+- A redesigned dark footer, shared inner-page typography, service/pricing surfaces,
+  article reading layout and blog listing. Fixed the existing featured-guide text overlap
+  and staggered section-link alignment while reviewing the blog.
+- The homepage now takes visitors to the existing enquiry page; the Services page
+  and standalone enquiry form retain their existing form handling and recovery behaviour.
+- Existing routes, metadata, structured data, article/download content and legal policies retained.
+- No new client-result claims or claims of another live AWS test.
+
+Artwork:
+Generated using the built-in image_gen tool, then encoded into WebP for this project.
+Decorative architectural concept artwork, not a photograph of a client installation.
+public/images/studio/infrastructure-wide.webp — approximately 133 KB.
+public/images/studio/infrastructure-small.webp — approximately 40 KB.
+The final generation prompt is in docs/site-redesign-studio-art-prompt-2026-11-29.txt.
+Geist is served locally with the official OFL license.
+
+Validation:
+- Production build and 27-page prerender passed.
+- SEO checks passed all public routes, hosting configuration and missing-page responses.
+- All 18 tests passed. Application and API type checks and scoped ESLint passed.
+- All 27 public routes plus the 404 page rendered at 320px with one H1, no
+  document-level horizontal overflow and no page-load fallback.
+- Manual desktop and phone review of the homepage, navigation, project interaction,
+  Insights page and enquiry entry point.
+- Mobile keyboard focus wraps within the menu; Escape returns focus to the toggle
+  and restores body scrolling.
+- Pause control stops the hero animation and hides cursor feedback.
+- Failed-release control changes the selected outcome and explanatory text.
+- Homepage AWS scope link reaches Services, then the AWS enquiry link opens the form
+  with AWS Infrastructure Review selected and the correct heading.
+- No new browser errors during production-preview checks.
+- Asset dimensions checked; image responsive descriptors match their actual sizes.
+- No enquiry submitted, no production deployment, no social post or AWS operation.
+
+Local preview: http://127.0.0.1:8098/?analytics=off
+Evidence: docs/analytics/2026-11-29/redesign-studio/
+
+Unrelated tracked marketing changes and private untracked files are excluded.

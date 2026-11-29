@@ -1,14 +1,13 @@
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import Services from "@/components/Services";
-import Process from "@/components/Process";
+import CloudScene from "@/components/CloudScene";
 import CaseStudies from "@/components/CaseStudies";
 import Team from "@/components/Team" ;
-import Contact from "@/components/Contact";
+import LatestInsights from "@/components/LatestInsights";
 import Footer from "@/components/Footer";
 import SEO from "@/components/SEO";
 import StartingProjects from "@/components/StartingProjects";
-import EngineeringStatement from "@/components/EngineeringStatement";
 
 const Index = () => (
   <>
@@ -22,12 +21,11 @@ const Index = () => (
     <main id="main-content" tabIndex={-1}>
       <Hero />
       <Services />
+      <CloudScene />
       <CaseStudies />
-      <EngineeringStatement />
       <StartingProjects />
-      <Process />
+      <LatestInsights />
       <Team />
-      <Contact />
     </main>
     <Footer />
   </>

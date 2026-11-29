@@ -1,0 +1,14 @@
+Generated with the built-in image_gen tool for Anrotex's local website redesign.
+Artwork is decorative architectural concept art, not a depiction of a client system or an Anrotex hardware product.
+
+Project files:
+public/images/studio/infrastructure-wide.webp
+public/images/studio/infrastructure-small.webp
+
+Final generation prompt:
+Use case: stylized-concept.
+Asset type: wide cinematic hero artwork for Anrotex, a premium cloud infrastructure and DevOps engineering consultancy website. This is decorative architectural artwork, not a real product photograph or UI mockup.
+Create an exquisitely crafted, photorealistic architectural scale model of a cloud infrastructure network. A large rectangular charcoal plinth fills the composition, seen from a controlled three-quarter overhead perspective. On it are 5 clusters of thin upright brushed aluminium server blades, densely spaced precise fins, several low machined graphite blocks, and stepped geometric interconnections. A single purposeful continuous narrow copper-orange routing strip threads between the clusters along right-angle routes, slightly recessed into the base, with tiny copper connection details. A large elegant aluminium frame bridges the centre, reminiscent of engineered load-bearing architecture. The model is precise and physically plausible with immaculate industrial-design detail.
+Style: premium architectural product photography, restrained Swiss design art direction, sophisticated tactile machined materials. Studio lighting from upper left creates crisp long shadows and soft silver highlights. Charcoal black set, rich detail in shadows, subtle very fine material grain. No haze, no bokeh blur, no glow.
+Composition: landscape 2.4:1, structure across the whole width; diagonal perspective converges upward right, low viewpoint but enough overhead to see routing. All elements grounded. Keep lower left quieter dark space for separate HTML label, but render absolutely no text. Dark background #181818 merges seamlessly into rectangular web section. Silver, graphite and tiny warm copper orange accents only.
+Avoid: floating cubes, fluffy clouds, blue/purple neon, gradients, generic sci-fi city, robots, literal cloud symbols, random cables, logos, letters, typography, UI screens, dashboards, charts, people, watermarks. Should look like a beautifully photographed bespoke physical model, not a stock AI illustration.

@@ -23,7 +23,7 @@ const Footer = () => (
   <footer className="site-footer bg-brand-navy px-6 pb-8 pt-20 text-brand-off-white">
     <div className="container">
       <div className="footer-invitation">
-        <div><p className="engineering-label">Let’s talk about the work</p><h2>A better foundation<br />for your next release.</h2></div>
+        <div><p className="engineering-label">Let’s build what’s next</p><h2>Tell us what<br />you’re building.</h2><p className="footer-intro">A first conversation with an engineer. A clear plan for the work ahead.</p></div>
         <TrackedLink to="/contact" eventSource="footer-project" className="footer-arrow" aria-label="Discuss your next project"><ArrowUpRight aria-hidden="true" /></TrackedLink>
       </div>
       <div className="grid gap-12 border-b border-brand-mint/20 pb-16 md:grid-cols-2 lg:grid-cols-[1.4fr_0.8fr_0.8fr]">
@@ -136,6 +136,7 @@ const Footer = () => (
         </div>
       </div>
 
+      <div className="footer-wordmark" aria-hidden="true">Anrotex<span>↗</span></div>
       <nav aria-label="Policies" className="flex flex-wrap items-center gap-x-6 gap-y-3 pt-7 text-xs text-brand-stone">
         <Link to="/privacy-policy" className="underline underline-offset-2 hover:text-brand-off-white">Privacy policy</Link>
         <Link to="/terms-of-use" className="underline underline-offset-2 hover:text-brand-off-white">Website terms</Link>

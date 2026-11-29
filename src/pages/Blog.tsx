@@ -154,7 +154,7 @@ export default function Blog() {
                       Read the full guide <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
                     </TrackedLink>
                     <p className="mt-6 border-t border-brand-navy/15 pt-5 text-sm font-semibold text-brand-teal">Or go straight to:</p>
-                    <ul className="mt-3 space-y-3">
+                    <ul className="mt-3">
                       {post.sections.map((section) => (
                         <li key={section.id}>
                           <TrackedLink to={`${post.link}#${section.id}`} eventName="Article Click" eventSource="blog-section" className="text-sm font-semibold underline decoration-brand-teal/40 underline-offset-4 hover:decoration-brand-teal">

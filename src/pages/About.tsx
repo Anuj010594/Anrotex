@@ -38,7 +38,7 @@ export default function About() {
           <TrackedLink to="/services#service-questions" eventName="Service Click" eventSource="about-service-questions" className="mt-5 inline-block font-semibold underline underline-offset-4">Compare projects and how we work</TrackedLink>
         </div>
       </section>
-      <Team />
+      <Team showAboutLink={false} />
       <section id="anuj-dhadge" className="scroll-mt-28 bg-brand-stone/60 px-6 py-16 md:py-20">
         <div className="container grid gap-8 lg:grid-cols-2">
           <div><p className="text-sm font-semibold">Anuj Dhadge · Co-Founder · DevOps Engineer</p><h2 className="mt-4 text-3xl font-bold">Technical guidance from the people doing the work.</h2><p className="mt-5 leading-relaxed text-brand-teal">Anuj focuses on application architecture and cost optimization. He reviews Anrotex’s guides on AWS costs, release pipelines, Kubernetes scaling and Lambda rollback.</p><p className="mt-4 leading-relaxed text-brand-teal">The guides explain the decisions behind a change, the checks to run and the limits to consider before applying it to your own systems.</p><a href="https://www.linkedin.com/in/anuj-dhadge-929963408/" className="mt-5 inline-block font-semibold underline underline-offset-4">Connect with Anuj on LinkedIn</a></div>

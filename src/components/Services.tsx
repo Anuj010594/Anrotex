@@ -1,14 +1,38 @@
-import { ArrowUpRightIcon } from "@phosphor-icons/react";
+import { ArrowUpRightIcon, BracketsCurlyIcon, GitBranchIcon, ChartLineDownIcon, CirclesFourIcon } from "@phosphor-icons/react";
 import TrackedLink from "./TrackedLink";
+
 const services = [
-  { title: "Spend less on the right things.", name: "AWS cost optimization", description: "Find the waste worth fixing. Understand cost, performance and risk before changing your infrastructure.", link: "/aws-cost-optimization" },
-  { title: "Make releases routine.", name: "CI/CD automation", description: "Build a repeatable route from commit to deployment, with checks and a recovery path your team understands.", link: "/ci-cd-automation" },
-  { title: "Build a foundation you can repeat.", name: "Terraform & AWS", description: "Put environments, permissions and networking into code. Leave with a setup your engineers can maintain.", link: "/terraform-aws" },
-  { title: "Keep the application dependable.", name: "Kubernetes & operations", description: "Improve scaling, monitoring and recovery around the way your application actually behaves.", link: "/kubernetes-scaling" },
+  { title: "A foundation you can build on.", name: "Cloud infrastructure", description: "Repeatable AWS environments, clear access controls and Terraform your team can maintain.", path: "/terraform-aws", icon: BracketsCurlyIcon },
+  { title: "A better path to production.", name: "CI/CD & release engineering", description: "Build, test and deploy with fewer manual steps and a recovery plan when a release fails.", path: "/ci-cd-automation", icon: GitBranchIcon },
+  { title: "Every cloud dollar, considered.", name: "AWS cost optimization", description: "Understand the bill, find the waste and make changes that protect performance.", path: "/aws-cost-optimization", icon: ChartLineDownIcon },
+  { title: "Ready for the next busy day.", name: "Kubernetes & operations", description: "Scaling, monitoring and reliability shaped around how your application actually runs.", path: "/kubernetes-scaling", icon: CirclesFourIcon },
 ];
+
 export default function Services() {
-  return <section id="services" className="services-section"><div className="site-container services-layout">
-    <div className="services-intro" data-reveal><p className="section-kicker">What we help you change</p><h2 className="heading-2">Good products need<br />solid foundations.</h2><p className="body-3">Bring us the infrastructure work holding your team back. We will agree a useful first step and build it with you.</p><TrackedLink to="/services" eventSource="services-intro" className="text-link button-sm">Compare all services <ArrowUpRightIcon size={20} aria-hidden="true" /></TrackedLink><TrackedLink to="/solutions" eventName="Service Click" eventSource="homepage-agency" className="agency-note caption-1">Delivering for a client? Explore agency support <ArrowUpRightIcon size={16} aria-hidden="true" /></TrackedLink></div>
-    <div className="service-list">{services.map((service,index)=><TrackedLink key={service.name} to={service.link} eventName="Service Click" eventSource={`services-card:${service.name}`} className="service-row" data-reveal><span className="service-index caption-4">0{index+1}</span><div><p className="service-name caption-2">{service.name}</p><h3 className="heading-5">{service.title}</h3><p className="body-6">{service.description}</p></div><ArrowUpRightIcon size={24} aria-hidden="true" /></TrackedLink>)}</div>
-  </div></section>;
+  return (
+    <section id="expertise" className="expertise-section">
+      <div className="site-container">
+        <div className="studio-section-head" data-reveal>
+          <p className="section-kicker">What we do</p>
+          <div><h2>More room to build.<br /><span>Less holding you back.</span></h2>
+            <p>Bring us the infrastructure work that needs attention. We work with your engineers, agree a clear scope and see it through.</p>
+          </div>
+        </div>
+        <div className="capability-grid">
+          {services.map(({ icon: Icon, ...service }, index) => (
+            <TrackedLink key={service.path} to={service.path} eventName="Service Click" eventSource="homepage-services" className="capability" data-reveal>
+              <div className="capability-top"><Icon size={32} weight="light" aria-hidden="true" /><span>0{index + 1}</span></div>
+              <p className="capability-name">{service.name}</p><h3>{service.title}</h3>
+              <p className="capability-description">{service.description}</p>
+              <span className="capability-arrow"><ArrowUpRightIcon size={22} aria-hidden="true" /></span>
+            </TrackedLink>
+          ))}
+        </div>
+        <div className="expertise-bottom">
+          <TrackedLink to="/solutions" eventName="Service Click" eventSource="homepage-agencies">Delivering for a client? Meet your cloud delivery partner. <ArrowUpRightIcon size={18} aria-hidden="true" /></TrackedLink>
+          <TrackedLink to="/services" eventName="Service Click" eventSource="homepage-services-overview" className="underlined-link">Compare all services <ArrowUpRightIcon size={18} aria-hidden="true" /></TrackedLink>
+        </div>
+      </div>
+    </section>
+  );
 }

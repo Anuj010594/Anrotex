@@ -16,22 +16,11 @@ export default function SiteExperience({ children }: { children: ReactNode }) {
         reveal.unobserve(entry.target);
       }
     }, { threshold: 0.08 });
-    const words = new IntersectionObserver(entries => {
-      for (const entry of entries) if (entry.isIntersecting) {
-        entry.target.setAttribute('data-visible', 'true');
-        words.unobserve(entry.target);
-      }
-    }, { rootMargin: '0px 0px -15% 0px', threshold: 0.5 });
     const setup = () => {
       document.querySelectorAll<HTMLElement>('[data-reveal]:not([data-observed])').forEach(el => {
         el.dataset.observed = 'true';
         if (el.getBoundingClientRect().top > window.innerHeight) el.dataset.revealPending = 'true';
         reveal.observe(el);
-      });
-      document.querySelectorAll<HTMLElement>('[data-word-reveal]:not([data-observed])').forEach((el,index) => {
-        el.dataset.observed = 'true';
-        el.style.setProperty('--word-delay', `${index * 45}ms`);
-        words.observe(el);
       });
     };
     setup();
@@ -39,7 +28,7 @@ export default function SiteExperience({ children }: { children: ReactNode }) {
     const changes = new MutationObserver(setup);
     changes.observe(document.getElementById('root')!, {childList:true,subtree:true});
     return () => {
-      reveal.disconnect(); words.disconnect(); changes.disconnect();
+      reveal.disconnect(); changes.disconnect();
       document.querySelectorAll('[data-observed]').forEach(el=>{el.removeAttribute('data-observed'); el.removeAttribute('data-reveal-pending');});
     };
   }, [pathname, paused]);

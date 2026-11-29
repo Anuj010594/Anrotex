@@ -21,18 +21,18 @@ export default {
 
     extend: {
       fontFamily: {
-        heading: ["Manrope", "ui-sans-serif", "system-ui", "sans-serif"],
-        body: ["Manrope", "ui-sans-serif", "system-ui", "sans-serif"],
+        heading: ["Geist", "ui-sans-serif", "system-ui", "sans-serif"],
+        body: ["Geist", "ui-sans-serif", "system-ui", "sans-serif"],
       },
 
       colors: {
         brand: {
           navy: "#181818",
           "off-white": "#FAFAFA",
-          mint: "#E1E9E4",
-          yellow: "#DCE8DF",
+          mint: "#EDE9E2",
+          yellow: "#F0B69D",
           teal: "#626262",
-          stone: "#F0F0F0",
+          stone: "#F0F0ED",
         },
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
@@ -77,9 +77,9 @@ export default {
       },
 
       borderRadius: {
-        xl: "0.75rem",
-        "2xl": "1rem",
-        "3xl": "1.5rem",
+        xl: "0.375rem",
+        "2xl": "0.5rem",
+        "3xl": "0.75rem",
         lg: "var(--radius)",
         md: "calc(var(--radius) - 2px)",
         sm: "calc(var(--radius) - 4px)",

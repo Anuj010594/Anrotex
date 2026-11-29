@@ -37,7 +37,7 @@ const cases = [
 export default function CaseStudies() {
   const featured=cases[0];
   return <section id="cases" className="case-section"><div className="site-container">
-    <div className="section-heading" data-reveal><div><p className="section-kicker">Selected outcomes</p><h2 className="heading-2">The work has to<br />make a difference.</h2></div><p className="body-3">Cost, release speed and reliability. The measures that matter after the handover.</p></div>
+    <div className="section-heading" data-reveal><div><p className="section-kicker">Selected outcomes</p><h2 className="heading-2">The work,<br />in numbers.</h2></div><p className="body-3">Cost, release speed and reliability. The measures that matter after the handover.</p></div>
     <article className="featured-case" data-reveal>
       <div className="case-stat"><span className="caption-2">Payments platform / AWS &amp; Kubernetes</span><strong>{featured.metric}</strong><p className="title-2">{featured.metricLabel}</p></div>
       <div className="case-copy"><h3 className="heading-4">{featured.title}</h3><p className="body-3">{featured.details}</p><div className="case-support caption-1">{featured.supporting.map(item=><span key={item}>{item}</span>)}</div><TrackedLink to={featured.href} eventName="Case Study Click" eventSource="case-studies-grid" className="text-link button-sm">Read the case study <ArrowUpRightIcon size={20} aria-hidden="true" /></TrackedLink></div>

@@ -43,7 +43,7 @@ export default function Navbar() {
         <div className="nav-links">{navLinks()}</div>
         <div className="nav-actions">
           <button type="button" className="motion-toggle" onClick={toggle} aria-label={paused?"Enable animation":"Pause animation"} title={paused?"Enable animation":"Pause animation"}>{paused?<PlayIcon size={16} aria-hidden="true" />:<PauseIcon size={16} aria-hidden="true" />}</button>
-          <TrackedLink to="/contact" eventSource="desktop-navigation" className="nav-contact button-sm">Let’s talk <ArrowUpRightIcon size={16} aria-hidden="true" /></TrackedLink>
+          <TrackedLink to="/contact" eventSource="desktop-navigation" className="nav-contact button-sm">Start a project <ArrowUpRightIcon size={16} aria-hidden="true" /></TrackedLink>
           <button ref={menuButton} type="button" className="menu-toggle" aria-label={open?'Close navigation':'Open navigation'} aria-expanded={open} aria-controls="mobile-navigation" onClick={()=>setOpen(!open)}><span/><span/></button>
         </div>
       </div>
