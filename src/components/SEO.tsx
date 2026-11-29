@@ -19,6 +19,7 @@ type SEOProps = {
   imageWidth?: number;
   imageHeight?: number;
   type?: "website" | "article";
+  pageType?: "WebPage" | "ContactPage" | "CollectionPage";
   noIndex?: boolean;
   structuredData?: JsonLd | JsonLd[];
 };
@@ -32,6 +33,7 @@ const SEO = ({
   imageWidth = 1200,
   imageHeight = 630,
   type = "website",
+  pageType = "WebPage",
   noIndex = false,
   structuredData = [],
 }: SEOProps) => {
@@ -40,7 +42,7 @@ const SEO = ({
   const schemas = Array.isArray(structuredData) ? structuredData : [structuredData];
   const pageSchema: JsonLd = {
     "@context": "https://schema.org",
-    "@type": "WebPage",
+    "@type": pageType,
     "@id": `${canonical}#webpage`,
     url: canonical,
     name: title,

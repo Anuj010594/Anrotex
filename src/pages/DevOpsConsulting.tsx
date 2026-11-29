@@ -1,5 +1,5 @@
-import { ArrowRightIcon as ArrowRight, CheckIcon as Check, GitBranchIcon as GitBranch } from "@phosphor-icons/react";
-import { Link } from "react-router-dom";
+import ServiceHero from "@/components/ServiceHero";
+import { ArrowRightIcon as ArrowRight, CheckIcon as Check } from "@phosphor-icons/react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import SEO from "@/components/SEO";
@@ -37,35 +37,8 @@ export default function DevOpsConsulting() {
         breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Services", path: "/services" }, { name: "DevOps Consulting", path: "/devops-consulting" }]),
       ]} />
       <Navbar />
-      <main id="main-content" tabIndex={-1} className="bg-brand-off-white text-brand-navy">
-        <section className="service-hero px-6 pb-20 pt-32 md:pb-24 md:pt-40">
-          <div className="mx-auto max-w-6xl">
-            <nav aria-label="Breadcrumb" className="flex flex-wrap gap-2 text-sm font-semibold text-brand-teal">
-              <Link to="/">Home</Link><span aria-hidden="true">/</span><Link to="/services">Services</Link><span aria-hidden="true">/</span><span aria-current="page">DevOps consulting</span>
-            </nav>
-            <div className="mt-12 grid items-center gap-12 lg:grid-cols-[1.2fr_0.8fr]">
-              <div>
-                <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand-teal">Founder-led DevOps consulting</p>
-                <h1 className="mt-5 text-4xl font-bold leading-[1.05] tracking-[-0.045em] sm:text-5xl lg:text-6xl">DevOps consulting for infrastructure your team can operate.</h1>
-                <p className="mt-6 max-w-2xl text-lg leading-relaxed text-brand-teal">Anrotex helps engineering teams improve releases, cloud reliability and infrastructure efficiency. Start with the bottleneck, agree a practical scope, and leave with changes your team understands.</p>
-                <div className="mt-8 flex flex-wrap gap-4">
-                  <TrackedLink to="/contact?focus=devops" eventSource="devops-hero" className="inline-flex items-center gap-2 rounded-full bg-brand-navy px-6 py-4 font-bold text-brand-off-white transition hover:bg-brand-teal">Discuss your DevOps needs <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" /></TrackedLink>
-                  <a href="#deliverables" className="inline-flex items-center rounded-full border border-brand-navy/20 px-6 py-4 font-bold hover:bg-brand-stone">See what you receive</a>
-                </div>
-                <p className="mt-5 text-sm text-brand-teal">Free initial consultation · Scope agreed before implementation</p>
-              </div>
-              <aside className="service-summary" aria-label="Engagement stages">
-                <GitBranch className="h-8 w-8 text-brand-yellow" aria-hidden="true" />
-                <h2 className="mt-6 text-2xl font-bold">From a recurring problem to a maintainable solution.</h2>
-                <ol className="mt-6 space-y-5">
-                  {[["Assess", "Find the bottleneck and record the starting point."], ["Implement", "Make the agreed changes and verify their effect."], ["Hand over", "Leave the configuration and operating knowledge with your team."]].map(([title, text], index) => (
-                    <li key={title} className="flex gap-4 border-t border-brand-mint/20 pt-5"><span className="text-sm font-bold text-brand-yellow">0{index + 1}</span><div><p className="font-bold">{title}</p><p className="mt-1 text-sm leading-relaxed text-brand-stone">{text}</p></div></li>
-                  ))}
-                </ol>
-              </aside>
-            </div>
-          </div>
-        </section>
+      <main id="main-content" tabIndex={-1} className="service-studio-page text-brand-navy">
+        <ServiceHero service="devops" />
         <section className="border-y border-brand-navy/10 bg-brand-stone/50 px-6 py-16">
           <div className="mx-auto grid max-w-6xl gap-8 md:grid-cols-2 md:gap-16">
             <div><h2 className="text-3xl font-bold tracking-tight">When outside DevOps help is useful</h2><p className="mt-4 leading-relaxed text-brand-teal">For startups, growing product teams and established engineering organizations with a specific delivery or infrastructure problem. We work alongside the people who will own the system afterwards.</p></div>

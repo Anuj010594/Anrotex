@@ -120,6 +120,7 @@ export default function Blog() {
         title="DevOps, Kubernetes & AWS Insights | Anrotex"
         description="Practical engineering guides on AWS cost optimization, CI/CD automation, Kubernetes scaling, cloud reliability, and modern DevOps practices."
         path="/blog"
+        pageType="CollectionPage"
         structuredData={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Insights", path: "/blog" }])}
       />
       <Navbar />

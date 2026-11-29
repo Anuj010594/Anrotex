@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowUpRightIcon } from "@phosphor-icons/react";
 import { Link, useLocation } from "react-router-dom";
 import TrackedLink from "@/components/TrackedLink";
-import { useMotionPreference } from "@/hooks/use-motion-preference";
 
 const links = [
   { label: "Services", path: "/services" }, { label: "Our work", path: "/case-studies" },
@@ -10,11 +9,17 @@ const links = [
 ];
 export default function Navbar() {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const { pathname } = useLocation();
-  const { paused, toggle } = useMotionPreference();
   const menuButton = useRef<HTMLButtonElement>(null);
   const navigation = useRef<HTMLElement>(null);
   useEffect(() => { setOpen(false); }, [pathname]);
+  useEffect(() => {
+    const sync = () => setScrolled(window.scrollY > 24);
+    sync();
+    window.addEventListener("scroll", sync, { passive: true });
+    return () => window.removeEventListener("scroll", sync);
+  }, []);
   useEffect(() => {
     if (!open) return;
     const overflow = document.body.style.overflow;
@@ -37,12 +42,11 @@ export default function Navbar() {
   const navLinks = () => links.map(link=><Link key={link.path} to={link.path} aria-current={pathname===link.path||pathname.startsWith(link.path+'/')?'page':undefined} onClick={()=>setOpen(false)} className="title-4">{link.label}</Link>);
   return <>
     <a href="#main-content" className="skip-link">Skip to content</a>
-    <nav ref={navigation} className="site-nav" data-open={open} aria-label={open?"Navigation menu":"Main navigation"} role={open?"dialog":undefined} aria-modal={open?true:undefined}>
+    <nav ref={navigation} className="site-nav" data-open={open} data-scrolled={scrolled || pathname !== "/"} aria-label={open?"Navigation menu":"Main navigation"} role={open?"dialog":undefined} aria-modal={open?true:undefined}>
       <div className="nav-inner">
         <Link to="/" className="brand-lockup" aria-label="Anrotex home"><img src="/Anrotex-mark.png" width="32" height="32" alt="" aria-hidden="true" /><span>Anrotex</span></Link>
         <div className="nav-links">{navLinks()}</div>
         <div className="nav-actions">
-          <button type="button" className="motion-toggle" onClick={toggle} aria-label="Page motion" aria-pressed={!paused} title="Turn page animation on or off">Motion <span>{paused ? "off" : "on"}</span></button>
           <TrackedLink to="/contact" eventSource="desktop-navigation" className="nav-contact button-sm">Start a project <ArrowUpRightIcon size={16} aria-hidden="true" /></TrackedLink>
           <button ref={menuButton} type="button" className="menu-toggle" aria-label={open?'Close navigation':'Open navigation'} aria-expanded={open} aria-controls="mobile-navigation" onClick={()=>setOpen(!open)}><span/><span/></button>
         </div>

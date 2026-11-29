@@ -10,6 +10,7 @@ export default function ContactPage() {
         title="Book a DevOps Consultation | Anrotex"
         description="Talk with Anrotex about cloud costs, CI/CD, Kubernetes, reliability, observability, or infrastructure modernization. Reply within one business day."
         path="/contact"
+        pageType="ContactPage"
       />
       <Navbar />
       <main id="main-content" tabIndex={-1} className="min-h-screen">

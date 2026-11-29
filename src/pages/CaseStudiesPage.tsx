@@ -12,6 +12,7 @@ export default function CaseStudiesPage() {
         title="DevOps & Cloud Engineering Case Studies | Anrotex"
         description="See how Anrotex helps engineering teams reduce AWS costs, accelerate releases, migrate to Kubernetes, and improve cloud security and reliability."
         path="/case-studies"
+        pageType="CollectionPage"
       />
       <Navbar />
       <main id="main-content" tabIndex={-1} className="min-h-screen">

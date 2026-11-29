@@ -1,7 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { MotionConfig } from "framer-motion";
 
-import { MotionPreference } from "@/hooks/use-motion-preference";
 import { useLocation } from "react-router-dom";
 
 export default function SiteExperience({ children }: { children: ReactNode }) {
@@ -11,15 +9,18 @@ export default function SiteExperience({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (paused || !('IntersectionObserver' in window)) return;
     const reveal = new IntersectionObserver(entries => {
-      for (const entry of entries) if (entry.isIntersecting) {
-        entry.target.setAttribute('data-visible', 'true');
-        reveal.unobserve(entry.target);
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.setAttribute('data-visible', 'true');
+          reveal.unobserve(entry.target);
+        } else if (entry.boundingClientRect.top > window.innerHeight) {
+          entry.target.setAttribute('data-reveal-pending', 'true');
+        }
       }
     }, { threshold: 0.08 });
     const setup = () => {
       document.querySelectorAll<HTMLElement>('[data-reveal]:not([data-observed])').forEach(el => {
         el.dataset.observed = 'true';
-        if (el.getBoundingClientRect().top > window.innerHeight) el.dataset.revealPending = 'true';
         reveal.observe(el);
       });
     };
@@ -34,11 +35,7 @@ export default function SiteExperience({ children }: { children: ReactNode }) {
   }, [pathname, paused]);
   useEffect(() => {
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const sync = () => {
-      let saved = false;
-      try { saved = localStorage.getItem("anrotex-motion") === "paused"; } catch { /* Storage is optional. */ }
-      setPaused(media.matches || saved);
-    };
+    const sync = () => setPaused(media.matches);
     sync();
     media.addEventListener("change", sync);
     return () => media.removeEventListener("change", sync);
@@ -74,15 +71,8 @@ export default function SiteExperience({ children }: { children: ReactNode }) {
       pointer.removeEventListener("change", hide);
     };
   }, [paused]);
-  const toggle = () => {
-    const next = !paused;
-    setPaused(next);
-    try { localStorage.setItem("anrotex-motion", next ? "paused" : "playing"); } catch { /* Keep the control usable without storage. */ }
-  };
-  return <MotionPreference.Provider value={{ paused, toggle }}>
-    <MotionConfig reducedMotion={paused ? "always" : "user"}>
+  return <>
       {children}
       <div ref={cursor} className="cursor-halo" aria-hidden="true"><span /></div>
-    </MotionConfig>
-  </MotionPreference.Provider>;
+    </>;
 }

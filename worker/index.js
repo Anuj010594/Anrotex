@@ -1,8 +1,13 @@
 const worker = {
   async fetch(request, env) {
     const url = new URL(request.url);
-    if (url.pathname === "/portfolio/cloud-operations/index.html") {
-      url.pathname = "/portfolio/cloud-operations";
+    const originalUrl = url.href;
+    if (["anrotex.com", "www.anrotex.com"].includes(url.hostname)) {
+      url.protocol = "https:";
+      url.hostname = "www.anrotex.com";
+    }
+    url.pathname = url.pathname.replace(/\/index\.html$/, "").replace(/\/+$/, "") || "/";
+    if (url.href !== originalUrl) {
       return Response.redirect(url.href, 308);
     }
     const response = await env.ASSETS.fetch(request);

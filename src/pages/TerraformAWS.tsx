@@ -1,7 +1,7 @@
 import { ArrowRightIcon as ArrowRight, CheckCircleIcon as CheckCircle2 } from "@phosphor-icons/react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import PageHero from "@/components/PageHero";
+import ServiceHero from "@/components/ServiceHero";
 import SEO from "@/components/SEO";
 import TrackedLink from "@/components/TrackedLink";
 import { breadcrumbSchema, serviceSchema } from "@/lib/seo";
@@ -27,9 +27,9 @@ export default function TerraformAWS() {
         breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Services", path: "/services" }, { name: "Terraform AWS setup", path: "/terraform-aws" }]),
       ]} />
       <Navbar />
-      <main id="main-content" tabIndex={-1} className="bg-brand-off-white text-brand-navy">
-        <PageHero eyebrow="Terraform AWS Foundation" title="Terraform AWS setup for your next application." description="Give your team AWS environments they can review, rebuild and maintain. We use Terraform to define the infrastructure in code, then test the agreed setup and hand it over to your engineers." />
-        <section id="terraform-foundation" aria-labelledby="foundation-heading" className="scroll-mt-24 px-6 pb-20">
+      <main id="main-content" tabIndex={-1} className="service-studio-page text-brand-navy">
+        <ServiceHero service="terraform" />
+        <section id="terraform-foundation" aria-labelledby="foundation-heading" className="service-scope-section scroll-mt-24 px-6 pb-20">
           <div className="container grid gap-10 lg:grid-cols-[1.1fr_1fr]">
             <div>
               <h2 id="foundation-heading" className="text-3xl font-bold">{foundation.name}</h2>

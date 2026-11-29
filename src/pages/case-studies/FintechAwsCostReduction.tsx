@@ -41,7 +41,7 @@ export default function FintechAwsCostReduction() {
   const title =
     "FinTech AWS Cost Reduction Case Study: 42% Lower Spend | Anrotex";
   const description =
-    "See how Anrotex combined AWS and Kubernetes efficiency, RDS and caching improvements, Terraform, and blue-green delivery to lower cloud spend by 42% and accelerate releases 3×.";
+    "See how Anrotex cut a FinTech company’s AWS costs by 42% and made releases 3× faster through infrastructure, database and deployment improvements.";
 
   return (
     <>

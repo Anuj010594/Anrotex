@@ -2,12 +2,13 @@ import Navbar from "@/components/Navbar";
 import CloudOperationsCard from "@/components/CloudOperationsCard";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
-import PageHero from "@/components/PageHero";
+import ServiceHero from "@/components/ServiceHero";
 import SEO from "@/components/SEO";
 import TrackedLink from "@/components/TrackedLink";
 import { ArrowRightIcon as ArrowRight, CheckCircleIcon as CheckCircle2 } from "@phosphor-icons/react";
 import { breadcrumbSchema, projectCatalogSchema } from "@/lib/seo";
 import { STARTING_PROJECTS } from "@/lib/starting-projects";
+import { useLocation } from "react-router-dom";
 
 const engagements = [
   {
@@ -53,33 +54,36 @@ const engagements = [
 ];
 
 export default function ServicesPage() {
+  const { hash } = useLocation();
   return (
     <>
       <SEO
         title="DevOps & Cloud Engineering Services | Anrotex"
-        description="AWS, CI/CD, Kubernetes and Terraform help for small product teams and development agencies. Compare focused projects, deliverables and what to bring to a first call."
+        description="AWS, CI/CD and Terraform services for small product teams and agencies. Compare project scope, pricing and deliverables, then speak with an engineer."
         path="/services"
         structuredData={[breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Services", path: "/services" }]), projectCatalogSchema]}
       />
       <Navbar />
-      <main id="main-content" tabIndex={-1} className="services-page min-h-screen">
-        <PageHero
-          eyebrow="Cloud and platform engineering"
-          title="DevOps help for your product or your next client project."
-          description="Work directly with the engineers doing the work. Whether you run a small product team or deliver software for clients, we help you reduce AWS costs, improve releases and build infrastructure your team can maintain."
-        />
+      <main id="main-content" tabIndex={-1} className="services-page service-studio-page min-h-screen" data-section-target={hash || undefined}>
+        <ServiceHero service="services" />
         <section id="starting-projects" aria-labelledby="starting-projects-heading" className="scroll-mt-24 bg-brand-off-white px-6 pb-20 md:pb-28">
           <div className="container">
             <h2 id="starting-projects-heading" className="text-3xl font-bold tracking-tight text-brand-navy md:text-4xl">Start with one project.</h2>
             <p className="mt-4 max-w-3xl leading-relaxed text-brand-teal">Choose a focused piece of work with a clear price, scope and handover. Each option is a separate engagement. We confirm fit and agree the scope in writing before work starts.</p>
             <div className="service-offer-list">
-              {STARTING_PROJECTS.map((project) => (
+              {STARTING_PROJECTS.map((project) => {
+                const image = `/images/studio/service-${project.focus === "aws-review" ? "aws" : project.focus === "cicd-setup" ? "cicd" : "terraform"}-small`;
+                return (
                 <article id={project.focus} key={project.focus} className="service-offer scroll-mt-24" data-reveal>
                   <div className="service-offer-intro">
                   <h3 className="text-2xl font-bold tracking-tight text-brand-navy">{project.name}</h3>
                   <p className="mt-5 text-3xl font-bold text-brand-navy">{project.price}<span className="ml-2 text-sm font-normal">one-time fee</span></p>
                   <p className="mt-2 font-semibold text-brand-teal">{project.days} business days after agreed access and inputs</p>
                   <p className="mt-5 leading-relaxed text-brand-teal">{project.scope}</p>
+                  <picture>
+                    <source type="image/avif" srcSet={`${image}.avif`} />
+                    <img className="service-offer-image" src={`${image}.webp`} width="750" height="500" loading="lazy" decoding="async" alt="" />
+                  </picture>
                   </div>
                   <div className="service-offer-detail">
                   <h4 className="font-bold text-brand-navy">What you receive</h4>
@@ -104,7 +108,8 @@ export default function ServicesPage() {
                   {project.focus === "terraform-foundation" && <TrackedLink to="/terraform-aws" eventName="Service Click" eventSource="services-terraform-details" className="mt-4 inline-block font-semibold text-brand-navy underline underline-offset-4">Explore the Terraform setup and handover</TrackedLink>}
                   </div>
                 </article>
-              ))}
+                );
+              })}
             </div>
             <p id="pricing-terms" className="mt-6 max-w-4xl scroll-mt-24 text-sm leading-relaxed text-brand-teal">Prices are in USD for the scope shown. Applicable taxes, AWS and CI usage, and third-party licenses are additional. Delivery runs Monday–Friday from the agreed kickoff after required inputs and access are available; delays in client inputs or approvals move the delivery date. Additional work is quoted separately.</p>
             <p className="mt-3 max-w-4xl text-sm leading-relaxed text-brand-teal">Each project includes one consolidated feedback or clarification round. Implementation projects include progress updates at least twice weekly, documentation in your team's repository and correction of reproducible defects in our delivered configuration reported within 14 calendar days of handover. Ongoing operations and new features are scoped separately.</p>

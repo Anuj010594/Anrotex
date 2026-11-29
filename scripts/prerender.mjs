@@ -54,9 +54,15 @@ for (const [route, page] of [...routes, ["/404", "NotFound"]]) {
     .filter((key) => !manifest[key].isEntry)
     .map((key) => `<link rel="modulepreload" crossorigin href="/${manifest[key].file}" />`)
     .join("\n    ");
+  const styles = [...new Set([...chunks].flatMap(key => manifest[key].css ?? []))]
+    .filter(file => !template.includes(`href="/${file}"`))
+    .map(file => `<link rel="stylesheet" crossorigin href="/${file}" />`)
+    .join("\n    ");
   const { html, head } = await render(route);
   const document = template
-    .replace("<!--seo-head-->", () => `${head}\n    ${preloads}`)
+    .replace("<!--seo-head-->", () => head)
+    // Discover the render-blocking stylesheet before prefetching route modules.
+    .replace("</head>", () => `    ${styles}\n    ${preloads}\n  </head>`)
     .replace('<div id="root"></div>', () => `<div id="root">${html}</div>`);
   const outputFile = route === "/404"
     ? path.join(distDirectory, "404.html")

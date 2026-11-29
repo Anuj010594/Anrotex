@@ -44,7 +44,7 @@ export default function CloudScene() {
               <svg className="release-routes" viewBox="0 0 600 300" preserveAspectRatio="none" aria-hidden="true">
                 <path className={`story-route ${usingPrevious ? 'route-active' : ''}`} d={previousRoute} />
                 <path className={`story-route ${!usingPrevious ? 'route-active' : ''}`} d={newRoute} />
-                <path className="story-pulse" d={usingPrevious ? previousRoute : newRoute} />
+                <path key={step} className="story-pulse" d={usingPrevious ? previousRoute : newRoute} />
               </svg>
               <div className="story-node node-requests" aria-hidden="true"><span>Application</span><strong>Requests</strong><small>API Gateway</small></div>
               <div className="story-node node-previous" data-active={usingPrevious} aria-hidden="true"><span>Previous version</span><strong>7 {usingPrevious && (step === 3 ? <ArrowCounterClockwiseIcon size={18} /> : <CheckIcon size={18} />)}</strong><small>{usingPrevious ? 'Serving requests' : 'Ready for recovery'}</small></div>

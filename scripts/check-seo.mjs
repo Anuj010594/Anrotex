@@ -9,6 +9,15 @@ const sitemap = await readFile("dist/sitemap.xml", "utf8");
 const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => new URL(match[1]));
 assert(urls.length > 0, "The sitemap must contain public pages");
 const titles = new Set();
+const descriptions = new Set();
+const pageLinks = new Map();
+const checkedAssets = new Set();
+const readAsset = async (path) => {
+  if (!checkedAssets.has(path)) {
+    await readFile(`dist${decodeURIComponent(path)}`);
+    checkedAssets.add(path);
+  }
+};
 const guideImages = new Map([
   ["/blog/reduce-aws-costs", "/images/og/aws-cost-guide.png"],
   ["/blog/cicd-best-practices", "/images/og/cicd-guide.png"],
@@ -22,8 +31,26 @@ const pageChunks = Object.entries(manifest)
 for (const url of urls) {
   const html = await readFile(`dist${url.pathname.replace(/\/$/, "")}/index.html`, "utf8");
   assert(html.includes(`rel="canonical" href="${url.href}"`), `Wrong canonical for ${url.pathname}`);
+  assert.equal([...html.matchAll(/rel="canonical"/g)].length, 1, `Duplicate canonical: ${url.pathname}`);
+  assert.equal(url.origin, "https://www.anrotex.com", `Wrong sitemap host: ${url.href}`);
+  assert.match(url.pathname, /^\/(?:[a-z0-9-]+(?:\/[a-z0-9-]+)*)?$/, `Unclean canonical path: ${url.pathname}`);
+  assert.match(html, /<html\b[^>]*lang="en"/, `Missing document language: ${url.pathname}`);
+  assert.match(html, /name="viewport" content="width=device-width, initial-scale=1/, `Missing mobile viewport: ${url.pathname}`);
+  const headings = [...html.matchAll(/<h([1-6])\b/g)].map((match) => Number(match[1]));
+  assert.equal(headings[0], 1, `Start the heading hierarchy with H1: ${url.pathname}`);
+  headings.forEach((level, index) => {
+    assert(index === 0 || level <= headings[index - 1] + 1, `Skipped heading level: ${url.pathname}`);
+  });
   assert.doesNotMatch(html, /<!--\$[!?]-->|Loading page…/, `Incomplete prerender: ${url.pathname}`);
   const preloads = [...html.matchAll(/rel="modulepreload"[^>]*href="([^"]+)"/g)].map((match) => match[1]);
+  const styles = [...html.matchAll(/rel="stylesheet"[^>]*href="([^"]+)"/g)].map((match) => match[1]);
+  assert.equal(styles.length, new Set(styles).size, `Duplicate page styles: ${url.pathname}`);
+  for (const file of preloads) {
+    const chunk = Object.values(manifest).find(chunk => `/${chunk.file}` === file);
+    for (const css of chunk?.css ?? []) {
+      assert(styles.includes(`/${css}`), `Missing initial page styles: ${url.pathname} -> ${css}`);
+    }
+  }
   assert.equal(pageChunks.filter((file) => preloads.includes(file)).length, 1, `Preload only the current page: ${url.pathname}`);
   assert.doesNotMatch(html, /fonts\.googleapis\.com|fonts\.gstatic\.com/, `External font request: ${url.pathname}`);
   assert.match(html, /<h1\b/, `Missing prerendered heading for ${url.pathname}`);
@@ -31,7 +58,6 @@ for (const url of urls) {
   assert.equal([...html.matchAll(/<h1\b/g)].length, 1, `Expected one main heading: ${url.pathname}`);
   assert.equal([...html.matchAll(/id="main-content"/g)].length, 1, `Skip link needs one content target: ${url.pathname}`);
   assert(html.includes('href="#main-content"'), `Missing keyboard skip link: ${url.pathname}`);
-  assert.match(html, /<button[^>]*aria-label="Page motion"[^>]*aria-pressed="(?:true|false)"/, `Missing accessible motion control: ${url.pathname}`);
   const policyNavigation = html.match(/<nav aria-label="Policies"[^>]*>(.*?)<\/nav>/s)?.[1];
   assert(policyNavigation, `Missing footer policies: ${url.pathname}`);
   for (const policy of ["/privacy-policy", "/terms-of-use", "/downloads-policy"]) {
@@ -41,6 +67,26 @@ for (const url of urls) {
   assert(title && !titles.has(title), `Missing or duplicate title: ${url.pathname}`);
   titles.add(title);
   assert.match(html, /name="description" content="[^"]+"/, `Missing description: ${url.pathname}`);
+  const description = html.match(/name="description" content="([^"]+)"/)?.[1];
+  assert(!descriptions.has(description), `Duplicate description: ${url.pathname}`);
+  descriptions.add(description);
+  assert.equal([...html.matchAll(/<title\b/g)].length, 1, `Duplicate title: ${url.pathname}`);
+  assert.equal([...html.matchAll(/name="description"/g)].length, 1, `Duplicate description tag: ${url.pathname}`);
+  assert(html.includes(`property="og:url" content="${url.href}"`), `OG URL must match the canonical: ${url.pathname}`);
+  assert.doesNotMatch(html, /(?:src|srcset|poster|href)="(?:http:|\/\/)/i, `Insecure or ambiguous URL: ${url.pathname}`);
+  for (const [tag] of html.matchAll(/<img\b[^>]*>/g)) {
+    assert.match(tag, /\balt="[^"]*"/, `Missing image alternative: ${url.pathname}`);
+    assert.match(tag, /\bwidth="[1-9]\d*"/, `Reserve image width: ${url.pathname}`);
+    assert.match(tag, /\bheight="[1-9]\d*"/, `Reserve image height: ${url.pathname}`);
+  }
+  for (const [tag] of html.matchAll(/<(?:img|source|video|script)\b[^>]*>/g)) {
+    for (const [, path] of tag.matchAll(/(?:src|poster)="(\/[^"?#]+)(?:[?#][^"]*)?"/g)) await readAsset(path);
+    const srcset = tag.match(/srcset="([^"]+)"/i)?.[1];
+    for (const source of srcset?.split(",") ?? []) {
+      const path = source.trim().split(/\s+/)[0];
+      if (path.startsWith("/")) await readAsset(path);
+    }
+  }
   const image = html.match(/property="og:image" content="([^"]+)"/)?.[1];
   const expectedImage = new URL(guideImages.get(url.pathname) ?? "/og.png", url).href;
   assert.equal(image, expectedImage, `Wrong sharing image: ${url.pathname}`);
@@ -52,9 +98,12 @@ for (const url of urls) {
   assert.equal(png.subarray(0, 8).toString("hex"), "89504e470d0a1a0a", `Invalid PNG: ${image}`);
   assert(html.includes(`property="og:image:width" content="${png.readUInt32BE(16)}"`), `Wrong image width: ${url.pathname}`);
   assert(html.includes(`property="og:image:height" content="${png.readUInt32BE(20)}"`), `Wrong image height: ${url.pathname}`);
+  const schemaTypes = new Set();
   for (const [, json] of html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>(.*?)<\/script>/gs)) {
     const schema = JSON.parse(json);
     assert(schema["@type"], `Invalid structured data: ${url.pathname}`);
+    schemaTypes.add(schema["@type"]);
+    if (schema["@id"] === `${url.href}#webpage`) assert.equal(schema.url, url.href, `Wrong structured page URL: ${url.pathname}`);
     if (schema["@type"] === "BlogPosting") {
       assert.equal(schema.image, image, `Mismatched article image: ${url.pathname}`);
       const reviewer = schema.mainEntityOfPage.reviewedBy;
@@ -67,9 +116,20 @@ for (const url of urls) {
       }
     }
   }
-  for (const [, href] of html.matchAll(/href="((?:\/|#)[^"]*)"/g)) {
-    const { pathname, hash } = new URL(href, url);
-    if (pathname.includes(".")) await readFile(`dist${pathname}`);
+  for (const type of ["Organization", "WebSite"]) assert(schemaTypes.has(type), `Missing ${type} schema: ${url.pathname}`);
+  assert(["WebPage", "ContactPage", "CollectionPage"].some(type => schemaTypes.has(type)), `Missing page schema: ${url.pathname}`);
+  if (url.pathname.startsWith("/blog/")) assert(schemaTypes.has("BlogPosting"), `Missing article schema: ${url.pathname}`);
+  const links = new Set();
+  for (const [, href] of html.matchAll(/<a\b[^>]*href="([^"]+)"/g)) {
+    const target = new URL(href.replaceAll("&amp;", "&"), url);
+    if (target.origin === url.origin) links.add(target.pathname);
+  }
+  pageLinks.set(url.pathname, links);
+  for (const [, href] of html.matchAll(/href="([^"]+)"/g)) {
+    const targetUrl = new URL(href.replaceAll("&amp;", "&"), url);
+    if (targetUrl.origin !== url.origin) continue;
+    const { pathname, hash } = targetUrl;
+    if (pathname.includes(".")) await readAsset(pathname);
     else {
       assert(urls.some((page) => page.pathname === pathname), `Broken internal link: ${url.pathname} -> ${href}`);
       if (hash) {
@@ -79,6 +139,13 @@ for (const url of urls) {
     }
   }
 }
+
+// Follow crawlable anchors from the homepage; global navigation alone is not proof of reachability.
+const reachable = new Set(["/"]);
+for (const path of reachable) {
+  for (const target of pageLinks.get(path) ?? []) if (pageLinks.has(target)) reachable.add(target);
+}
+for (const { pathname } of urls) assert(reachable.has(pathname), `Page cannot be reached from the homepage: ${pathname}`);
 
 const cicd = await readFile("dist/ci-cd-automation/index.html", "utf8");
 assert.equal([...cicd.matchAll(/<details\b/g)].length, 7, "CI/CD FAQs must be in the initial HTML");
@@ -270,7 +337,10 @@ for (const focus of ["unknown", "constructor", "__proto__"]) {
 
 assert.match(notFound, /<h1\b[^>]*>404<\/h1>/);
 assert.match(notFound, /name="robots" content="noindex, nofollow"/);
-const { rewrites, redirects } = JSON.parse(await readFile("vercel.json", "utf8"));
+const { rewrites, redirects, trailingSlash } = JSON.parse(await readFile("vercel.json", "utf8"));
+assert.equal(trailingSlash, false, "Redirect trailing slashes to the established canonical URLs");
+assert(redirects.some(rule => rule.source === "/:path*/index.html" && rule.destination === "/:path*" && rule.permanent), "Redirect directory index aliases without changing page slugs");
+assert(redirects.some(rule => rule.has?.some(condition => condition.type === "host" && condition.value === "anrotex.com") && rule.destination === "https://www.anrotex.com/:path*" && rule.permanent), "Keep the HTTPS www host redirect");
 assert(redirects.some((rule) => rule.source === "/portfolio/cloud-operations/index.html" && rule.destination === "/portfolio/cloud-operations" && rule.permanent), "Preserve the legacy project URL with a permanent redirect");
 const publicPaths = new Set([...urls.map((url) => url.pathname), "/robots.txt", "/sitemap.xml"]);
 for (const { pathname } of urls) {
@@ -297,6 +367,13 @@ const env = {
 const legacy = await worker.fetch(new Request("https://www.anrotex.com/portfolio/cloud-operations/index.html?utm_source=linkedin"), env);
 assert.equal(legacy.status, 308);
 assert.equal(legacy.headers.get("location"), "https://www.anrotex.com/portfolio/cloud-operations?utm_source=linkedin");
+for (const { pathname } of urls) {
+  for (const alias of [`${pathname === "/" ? "" : pathname}/index.html`, ...(pathname === "/" ? [] : [`${pathname}/`])]) {
+    const response = await worker.fetch(new Request(`http://anrotex.com${alias}?utm_source=linkedin&focus=aws-review`), env);
+    assert.equal(response.status, 308, `Missing permanent redirect: ${alias}`);
+    assert.equal(response.headers.get("location"), `https://www.anrotex.com${pathname}?utm_source=linkedin&focus=aws-review`, `Redirect must preserve campaign and enquiry parameters: ${alias}`);
+  }
+}
 for (const pathname of ["/solutions", "/terraform-aws", "/blog/cicd-best-practices", "/blog/aws-lambda-rollback-github-actions", "/portfolio/cloud-operations", "/privacy-policy", "/terms-of-use", "/downloads-policy", "/does-not-exist", "/missing.js"]) {
   const response = await worker.fetch(new Request(`https://www.anrotex.com${pathname}`, {
     headers: { accept: pathname.endsWith(".js") ? "*/*" : "text/html" },

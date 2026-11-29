@@ -1,6 +1,15 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "trailingSlash": false,
   "redirects": [
+    {
+      "source": "/",
+      "has": [
+        { "type": "host", "value": "anrotex.com" }
+      ],
+      "destination": "https://www.anrotex.com/",
+      "permanent": true
+    },
     {
       "source": "/:path*",
       "has": [
@@ -12,6 +21,11 @@
     {
       "source": "/portfolio/cloud-operations/index.html",
       "destination": "/portfolio/cloud-operations",
+      "permanent": true
+    },
+    {
+      "source": "/:path*/index.html",
+      "destination": "/:path*",
       "permanent": true
     }
   ],

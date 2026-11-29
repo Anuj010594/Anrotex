@@ -14,6 +14,7 @@ const serviceLinks = [
 
 const companyLinks = [
   { label: "About Anrotex", href: "/about" },
+  { label: "Engineering project", href: "/portfolio/cloud-operations" },
   { label: "Case studies", href: "/case-studies" },
   { label: "Insights", href: "/blog" },
   { label: "Contact", href: "/contact" },

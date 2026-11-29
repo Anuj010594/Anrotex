@@ -1,3 +1,4 @@
+import ServiceHero from "@/components/ServiceHero";
 import { ArrowRightIcon as ArrowRight, CheckIcon as Check, CurrencyDollarIcon as CircleDollarSign, ClockIcon as Clock3, CloudIcon as CloudCog, DatabaseIcon as Database, EyeIcon as Eye, FileTextIcon as FileCheck2, GaugeIcon as Gauge, ListChecksIcon as ListChecks, TreeStructureIcon as Network, ShieldCheckIcon as ShieldCheck, UsersIcon as Users } from "@phosphor-icons/react";
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
@@ -173,85 +174,11 @@ export default function AwsCostOptimization() {
       />
       <Navbar />
 
-      <main id="main-content" tabIndex={-1} className="bg-brand-off-white text-brand-navy">
-        <section className="service-hero relative overflow-hidden px-6 pb-24 pt-36 md:pb-28 md:pt-44">
-          <div className="pointer-events-none absolute -right-40 top-16 h-[34rem] w-[34rem] rounded-full bg-brand-stone/70" />
-          <div className="pointer-events-none absolute -left-28 bottom-0 h-64 w-64 rounded-full bg-brand-mint/60" />
-          <div className="container relative grid items-center gap-14 lg:grid-cols-[1.08fr_0.92fr] lg:gap-20">
-            <div>
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-teal">
-                Fixed-scope AWS Cost Optimization Audit
-              </p>
-              <h1 className="mt-5 max-w-4xl text-5xl font-bold leading-[1] tracking-[-0.055em] sm:text-6xl lg:text-7xl">
-                Find the AWS waste worth fixing—and leave with a plan.
-              </h1>
-              <p className="mt-7 max-w-2xl text-lg leading-relaxed text-brand-teal md:text-xl">
-                Find where your AWS budget is going, which changes could lower
-                costs, and how to put them into action over 30, 60, and 90 days.
-                Focused audits typically take 3–7 business days once the agreed
-                access and workload context are ready.
-              </p>
-              <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-                <TrackedLink
-                  to="/contact?focus=aws-audit"
-                  eventSource="aws-audit-hero"
-                  className="inline-flex items-center justify-center gap-2 rounded-full bg-brand-navy px-7 py-4 font-bold text-brand-off-white transition hover:-translate-y-0.5 hover:bg-brand-teal"
-                >
-                  Request the audit
-                  <ArrowRight className="h-4 w-4" />
-                </TrackedLink>
-                <TrackedLink
-                  to="/blog/reduce-aws-costs#why-bill-increased"
-                  eventName="Article Click"
-                  eventSource="aws-audit-hero"
-                  className="inline-flex items-center justify-center rounded-full border border-brand-navy/15 px-7 py-4 font-bold text-brand-navy transition hover:bg-brand-stone"
-                >
-                  Find why your AWS bill grew
-                </TrackedLink>
-              </div>
-              <p className="mt-5 text-sm font-semibold text-brand-navy/60">
-                Free fit call · Fixed-scope proposal · Read-only discovery
-              </p>
-              <p className="mt-5 max-w-xl leading-relaxed text-brand-navy">
-                Reviewing one workload? <TrackedLink to={`#${awsReview.focus}`} eventSource="aws-audit-review-intro" className="font-semibold underline underline-offset-4">See the {awsReview.price} {awsReview.name}</TrackedLink> for costs, access and reliability.
-              </p>
-              <p className="mt-6 max-w-xl leading-relaxed text-brand-teal">
-                Preparing your own review? <TrackedLink to="/blog/reduce-aws-costs#worksheet" eventName="Article Click" eventSource="aws-audit-worksheet" className="font-semibold text-brand-navy underline underline-offset-4">Get the free cost-review worksheet</TrackedLink> to record your baseline, compare a proposed change and measure the result.
-              </p>
-            </div>
+      <main id="main-content" tabIndex={-1} className="service-studio-page text-brand-navy">
+        <ServiceHero service="aws" />
 
-            <div className="relative">
-              <div className="service-summary relative">
-                <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand-mint">
-                  The audit at a glance
-                </p>
-                <h2 className="mt-4 text-3xl font-bold">
-                  Know what to change, why, and how to verify it.
-                </h2>
-                <div className="mt-7 space-y-4">
-                  {[
-                    "3–7 business day assessment",
-                    "Read-only billing and utilization review",
-                    "Prioritized savings opportunities",
-                    "30/60/90-day implementation roadmap",
-                  ].map((item) => (
-                    <p
-                      key={item}
-                      className="flex items-center gap-3 border-b border-brand-mint/15 pb-4 font-semibold text-brand-stone last:border-0 last:pb-0"
-                    >
-                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand-yellow text-brand-navy">
-                        <Check className="h-4 w-4" />
-                      </span>
-                      {item}
-                    </p>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section id={awsReview.focus} aria-labelledby="aws-review-heading" className="scroll-mt-28 bg-brand-mint px-6 py-16 md:py-20">
+        <div className="service-studio-inner service-resource-links"><TrackedLink to="/blog/reduce-aws-costs#why-bill-increased" eventName="Article Click" eventSource="aws-audit-hero">Find why your AWS bill grew</TrackedLink><TrackedLink to="/blog/reduce-aws-costs#worksheet" eventName="Article Click" eventSource="aws-audit-worksheet">Get the free cost-review worksheet</TrackedLink></div>
+        <section id={awsReview.focus} aria-labelledby="aws-review-heading" className="service-scope-section scroll-mt-28 bg-brand-mint px-6 py-16 md:py-20">
           <div className="container grid gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
             <div>
               <p className="text-sm font-bold text-brand-navy">Start with one workload</p>

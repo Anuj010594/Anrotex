@@ -1,5 +1,5 @@
-import { ArrowRightIcon as ArrowRight, CheckIcon as Check, GitBranchIcon as GitBranch, ShieldCheckIcon as ShieldCheck } from "@phosphor-icons/react";
-import { Link } from "react-router-dom";
+import ServiceHero from "@/components/ServiceHero";
+import { ArrowRightIcon as ArrowRight, CheckIcon as Check, ShieldCheckIcon as ShieldCheck } from "@phosphor-icons/react";
 import Navbar from "@/components/Navbar";
 import CloudOperationsCard from "@/components/CloudOperationsCard";
 import Footer from "@/components/Footer";
@@ -62,53 +62,11 @@ export default function CICDAutomation() {
         ]}
       />
       <Navbar />
-      <main id="main-content" tabIndex={-1} className="bg-brand-off-white text-brand-navy">
-        <section className="service-hero px-6 pb-20 pt-32 md:pb-24 md:pt-40">
-          <div className="mx-auto max-w-6xl">
-            <nav aria-label="Breadcrumb" className="flex flex-wrap gap-2 text-sm font-semibold text-brand-teal">
-              <Link to="/">Home</Link><span aria-hidden="true">/</span>
-              <Link to="/services">Services</Link><span aria-hidden="true">/</span>
-              <span aria-current="page">CI/CD automation</span>
-            </nav>
-            <div className="mt-12 grid items-center gap-12 lg:grid-cols-[1.2fr_0.8fr]">
-              <div>
-                <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand-teal">Founder-led pipeline consulting</p>
-                <h1 className="mt-5 text-4xl font-bold leading-[1.05] tracking-[-0.045em] sm:text-5xl lg:text-6xl">
-                  CI/CD automation and pipeline setup.
-                </h1>
-                <p className="mt-6 max-w-2xl text-lg leading-relaxed text-brand-teal">
-                  Build or improve GitHub Actions, GitLab CI/CD, and Jenkins pipelines with Anrotex. We help engineering teams remove manual release steps, make failures easier to diagnose, and establish a recovery path they can use.
-                </p>
-                <div className="mt-8 flex flex-wrap gap-4">
-                  <TrackedLink to="/contact?focus=cicd" eventSource="cicd-hero" className="inline-flex items-center justify-center gap-2 rounded-full bg-brand-navy px-6 py-4 font-bold text-brand-off-white transition hover:bg-brand-teal">
-                    Discuss your pipeline <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                  </TrackedLink>
-                  <a href="#cicd-setup" className="inline-flex items-center rounded-full border border-brand-navy/20 px-6 py-4 font-bold transition hover:bg-brand-stone">See the {pipelineSetup.price} pipeline setup</a>
-                </div>
-                <p className="mt-5 text-sm text-brand-teal">Free initial consultation · Scope agreed before implementation</p>
-              </div>
-              <aside className="rounded-xl bg-brand-navy p-7 text-brand-off-white md:p-9" aria-label="A release path your team can operate">
-                <GitBranch className="h-8 w-8 text-brand-yellow" aria-hidden="true" />
-                <h2 className="mt-6 text-2xl font-bold">A release path your team can operate.</h2>
-                <ol className="mt-6 space-y-5">
-                  {[
-                    ["Build & test", "Find failures before a release reaches users."],
-                    ["Promote & deploy", "Know which artifact is moving into each environment."],
-                    ["Verify & recover", "Check the outcome and prepare the next action."],
-                  ].map(([title, text], index) => (
-                    <li key={title} className="flex gap-4 border-t border-brand-mint/20 pt-5">
-                      <span className="text-sm font-bold text-brand-yellow">0{index + 1}</span>
-                      <div><p className="font-bold">{title}</p><p className="mt-1 text-sm leading-relaxed text-brand-stone">{text}</p></div>
-                    </li>
-                  ))}
-                </ol>
-              </aside>
-            </div>
-          </div>
-        </section>
+      <main id="main-content" tabIndex={-1} className="service-studio-page text-brand-navy">
+        <ServiceHero service="cicd" />
 
-        <section id="cicd-setup" aria-labelledby="pipeline-setup-heading" className="scroll-mt-24 px-6 pb-20 md:pb-24">
-          <div className="mx-auto grid max-w-6xl gap-10 rounded-xl border border-brand-navy/10 bg-brand-mint/50 p-6 md:p-10 lg:grid-cols-[1.1fr_1fr]">
+        <section id="cicd-setup" aria-labelledby="pipeline-setup-heading" className="service-scope-section scroll-mt-24 px-6 pb-20 md:pb-24">
+          <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[1.1fr_1fr]">
             <div>
               <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand-navy">Start with one application</p>
               <h2 id="pipeline-setup-heading" className="mt-4 text-3xl font-bold tracking-tight md:text-4xl">{pipelineSetup.name}</h2>
