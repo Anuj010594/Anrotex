@@ -124,7 +124,7 @@ const InsightArticle = ({
         <aside className="lg:pt-2">
           <div className="space-y-5 lg:sticky lg:top-28">
             <nav
-              className="hidden rounded-xl border border-brand-navy/10 bg-brand-stone/55 p-6 lg:block"
+              className="article-contents hidden lg:block"
               aria-label="Article contents"
             >
               <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand-navy">
@@ -147,7 +147,7 @@ const InsightArticle = ({
               </ol>
             </nav>
 
-            <div className="rounded-xl bg-brand-navy p-6 text-brand-off-white shadow-soft">
+            <div className="article-enquiry">
               <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand-mint">
                 Need a second set of eyes?
               </p>

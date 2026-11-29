@@ -14,10 +14,6 @@ export default function LatestInsights() {
         <div className="insights-heading" data-reveal><div><p className="section-kicker">From the engineers</p><h2 id="insights-title">Knowledge you<br />can put to work.</h2></div><TrackedLink to="/blog" eventName="Article Click" eventSource="homepage-insights-all" className="underlined-link">All engineering guides <ArrowUpRightIcon size={20} aria-hidden="true" /></TrackedLink></div>
         <div className="insights-list">{articles.map(article => (
           <TrackedLink key={article.href} to={article.href} eventName="Article Click" eventSource="homepage-insight" className="insight-preview" data-reveal>
-            <div className={`insight-art insight-art-${article.type}`} aria-hidden="true">
-              {article.type === 'network' ? <div className="network-art"><i/><i/><i/><i/><b/><b/></div> : article.type === 'release' ? <div className="branch-art"><i/><i/><i/><b/><b/></div> : <div className="cost-art"><i/><i/><i/><i/><i/></div>}
-              <span className="art-corner">Anrotex / Engineering</span>
-            </div>
             <div className="insight-preview-copy"><p>{article.topic}</p><h3>{article.title}</h3><p>{article.description}</p><span>Read the guide <ArrowRightIcon size={18} aria-hidden="true" /></span></div>
           </TrackedLink>
         ))}</div>

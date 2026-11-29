@@ -1,0 +1,198 @@
+[
+  {
+    "bands": [],
+    "failed": false,
+    "h1": 1,
+    "overflow": false,
+    "path": "/"
+  },
+  {
+    "bands": [],
+    "failed": false,
+    "h1": 1,
+    "overflow": false,
+    "path": "/services/"
+  },
+  {
+    "bands": [],
+    "failed": false,
+    "h1": 1,
+    "overflow": false,
+    "path": "/about/"
+  },
+  {
+    "bands": [],
+    "failed": false,
+    "h1": 1,
+    "overflow": false,
+    "path": "/aws-review-preview/"
+  },
+  {
+    "bands": [],
+    "failed": false,
+    "h1": 1,
+    "overflow": false,
+    "path": "/privacy-policy/"
+  },
+  {
+    "bands": [],
+    "failed": false,
+    "h1": 1,
+    "overflow": false,
+    "path": "/terms-of-use/"
+  },
+  {
+    "bands": [],
+    "failed": false,
+    "h1": 1,
+    "overflow": false,
+    "path": "/downloads-policy/"
+  },
+  {
+    "bands": [],
+    "failed": false,
+    "h1": 1,
+    "overflow": false,
+    "path": "/portfolio/cloud-operations/"
+  },
+  {
+    "bands": [],
+    "failed": false,
+    "h1": 1,
+    "overflow": false,
+    "path": "/blog/aws-lambda-rollback-github-actions/"
+  },
+  {
+    "bands": [],
+    "failed": false,
+    "h1": 1,
+    "overflow": false,
+    "path": "/solutions/"
+  },
+  {
+    "bands": [],
+    "failed": false,
+    "h1": 1,
+    "overflow": false,
+    "path": "/case-studies/"
+  },
+  {
+    "bands": [],
+    "failed": false,
+    "h1": 1,
+    "overflow": false,
+    "path": "/case-studies/fintech-aws-cost-reduction/"
+  },
+  {
+    "bands": [],
+    "failed": false,
+    "h1": 1,
+    "overflow": false,
+    "path": "/contact/"
+  },
+  {
+    "bands": [],
+    "failed": false,
+    "h1": 1,
+    "overflow": false,
+    "path": "/aws-cost-optimization/"
+  },
+  {
+    "bands": [],
+    "failed": false,
+    "h1": 1,
+    "overflow": false,
+    "path": "/kubernetes-scaling/"
+  },
+  {
+    "bands": [],
+    "failed": false,
+    "h1": 1,
+    "overflow": false,
+    "path": "/ci-cd-automation/"
+  },
+  {
+    "bands": [],
+    "failed": false,
+    "h1": 1,
+    "overflow": false,
+    "path": "/devops-consulting/"
+  },
+  {
+    "bands": [],
+    "failed": false,
+    "h1": 1,
+    "overflow": false,
+    "path": "/terraform-aws/"
+  },
+  {
+    "bands": [],
+    "failed": false,
+    "h1": 1,
+    "overflow": false,
+    "path": "/blog/"
+  },
+  {
+    "bands": [],
+    "failed": false,
+    "h1": 1,
+    "overflow": false,
+    "path": "/blog/ecs-fargate-task-keeps-stopping/"
+  },
+  {
+    "bands": [],
+    "failed": false,
+    "h1": 1,
+    "overflow": false,
+    "path": "/blog/ecs-fargate-nat-gateway-vpc-endpoints/"
+  },
+  {
+    "bands": [],
+    "failed": false,
+    "h1": 1,
+    "overflow": false,
+    "path": "/blog/fixed-price-aws-cost-audit/"
+  },
+  {
+    "bands": [],
+    "failed": false,
+    "h1": 1,
+    "overflow": false,
+    "path": "/blog/cluster-autoscaling-limits-quotas/"
+  },
+  {
+    "bands": [],
+    "failed": false,
+    "h1": 1,
+    "overflow": false,
+    "path": "/blog/scheduled-predictive-kubernetes-autoscaling/"
+  },
+  {
+    "bands": [],
+    "failed": false,
+    "h1": 1,
+    "overflow": false,
+    "path": "/blog/reduce-aws-costs/"
+  },
+  {
+    "bands": [],
+    "failed": false,
+    "h1": 1,
+    "overflow": false,
+    "path": "/blog/cicd-best-practices/"
+  },
+  {
+    "bands": [],
+    "failed": false,
+    "h1": 1,
+    "overflow": false,
+    "path": "/blog/kubernetes-scaling-best-practices/"
+  },
+  {
+    "bands": [],
+    "failed": false,
+    "h1": 1,
+    "overflow": false,
+    "path": "/404.html"
+  }
+]

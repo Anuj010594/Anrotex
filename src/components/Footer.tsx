@@ -45,7 +45,6 @@ const Footer = () => (
             />
             <span className="inline-flex items-center gap-2">
               Anrotex
-              <span className="h-2.5 w-2.5 rounded-full bg-brand-yellow transition-transform group-hover:scale-125" />
             </span>
           </Link>
           <a

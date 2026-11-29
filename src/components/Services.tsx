@@ -1,11 +1,11 @@
-import { ArrowUpRightIcon, BracketsCurlyIcon, GitBranchIcon, ChartLineDownIcon, CirclesFourIcon } from "@phosphor-icons/react";
+import { ArrowUpRightIcon } from "@phosphor-icons/react";
 import TrackedLink from "./TrackedLink";
 
 const services = [
-  { title: "A foundation you can build on.", name: "Cloud infrastructure", description: "Repeatable AWS environments, clear access controls and Terraform your team can maintain.", path: "/terraform-aws", icon: BracketsCurlyIcon },
-  { title: "A better path to production.", name: "CI/CD & release engineering", description: "Build, test and deploy with fewer manual steps and a recovery plan when a release fails.", path: "/ci-cd-automation", icon: GitBranchIcon },
-  { title: "Every cloud dollar, considered.", name: "AWS cost optimization", description: "Understand the bill, find the waste and make changes that protect performance.", path: "/aws-cost-optimization", icon: ChartLineDownIcon },
-  { title: "Ready for the next busy day.", name: "Kubernetes & operations", description: "Scaling, monitoring and reliability shaped around how your application actually runs.", path: "/kubernetes-scaling", icon: CirclesFourIcon },
+  { title: "A foundation you can build on.", name: "Cloud infrastructure", description: "Repeatable AWS environments, clear access controls and Terraform your team can maintain.", path: "/terraform-aws" },
+  { title: "A better path to production.", name: "CI/CD & release engineering", description: "Build, test and deploy with fewer manual steps and a recovery plan when a release fails.", path: "/ci-cd-automation" },
+  { title: "Every cloud dollar, considered.", name: "AWS cost optimization", description: "Understand the bill, find the waste and make changes that protect performance.", path: "/aws-cost-optimization" },
+  { title: "Ready for the next busy day.", name: "Kubernetes & operations", description: "Scaling, monitoring and reliability shaped around how your application actually runs.", path: "/kubernetes-scaling" },
 ];
 
 export default function Services() {
@@ -19,9 +19,8 @@ export default function Services() {
           </div>
         </div>
         <div className="capability-grid">
-          {services.map(({ icon: Icon, ...service }, index) => (
+          {services.map(service => (
             <TrackedLink key={service.path} to={service.path} eventName="Service Click" eventSource="homepage-services" className="capability" data-reveal>
-              <div className="capability-top"><Icon size={32} weight="light" aria-hidden="true" /><span>0{index + 1}</span></div>
               <p className="capability-name">{service.name}</p><h3>{service.title}</h3>
               <p className="capability-description">{service.description}</p>
               <span className="capability-arrow"><ArrowUpRightIcon size={22} aria-hidden="true" /></span>

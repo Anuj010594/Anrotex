@@ -54,7 +54,7 @@ export default function DevOpsConsulting() {
                 </div>
                 <p className="mt-5 text-sm text-brand-teal">Free initial consultation · Scope agreed before implementation</p>
               </div>
-              <aside className="rounded-xl bg-brand-navy p-7 text-brand-off-white md:p-9" aria-label="Engagement stages">
+              <aside className="service-summary" aria-label="Engagement stages">
                 <GitBranch className="h-8 w-8 text-brand-yellow" aria-hidden="true" />
                 <h2 className="mt-6 text-2xl font-bold">From a recurring problem to a maintainable solution.</h2>
                 <ol className="mt-6 space-y-5">

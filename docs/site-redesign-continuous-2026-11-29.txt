@@ -1,0 +1,48 @@
+Anrotex continuous-background revision — 29 November 2026
+
+Local review on main. Production has not been changed.
+Supersedes the visual treatment of unpublished commit 98612d5.
+
+The user asked for a connected composition, removal of alternating color rows
+and decorative label dots, and a background that is neither plain nor a gradient.
+
+Implemented:
+- One shared architectural line pattern with subtle grain and slow movement.
+- Transparent architectural artwork integrated into the homepage composition.
+  The drawing moves below the introduction on phones to keep the text clear.
+- Removed label dots, the large framed hero image, colored section bands,
+  boxed homepage service grid and separate decorative guide illustrations.
+- Open layouts for the release demonstration, projects, prices, guides and footer.
+- The same background across all page routes. Removed the older stacked AWS
+  summary panel and aligned service summaries and article sidebars with the layout.
+- Existing routes, metadata, pricing, enquiry handling, analytics, policy text,
+  downloadable files and engineering claims are unchanged by this revision.
+- Motion preference, reduced-motion support and the interactive cursor retained.
+
+Artwork and assets:
+public/images/studio/continuous-lines.svg — repeating contour linework and grain.
+public/images/studio/infrastructure-drawing.webp — 1942x809 transparent WebP.
+public/images/studio/infrastructure-drawing-small.webp — 960x400 transparent WebP.
+The architectural artwork was edited using image_gen, then encoded as WebP.
+It is decorative artwork, not evidence of a client installation.
+Prompt: docs/site-redesign-continuous-art-prompt-2026-11-29.txt
+The earlier design-reference research is recorded in
+docs/site-redesign-studio-2026-11-29.txt.
+
+Validation:
+- Production build, API type check and 27-page prerender passed.
+- SEO check passed all public pages, hosting routes and missing-page responses.
+- All 18 existing tests passed; application TypeScript and scoped ESLint passed.
+- All 27 public pages and the 404 page rendered at 320px with one H1,
+  no horizontal document overflow, no page-loading fallback and no filled section bands.
+- Rechecked the affected service and article layouts after final sidebar styling.
+- Desktop and phone visual review completed. Asset dimensions match srcset values.
+- Failed-release control shows recovery to the previous version.
+- Pause control stops canvas animation and hides cursor feedback.
+- Mobile Escape closes navigation, returns focus and restores body scrolling.
+- Browser error log was empty during the final preview checks.
+- No form submitted, deployment, branch protection change, social post or AWS action.
+
+Preview: http://127.0.0.1:8098/?analytics=off
+Screenshots and route checks: docs/analytics/2026-11-29/redesign-continuous/
+Unrelated tracked marketing work and private untracked files are excluded.

@@ -221,8 +221,7 @@ export default function AwsCostOptimization() {
             </div>
 
             <div className="relative">
-              <div className="absolute -inset-4 rotate-3 rounded-xl bg-brand-yellow" />
-              <div className="relative rounded-xl bg-brand-navy p-7 text-brand-off-white shadow-lift md:p-9">
+              <div className="service-summary relative">
                 <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand-mint">
                   The audit at a glance
                 </p>
