@@ -20,8 +20,8 @@ const Index = () => (
     <Navbar />
     <main id="main-content" tabIndex={-1}>
       <Hero />
-      <Services />
       <CloudScene />
+      <Services />
       <CaseStudies />
       <StartingProjects />
       <LatestInsights />

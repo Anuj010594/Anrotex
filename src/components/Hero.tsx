@@ -7,9 +7,9 @@ export default function Hero() {
       <div className="site-container">
         <div className="flow-hero-copy">
           <p className="section-kicker">Cloud &amp; DevOps engineering</p>
-          <h1>Cloud &amp; DevOps.<br />Built for what’s next.</h1>
-          <p className="flow-introduction">We help product teams and agencies build dependable AWS infrastructure, improve releases and get cloud costs under control.</p>
-          <TrackedLink to="/contact" eventSource="homepage-hero" className="studio-button">Talk to an engineer <span><ArrowUpRightIcon size={20} aria-hidden="true" /></span></TrackedLink>
+          <h1>Ship confidently.<br />Keep cloud costs<br />under control.</h1>
+          <p className="flow-introduction">AWS infrastructure, release automation and Terraform for product teams and development agencies.</p>
+          <div className="hero-actions"><TrackedLink to="#release-story" eventName="Case Study Click" eventSource="homepage-hero-work" className="studio-button">Explore our work <span><ArrowUpRightIcon size={20} aria-hidden="true" /></span></TrackedLink><TrackedLink to="/contact" eventSource="homepage-hero" className="underlined-link">Talk to an engineer <ArrowUpRightIcon size={18} aria-hidden="true" /></TrackedLink></div>
           <p className="hero-note">Your engineers, from first conversation to handover.</p>
         </div>
         <div className="flow-architecture" aria-hidden="true">

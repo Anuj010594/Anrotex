@@ -1,0 +1,43 @@
+Homepage opening and interactive release story — 29 November 2026
+
+Local-only update on main. Production and branch protections are unchanged.
+
+Implemented
+- Clearer opening: Ship confidently. Keep cloud costs under control.
+- Short service description for product teams and development agencies.
+- Explore our work leads into the homepage project; Talk to an engineer opens
+  the existing enquiry page with the existing tracking hook.
+- Cloud Operations now appears immediately after the hero, before services.
+- Four keyboard-accessible release steps update a connected API Gateway,
+  Lambda-version and DynamoDB diagram, its description and selected state.
+- Animated request paths show the selected version; failed checks stop the
+  moving path. Recovery returns requests to the previous version.
+- The narrative follows the existing release code, including the concurrent
+  release check and separate recovery checks. It explains data compatibility.
+- Project architecture, article, code and test links are grouped in the story.
+- The existing 72-second walkthrough opens on request, without autoplay.
+  It is not mounted on initial page load; closing it removes the player.
+  Its caption explains that the recording uses simulated AWS responses.
+- Kept the shared patterned background and removed superseded story CSS.
+- No new packages, generated media, pricing changes, result claims or policies.
+
+Validation
+- Production build, API typecheck and prerender passed.
+- SEO checks passed 27 public pages, hosting routes and the missing-page response.
+- All 18 existing tests passed. App TypeScript and scoped ESLint passed.
+- Browser assertions checked the transition from version 7 to version 8,
+  the failure state and recovery to version 7, with one selected control.
+- Enter resets the story; Space activates a step. Status text is announced
+  through a polite live region. Color is accompanied by labels and icons.
+- Desktop, 768px, 390px and 320px layouts reviewed; no document overflow.
+- Detail panel height stays stable at tablet width; within 1px at 320px.
+- Pause animation also pauses request paths. Existing reduced-motion CSS applies.
+- Verified video playback, 72-second duration, no media error and player removal
+  on close. There is no new live AWS test claim.
+- Hero enquiry action opened the correct contact heading and form; no submission.
+- Final browser error log was empty.
+
+Preview: http://127.0.0.1:8098/?analytics=off
+Evidence: docs/analytics/2026-11-29/redesign-release-story/
+Unrelated marketing changes and private untracked files are excluded.
+No push, deployment, AWS operation, enquiry submission or external post performed.

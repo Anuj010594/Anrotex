@@ -1,0 +1,97 @@
+{
+  "states": [
+    {
+      "diagram": "Requests pass through API Gateway to version 8, which uses DynamoDB. Version 8: receiving requests.",
+      "heading": "Send requests to the checked version.",
+      "selected": 1,
+      "step": "1"
+    },
+    {
+      "diagram": "Requests pass through API Gateway to version 8, which uses DynamoDB. Version 8: check failed.",
+      "heading": "A completed deployment can still fail its checks.",
+      "selected": 1,
+      "step": "2"
+    },
+    {
+      "diagram": "Requests pass through API Gateway to version 7, which uses DynamoDB. Version 8: release stopped.",
+      "heading": "Return to the previous version, then check recovery.",
+      "selected": 1,
+      "step": "3"
+    }
+  ],
+  "responsive": [
+    {
+      "h1": 1,
+      "order": [
+        "flow-hero",
+        "release-story",
+        "expertise"
+      ],
+      "overflow": false,
+      "width": 320
+    },
+    {
+      "h1": 1,
+      "overflow": false,
+      "width": 768
+    }
+  ],
+  "panelHeights": [
+    {
+      "height": 212,
+      "overflow": false,
+      "step": "0",
+      "width": 768
+    },
+    {
+      "height": 212,
+      "overflow": false,
+      "step": "1",
+      "width": 768
+    },
+    {
+      "height": 212,
+      "overflow": false,
+      "step": "2",
+      "width": 768
+    },
+    {
+      "height": 212,
+      "overflow": false,
+      "step": "3",
+      "width": 768
+    },
+    {
+      "height": 274,
+      "overflow": false,
+      "step": "0",
+      "width": 320
+    },
+    {
+      "height": 274,
+      "overflow": false,
+      "step": "1",
+      "width": 320
+    },
+    {
+      "height": 274,
+      "overflow": false,
+      "step": "2",
+      "width": 320
+    },
+    {
+      "height": 275,
+      "overflow": false,
+      "step": "3",
+      "width": 320
+    }
+  ],
+  "keyboardReset": true,
+  "video": {
+    "duration": 72,
+    "played": true,
+    "autoplay": false,
+    "removedOnClose": true
+  },
+  "motionPause": true
+}
