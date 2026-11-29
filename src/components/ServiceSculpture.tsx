@@ -1,8 +1,8 @@
-import { useEffect, useRef, useState, type SyntheticEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type SyntheticEvent } from "react";
 import { ArrowUpRightIcon } from "@phosphor-icons/react";
 import { STARTING_PROJECTS } from "@/lib/starting-projects";
 import TrackedLink from "./TrackedLink";
-import { sculptureStage } from "@/lib/sculpture-scroll";
+import { sculptureDrawerAmounts, sculptureStage } from "@/lib/sculpture-scroll";
 import { Helmet } from "react-helmet";
 
 const services = {
@@ -26,6 +26,14 @@ const imageFallback = (event: SyntheticEvent<SVGImageElement>) => {
   if (image.getAttribute("href") === original) image.setAttribute("href", "/images/studio/sculpture-body.webp");
 };
 const facePath = (y: number) => `M620 ${y} L831 ${y + 38} V${y + 99} L620 ${y + 61} Z`;
+const extensionPaths = (y: number, amount: number) => {
+  const dx = -68 * amount;
+  const dy = 24 * amount;
+  return {
+    top: `M620 ${y} L831 ${y + 38} L${831 + dx} ${y + 38 + dy} L${620 + dx} ${y + dy} Z`,
+    side: `M831 ${y + 38} V${y + 99} L${831 + dx} ${y + 99 + dy} V${y + 38 + dy} Z`,
+  };
+};
 
 export default function ServiceSculpture() {
   const [active, setActive] = useState<number | null>(null);
@@ -34,15 +42,29 @@ export default function ServiceSculpture() {
   const track = useRef<HTMLDivElement>(null);
   const scene = useRef<HTMLElement>(null);
   const scrollDriven = useRef(false);
+  const layers = useRef<(SVGSVGElement | null)[]>([]);
+  const showService = useCallback((next: number | null, amounts?: number[]) => {
+    if (scene.current) scene.current.dataset.scrollPose = String(!!amounts);
+    // Update only the moving surfaces; keep React out of each animation frame.
+    layers.current.forEach((layer, index) => {
+      if (!layer) return;
+      const amount = amounts?.[index] ?? (next === index ? 1 : 0);
+      const paths = extensionPaths(469 + index * 67, amount);
+      layer.style.setProperty("--drawer-open", String(amount));
+      layer.querySelector(".source-extension-top")?.setAttribute("d", paths.top);
+      layer.querySelector(".source-extension-side")?.setAttribute("d", paths.side);
+    });
+    setActive(current => current === next ? current : next);
+  }, []);
 
   useEffect(() => {
     const element = track.current;
     const figure = scene.current;
     if (!element || !figure) return;
     const mobile = window.matchMedia("(max-width: 767px)");
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     let frame = 0;
     let near = false;
-    let lastStage: number | null | undefined;
     const update = () => {
       frame = 0;
       if (!mobile.matches || !near) return;
@@ -54,17 +76,15 @@ export default function ServiceSculpture() {
       const progress = travel > 1
         ? (84 - bounds.top) / travel
         : (window.innerHeight - bounds.top) / (window.innerHeight + bounds.height);
-      const next = sculptureStage(progress);
-      // A tap or Escape remains effective until scrolling reaches another stage.
-      if (next !== lastStage) { lastStage = next; setActive(next); }
+      showService(sculptureStage(progress), reduced.matches ? undefined : sculptureDrawerAmounts(progress));
     };
     const schedule = () => { if (!frame && mobile.matches && near) frame = requestAnimationFrame(update); };
     const sync = () => {
       scrollDriven.current = mobile.matches;
-      cancelAnimationFrame(frame); frame = 0; lastStage = undefined;
+      cancelAnimationFrame(frame); frame = 0;
       window.removeEventListener("scroll", schedule);
       if (mobile.matches && near) { window.addEventListener("scroll", schedule, { passive: true }); schedule(); }
-      else setActive(null);
+      else showService(null);
     };
     const observer = new IntersectionObserver(([entry]) => { near = entry.isIntersecting; sync(); }, { rootMargin: "160px 0px" });
     observer.observe(element);
@@ -76,7 +96,7 @@ export default function ServiceSculpture() {
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
     };
-  }, []);
+  }, [showService]);
 
   return (
     <div ref={track} className="sculpture-scroll-track">
@@ -90,10 +110,10 @@ export default function ServiceSculpture() {
       aria-label="Explore our three starting projects"
       onPointerLeave={event => {
         if (scrollDriven.current || event.pointerType !== "mouse") return;
-        if (!event.currentTarget.contains(document.activeElement)) setActive(null);
+        if (!event.currentTarget.contains(document.activeElement)) showService(null);
       }}
       onBlur={event => {
-        if (!event.currentTarget.contains(event.relatedTarget)) setActive(null);
+        if (!event.currentTarget.contains(event.relatedTarget)) showService(null);
       }}
       onKeyDown={event => {
         if (event.key !== "Escape" || active === null) return;
@@ -101,7 +121,7 @@ export default function ServiceSculpture() {
         restoringFocus.current = true;
         buttons.current[active]?.focus();
         restoringFocus.current = false;
-        setActive(null);
+        showService(null);
       }}
     >
       <div className="sculpture-view">
@@ -113,19 +133,16 @@ export default function ServiceSculpture() {
           {STARTING_PROJECTS.map((project, index) => {
             const open = active === index;
             const y = 469 + index * 67;
-            const dx = open ? -68 : 0;
-            const dy = open ? 24 : 0;
-            const top = `M620 ${y} L831 ${y + 38} L${831 + dx} ${y + 38 + dy} L${620 + dx} ${y + dy} Z`;
-            const side = `M831 ${y + 38} V${y + 99} L${831 + dx} ${y + 99 + dy} V${y + 38 + dy} Z`;
+            const { top, side } = extensionPaths(y, 0);
             return (
-              <svg className="sculpture-layer" key={project.focus} data-open={open} viewBox="0 0 1536 1024" role="group" aria-label={project.name}>
+              <svg ref={element => { layers.current[index] = element; }} className="sculpture-layer" key={project.focus} data-open={open} viewBox="0 0 1536 1024" role="group" aria-label={project.name}>
                 <defs>
                   <clipPath id={`sculpture-face-${project.focus}`}><path d={facePath(y)} /></clipPath>
-                  <clipPath id={`sculpture-top-${project.focus}`}><path className="source-extension-cut" d={top} /></clipPath>
-                  <clipPath id={`sculpture-side-${project.focus}`}><path className="source-extension-cut" d={side} /></clipPath>
+                  <clipPath id={`sculpture-top-${project.focus}`}><path className="source-extension-cut source-extension-top" d={top} /></clipPath>
+                  <clipPath id={`sculpture-side-${project.focus}`}><path className="source-extension-cut source-extension-side" d={side} /></clipPath>
                 </defs>
               <g className="source-drawer" data-open={open}
-                onPointerMove={event => { if (event.pointerType === "mouse") setActive(index); }}>
+                onPointerMove={event => { if (event.pointerType === "mouse" && !scrollDriven.current) showService(index); }}>
                 <g className="source-slot" transform={`matrix(1 .18 0 1 620 ${y})`} aria-hidden="true">
                   <svg width="211" height="61" viewBox="937 443 105 120" preserveAspectRatio="none">
                     <image href={original} onError={imageFallback} x="570" y="80" width="966" height="860" />
@@ -154,8 +171,8 @@ export default function ServiceSculpture() {
                         id={`sculpture-button-${project.focus}`} type="button"
                         aria-label={project.name} aria-expanded={open}
                         aria-controls={`sculpture-panel-${project.focus}`}
-                        onFocus={() => { if (!restoringFocus.current) setActive(index); }}
-                        onClick={() => setActive(index)} />
+                        onFocus={() => { if (!restoringFocus.current) showService(index); }}
+                        onClick={() => showService(index)} />
                     </div>
                   </foreignObject>
                 </g>
