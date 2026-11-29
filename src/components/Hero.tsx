@@ -13,7 +13,7 @@ export default function Hero() {
           <p className="hero-note">Your engineers, from first conversation to handover.</p>
         </div>
         <div className="flow-architecture" aria-hidden="true">
-          <img src="/images/studio/infrastructure-drawing.webp" srcSet="/images/studio/infrastructure-drawing-small.webp 960w, /images/studio/infrastructure-drawing.webp 1942w" sizes="(max-width: 767px) 720px, 85vw" width="1942" height="809" alt="" fetchPriority="high" />
+          <img src="/images/studio/cloud-network.webp" srcSet="/images/studio/cloud-network-small.webp 960w, /images/studio/cloud-network.webp 1600w" sizes="(max-width: 767px) 500px, 85vw" width="1600" height="688" alt="" fetchPriority="high" />
         </div>
         <div className="technology-strip"><p>Built around your stack</p><span>AWS</span><span>Terraform</span><span>Kubernetes</span><span>GitHub Actions</span><span>Docker</span></div>
       </div>

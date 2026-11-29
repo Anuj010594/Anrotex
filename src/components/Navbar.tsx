@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRightIcon, PauseIcon, PlayIcon } from "@phosphor-icons/react";
+import { ArrowUpRightIcon } from "@phosphor-icons/react";
 import { Link, useLocation } from "react-router-dom";
 import TrackedLink from "@/components/TrackedLink";
 import { useMotionPreference } from "@/hooks/use-motion-preference";
@@ -42,7 +42,7 @@ export default function Navbar() {
         <Link to="/" className="brand-lockup" aria-label="Anrotex home"><img src="/Anrotex-mark.png" width="32" height="32" alt="" aria-hidden="true" /><span>Anrotex</span></Link>
         <div className="nav-links">{navLinks()}</div>
         <div className="nav-actions">
-          <button type="button" className="motion-toggle" onClick={toggle} aria-label={paused?"Enable animation":"Pause animation"} title={paused?"Enable animation":"Pause animation"}>{paused?<PlayIcon size={16} aria-hidden="true" />:<PauseIcon size={16} aria-hidden="true" />}</button>
+          <button type="button" className="motion-toggle" onClick={toggle} aria-label="Page motion" aria-pressed={!paused} title="Turn page animation on or off">Motion <span>{paused ? "off" : "on"}</span></button>
           <TrackedLink to="/contact" eventSource="desktop-navigation" className="nav-contact button-sm">Start a project <ArrowUpRightIcon size={16} aria-hidden="true" /></TrackedLink>
           <button ref={menuButton} type="button" className="menu-toggle" aria-label={open?'Close navigation':'Open navigation'} aria-expanded={open} aria-controls="mobile-navigation" onClick={()=>setOpen(!open)}><span/><span/></button>
         </div>

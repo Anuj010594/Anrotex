@@ -31,7 +31,7 @@ for (const url of urls) {
   assert.equal([...html.matchAll(/<h1\b/g)].length, 1, `Expected one main heading: ${url.pathname}`);
   assert.equal([...html.matchAll(/id="main-content"/g)].length, 1, `Skip link needs one content target: ${url.pathname}`);
   assert(html.includes('href="#main-content"'), `Missing keyboard skip link: ${url.pathname}`);
-  assert(html.includes('aria-label="Pause animation"'), `Missing motion control: ${url.pathname}`);
+  assert.match(html, /<button[^>]*aria-label="Page motion"[^>]*aria-pressed="(?:true|false)"/, `Missing accessible motion control: ${url.pathname}`);
   const policyNavigation = html.match(/<nav aria-label="Policies"[^>]*>(.*?)<\/nav>/s)?.[1];
   assert(policyNavigation, `Missing footer policies: ${url.pathname}`);
   for (const policy of ["/privacy-policy", "/terms-of-use", "/downloads-policy"]) {

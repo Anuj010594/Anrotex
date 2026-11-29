@@ -1,0 +1,51 @@
+Hero network artwork and enquiry design — 29 November 2026
+
+Local review on main. No push or production deployment.
+
+Changes
+- Replaced the server architecture image with a continuous graphite network form.
+- Optimized responsive transparent WebP assets and updated intrinsic dimensions.
+- Replaced the play/pause icon with a visible Motion on/off preference.
+  The control still pauses site movement and preserves the existing motion preference.
+- Redesigned the shared enquiry form as a project brief with grouped fields,
+  quick project choices, service-specific scope/pricing and a clearer send action.
+- Kept the existing contact fields, constraints, anti-spam field, security verification,
+  submission locking, error recovery, confirmation focus and analytics handler.
+- Service-linked selections remain available in server-rendered HTML and after hydration.
+- Kept form content in document order on phones so keyboard navigation follows the layout.
+
+Verification
+- Production build, API typecheck, 27-page prerender, SEO checks, app TypeScript,
+  scoped ESLint and all 18 existing tests passed.
+- The SEO assertion now checks the renamed accessible motion control and its state.
+- Existing service-prefill and unknown-focus tests passed without removing their checks.
+- Browser checks passed AWS review, pipeline setup, Terraform foundation, CI/CD,
+  agency and unknown-focus enquiry links with their correct selections and prices.
+- Quick project selection preserved typed name/message; another dropdown choice
+  cleared the quick-selection state and retained the message.
+- Required fields, length limits, optional company and the anti-spam field verified.
+- Submission, error recovery and analytics handler compared unchanged against HEAD.
+- Home, Contact and Services checked at 320, 768 and 1024px: no horizontal overflow,
+  one H1 per page, navigation within the viewport and one form on enquiry pages.
+- Desktop and 390px phone visuals reviewed. Motion on/off pauses the illustration.
+- No browser errors in final checks. No enquiry submitted or live delivery test performed.
+
+Preview: http://127.0.0.1:8098/?analytics=off
+Form: http://127.0.0.1:8098/contact/?analytics=off
+Evidence: docs/analytics/2026-11-29/redesign-enquiry-network/
+
+Final artwork, created with the built-in image_gen tool:
+/Users/anuj/Documents/Anrotex/public/images/studio/cloud-network.webp
+  1600 x 688, 361592 bytes, transparent WebP.
+/Users/anuj/Documents/Anrotex/public/images/studio/cloud-network-small.webp
+  960 x 413, 140646 bytes, transparent WebP.
+Generated source retained at:
+/Users/anuj/.codex/generated_images/01a10f74-b83c-7252-b63a-9aa0e072cda5/exec-d1caaa92-04e4-46e8-8a84-67617ed1ec9a.png
+
+Final generation prompt:
+Use case: stylized-concept.
+Asset type: wide 21:9 transparent hero artwork for a premium cloud and DevOps engineering studio.
+Create an entirely new visual: ONE continuous, flowing three-dimensional network made from hundreds of extremely fine graphite filaments, like a sculptural woven field of data routes. The filaments sweep upward from the lower left, open into a broad airy vaulted wave toward the right, and fold back through themselves. The network should have visible structural depth, beautiful negative space and precise, orderly strands. Think architectural wire studies and high-end technical editorial art, not a literal cloud icon.
+Dark charcoal strands, subtle silver highlights along a few edges, and just three or four restrained oxidized-copper strands traveling through the same connected form. Fine realistic material detail, crisp high resolution. Depth comes from the density and crossing of thin lines, never from glowing gradients or fog. Keep the form loose and open at its edges so it can merge naturally into a line-pattern background.
+Right-weighted wide composition. Left third mostly transparent for text. Lower-left strands may extend gently toward the text but no dense foreground there. The entire form stays inside the canvas with generous space; do not abruptly crop the top or right.
+Genuine transparent RGBA background, clean antialiased alpha. No floor or cast ground shadow. No rectangular backdrop or frame. No servers, buildings, bridges, chips, stacked plates, boxes, icons, disconnected nodes, stars, particle dots, text, UI, glow, luminous blue, purple, neon, gradients, logos or watermark. Understated, precise, flowing and elegant.

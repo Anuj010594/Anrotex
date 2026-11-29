@@ -1,5 +1,4 @@
-import { motion } from "framer-motion";
-import { ArrowRightIcon as ArrowRight, CheckCircleIcon as CheckCircle2, LockKeyIcon as LockKeyhole, EnvelopeIcon as Mail } from "@phosphor-icons/react";
+import { ArrowUpRightIcon, CheckCircleIcon as CheckCircle2, LockKeyIcon as LockKeyhole, EnvelopeIcon as Mail } from "@phosphor-icons/react";
 import { FormEvent, useCallback, useEffect, useRef, useState } from "react";
 import { Link, useLocation, useSearchParams } from "react-router-dom";
 import TurnstileWidget from "@/components/TurnstileWidget";
@@ -52,6 +51,12 @@ const serviceCopy = new Map([
     prompt: "What is your agency delivering, which infrastructure work needs help, and what is your timeline? An outline of the application and current setup is enough. Please leave credentials and customer data out.",
   }],
 ]);
+
+const quickProjects = [
+  { label: "AWS review", value: "AWS Infrastructure Review" },
+  { label: "Release pipeline", value: "CI/CD Pipeline Setup" },
+  { label: "Terraform setup", value: "Terraform AWS Foundation" },
+];
 
 const Contact = ({ standalone = false }: { standalone?: boolean }) => {
   const [submitted, setSubmitted] = useState(false);
@@ -167,207 +172,85 @@ const Contact = ({ standalone = false }: { standalone?: boolean }) => {
     }
   };
 
-  const fieldClass =
-    "mt-2 w-full rounded-xl border border-brand-navy/15 bg-brand-off-white px-4 py-3.5 text-brand-navy outline-none transition placeholder:text-brand-teal focus:border-brand-teal focus:ring-2 focus:ring-brand-mint";
+  const fieldClass = "enquiry-input";
 
   return (
-    <section id="contact" className={`contact-section scroll-mt-24 bg-brand-mint px-6 ${standalone ? "pb-16 pt-28 md:pb-24 md:pt-36" : "py-24 md:py-32"}`}>
-      <div className="container">
-        <div className="grid items-start gap-8 lg:grid-cols-[0.82fr_1.18fr] lg:gap-x-20 lg:gap-y-8">
-          <motion.div
-            initial={false}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-          >
-            <span className="text-xs font-bold uppercase tracking-[0.2em] text-brand-navy">
-              Start a conversation
-            </span>
-            <Heading className="mt-4 text-4xl font-bold leading-tight tracking-[-0.04em] text-brand-navy md:text-6xl">
-              {copy?.title ?? (standalone ? "Talk with a DevOps and cloud engineer." : "What is getting in the way of growth?")}
-            </Heading>
-            <p className="mt-6 text-lg leading-relaxed text-brand-navy/75">
-              {copy?.description ?? "Tell us where your platform is slowing down. We will reply with useful next steps."}
-            </p>
-            {selectedProject && (
-              <div className="mt-6 rounded-2xl border border-brand-navy/15 bg-brand-off-white/60 p-5 text-brand-navy">
-                <p className="font-bold">{selectedProject.name} · {selectedProject.price}</p>
-                <p className="mt-2 text-sm leading-relaxed">{selectedProject.scope}</p>
-                <p className="mt-3 text-sm leading-relaxed">{selectedProject.days} business days after agreed access and inputs. Taxes, cloud and CI usage, and licenses are additional.</p>
-                <a href={`/services#${selectedProject.focus}`} className="mt-3 inline-block text-sm font-semibold underline underline-offset-4" target="_blank" rel="noopener noreferrer">Read the full scope and exclusions (opens in a new tab)</a>
-              </div>
-            )}
-          </motion.div>
-
-          <motion.div
-            className="shadow-soft rounded-xl bg-brand-off-white p-6 md:p-9 lg:col-start-2 lg:row-span-2 lg:row-start-1"
-            initial={false}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-          >
-            {submitted ? (
-              <div className="flex min-h-[32rem] flex-col items-center justify-center text-center">
-                <div className="flex h-16 w-16 items-center justify-center rounded-full bg-brand-navy text-brand-yellow">
-                  <CheckCircle2 className="h-8 w-8" />
-                </div>
-                <Subheading ref={successRef} tabIndex={-1} className="mt-6 text-3xl font-bold text-brand-navy">
-                  Thanks — we received it.
-                </Subheading>
-                <p className="mt-3 max-w-md text-brand-teal">
-                  We will review the details and get back to you within one business day.
-                </p>
-              </div>
-            ) : (
-              <form name="lead-form" onFocus={handleFormStart} onSubmit={handleSubmit} aria-busy={loading}>
-                <div className="mb-7">
-                  <Subheading className="text-2xl font-bold text-brand-navy">
-                    Request a free consultation
-                  </Subheading>
-                  <p className="mt-2 text-sm text-brand-teal">
-                    A few details help us make the first conversation useful.
-                  </p>
-                </div>
-
-                <div className="grid gap-5 sm:grid-cols-2">
-                  <label className="text-sm font-bold text-brand-navy">
-                    Name
-                    <input
-                      name="name"
-                      type="text"
-                      autoComplete="name"
-                      placeholder="Your name"
-                      minLength={2}
-                      maxLength={80}
-                      required
-                      className={fieldClass}
-                    />
-                  </label>
-                  <label className="text-sm font-bold text-brand-navy">
-                    Work email
-                    <input
-                      name="email"
-                      type="email"
-                      autoComplete="email"
-                      placeholder="you@company.com"
-                      maxLength={254}
-                      required
-                      className={fieldClass}
-                    />
-                  </label>
-                  <label className="text-sm font-bold text-brand-navy">
-                    Company (optional)
-                    <input
-                      name="company"
-                      type="text"
-                      autoComplete="organization"
-                      placeholder="Company name"
-                      maxLength={120}
-                      className={fieldClass}
-                    />
-                  </label>
-                  <label className="text-sm font-bold text-brand-navy">
-                    Project or priority (optional)
-                    <select
-                      ref={projectTypeRef}
-                      name="projectType"
-                      defaultValue={defaultProjectType}
-                      onChange={(event) => setProjectType(event.target.value)}
-                      className={fieldClass}
-                    >
-                      <option value="" disabled>
-                        Choose one
-                      </option>
-                      {PROJECT_TYPES.map((type) => <option key={type}>{type}</option>)}
-                    </select>
-                  </label>
-                </div>
-
-                <div className="mt-5 text-sm font-bold text-brand-navy">
-                  <label htmlFor="enquiry-message">What is happening today?</label>
-                  <p id="enquiry-guidance" className="mt-2 font-normal leading-relaxed text-brand-teal">
-                    {copy?.prompt ?? "Share the challenge, the outcome you need and your timeline, if you have one."}
-                  </p>
-                  <textarea
-                    id="enquiry-message"
-                    name="message"
-                    aria-describedby="enquiry-guidance"
-                    placeholder="A short description is enough to start."
-                    rows={5}
-                    minLength={10}
-                    maxLength={3000}
-                    required
-                    className={`${fieldClass} resize-none`}
-                  />
-                </div>
-
-                <label
-                  className="absolute -left-[10000px] top-auto h-px w-px overflow-hidden"
-                  aria-hidden="true"
-                >
-                  Website
-                  <input
-                    name="website"
-                    type="text"
-                    autoComplete="off"
-                    tabIndex={-1}
-                    maxLength={200}
-                  />
-                </label>
-
-                {error && (
-                  <div
-                    ref={feedbackRef}
-                    tabIndex={-1}
-                    className="mt-4 rounded-xl bg-brand-yellow/30 p-3 text-sm font-semibold text-brand-navy"
-                    role="alert"
-                  >
-                    <p>{error}</p>
-                    <a href="mailto:sales@anrotex.com" className="mt-2 inline-block underline underline-offset-4">Email sales@anrotex.com</a>
-                  </div>
-                )}
-
-                <TurnstileWidget
-                  key={turnstileKey}
-                  onTokenChange={handleTurnstileToken}
-                />
-
-                <p className="mt-4 text-sm leading-relaxed text-brand-teal">We use your details to reply to this enquiry. Read our <Link to="/privacy-policy" target="_blank" rel="noopener noreferrer" className="font-semibold underline underline-offset-4">privacy policy (opens in a new tab)</Link>.</p>
-
-                <button
-                  type="submit"
-                  disabled={
-                    loading || Boolean(TURNSTILE_SITE_KEY && !turnstileToken)
-                  }
-                  className="mt-6 flex w-full items-center justify-center gap-2 rounded-full bg-brand-navy px-8 py-4 font-bold text-brand-off-white transition hover:-translate-y-0.5 hover:bg-brand-teal disabled:cursor-not-allowed disabled:opacity-60"
-                >
-                  {loading ? "Sending..." : "Request my consultation"}
-                  {!loading && <ArrowRight className="h-4 w-4" />}
-                </button>
-                <p className="mt-4 flex items-center justify-center gap-1.5 text-center text-xs text-brand-teal">
-                  <LockKeyhole className="h-3.5 w-3.5" aria-hidden="true" />
-                  Secure submission · No obligation · One business day response
-                </p>
-              </form>
-            )}
-          </motion.div>
-          <div className="lg:col-start-1 lg:row-start-2">
-            <Subheading className="text-xl font-bold text-brand-navy">What happens next</Subheading>
-            <div className="mt-5 space-y-4">
-              {[
-                "An engineer will review your enquiry and reply within one business day.",
-                "We will arrange a free 30-minute call to understand your priorities.",
-                "You can decide on the next step after discussing the scope. No obligation.",
-              ].map((item) => (
-                <p key={item} className="flex items-start gap-3 text-brand-navy">
-                  <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-brand-teal" aria-hidden="true" />
-                  {item}
-                </p>
-              ))}
+    <section id="contact" className={`contact-section enquiry-section ${standalone ? "enquiry-standalone" : "enquiry-embedded"}`}>
+      <div className="site-container enquiry-layout">
+        <div className="enquiry-introduction">
+          <p className="section-kicker">Start a conversation</p>
+          <Heading>{copy?.title ?? "Talk with a DevOps and cloud engineer."}</Heading>
+          <p className="enquiry-lead">{copy?.description ?? "Tell us what you are building, what is getting in the way and where you need an extra pair of hands."}</p>
+          {selectedProject && (
+            <div className="enquiry-scope">
+              <p className="enquiry-small-label">Your starting point</p>
+              <div className="enquiry-scope-heading"><Subheading>{selectedProject.name}</Subheading><strong>{selectedProject.price}</strong></div>
+              <p>{selectedProject.scope}</p>
+              <p>{selectedProject.days} business days after agreed access and inputs. Taxes, cloud and CI usage, and licenses are additional.</p>
+              <a href={`/services#${selectedProject.focus}`} target="_blank" rel="noopener noreferrer">Read the scope and exclusions <ArrowUpRightIcon size={16} aria-hidden="true" /><span className="sr-only"> (opens in a new tab)</span></a>
             </div>
-            <a href="mailto:sales@anrotex.com" className="mt-8 inline-flex items-center gap-3 font-bold text-brand-navy">
-              <Mail className="h-5 w-5" aria-hidden="true" />
-              sales@anrotex.com
-            </a>
+          )}
+
+        </div>
+
+        <div className="enquiry-sheet">
+          {submitted ? (
+            <div className="enquiry-success">
+              <CheckCircle2 size={56} weight="light" aria-hidden="true" />
+              <Subheading ref={successRef} tabIndex={-1}>Thanks — we received it.</Subheading>
+              <p>We will review the details and get back to you within one business day.</p>
+              <Link to="/portfolio/cloud-operations" className="underlined-link">Explore our engineering work <ArrowUpRightIcon size={18} aria-hidden="true" /></Link>
+            </div>
+          ) : (
+            <form name="lead-form" onFocus={handleFormStart} onSubmit={handleSubmit} aria-busy={loading}>
+              <div className="enquiry-form-heading"><Subheading>Your project brief</Subheading><p>Name, email and message are required.</p></div>
+              <fieldset className="enquiry-group">
+                <legend><span>01</span>What can we help with?</legend>
+                <div className="enquiry-project-shortcuts" role="group" aria-label="Choose a starting project">
+                  {quickProjects.map((project) => <button key={project.value} type="button" aria-pressed={projectType === project.value} onClick={() => { if (projectTypeRef.current) projectTypeRef.current.value = project.value; setProjectType(project.value); }}>{project.label}<ArrowUpRightIcon size={15} aria-hidden="true" /></button>)}
+                </div>
+                <label htmlFor="enquiry-project">Project or priority <span className="enquiry-optional">Optional</span></label>
+                <select id="enquiry-project" ref={projectTypeRef} name="projectType" defaultValue={defaultProjectType} onChange={(event) => setProjectType(event.target.value)} className={fieldClass}>
+                  <option value="" disabled>Choose a project or priority</option>
+                  {PROJECT_TYPES.map((type) => <option key={type}>{type}</option>)}
+                </select>
+                <div className="enquiry-message-field">
+                  <label htmlFor="enquiry-message">Tell us about the work</label>
+                  <p id="enquiry-guidance" className="enquiry-guidance">{copy?.prompt ?? "Share the challenge, the outcome you need and your timeline, if you have one."}</p>
+                  <textarea id="enquiry-message" name="message" aria-describedby="enquiry-guidance" placeholder="A short description is enough to start." rows={5} minLength={10} maxLength={3000} required className={fieldClass} />
+                </div>
+              </fieldset>
+
+              <fieldset className="enquiry-group">
+                <legend><span>02</span>How can we reach you?</legend>
+                <div className="enquiry-fields">
+                  <label>Your name<input name="name" type="text" autoComplete="name" placeholder="First and last name" minLength={2} maxLength={80} required className={fieldClass} /></label>
+                  <label>Work email<input name="email" type="email" autoComplete="email" placeholder="you@company.com" maxLength={254} required className={fieldClass} /></label>
+                  <label className="enquiry-company">Company <span className="enquiry-optional">Optional</span><input name="company" type="text" autoComplete="organization" placeholder="Company or team name" maxLength={120} className={fieldClass} /></label>
+                </div>
+              </fieldset>
+
+              <label className="absolute -left-[10000px] top-auto h-px w-px overflow-hidden" aria-hidden="true">Website<input name="website" type="text" autoComplete="off" tabIndex={-1} maxLength={200} /></label>
+              {error && <div ref={feedbackRef} tabIndex={-1} className="enquiry-error" role="alert"><p>{error}</p><a href="mailto:sales@anrotex.com">Email sales@anrotex.com <ArrowUpRightIcon size={15} aria-hidden="true" /></a></div>}
+              <TurnstileWidget key={turnstileKey} onTokenChange={handleTurnstileToken} />
+              <div className="enquiry-send">
+                <p>We use your details to reply to this enquiry. Read our <Link to="/privacy-policy" target="_blank" rel="noopener noreferrer">privacy policy<span className="sr-only"> (opens in a new tab)</span></Link>.</p>
+                <button type="submit" disabled={loading || Boolean(TURNSTILE_SITE_KEY && !turnstileToken)}>{loading ? "Sending your enquiry…" : "Send your enquiry"}<span>{loading ? <span className="enquiry-sending" aria-hidden="true" /> : <ArrowUpRightIcon size={24} aria-hidden="true" />}</span></button>
+                <p className="enquiry-reassurance"><LockKeyhole size={14} aria-hidden="true" />No obligation. Reply within one business day.</p>
+              </div>
+            </form>
+          )}
+        </div>
+        <div className="enquiry-followup">
+          <div className="enquiry-next">
+            <Subheading>A clear next step.</Subheading>
+            <ol>
+              <li><span>01</span><div><strong>An engineer reads your message.</strong><p>We reply within one business day.</p></div></li>
+              <li><span>02</span><div><strong>We talk through the work.</strong><p>A free 30-minute call to understand your priorities.</p></div></li>
+              <li><span>03</span><div><strong>You decide how to proceed.</strong><p>Discuss the scope before committing. No obligation.</p></div></li>
+            </ol>
           </div>
+          <a className="enquiry-email" href="mailto:sales@anrotex.com"><Mail size={20} aria-hidden="true" /><span>Prefer email?<strong>sales@anrotex.com</strong></span><ArrowUpRightIcon size={18} aria-hidden="true" /></a>
         </div>
       </div>
     </section>

@@ -1,0 +1,186 @@
+{
+  "serviceLinks": [
+    {
+      "formCount": 1,
+      "heading": "Discuss your AWS infrastructure review.",
+      "price": "US$500",
+      "project": "AWS Infrastructure Review",
+      "query": "?analytics=off&focus=aws-review"
+    },
+    {
+      "formCount": 1,
+      "heading": "Discuss your pipeline setup.",
+      "price": "US$1,500",
+      "project": "CI/CD Pipeline Setup",
+      "query": "?analytics=off&focus=cicd-setup"
+    },
+    {
+      "formCount": 1,
+      "heading": "Discuss your Terraform foundation.",
+      "price": "US$3,000",
+      "project": "Terraform AWS Foundation",
+      "query": "?analytics=off&focus=terraform-foundation"
+    },
+    {
+      "formCount": 1,
+      "heading": "Discuss your deployment pipeline.",
+      "price": null,
+      "project": "Improve deployment speed",
+      "query": "?analytics=off&focus=cicd"
+    },
+    {
+      "formCount": 1,
+      "heading": "Discuss your client project.",
+      "price": null,
+      "project": "Agency cloud delivery",
+      "query": "?analytics=off&focus=agency"
+    },
+    {
+      "formCount": 1,
+      "heading": "Talk with a DevOps and cloud engineer.",
+      "price": null,
+      "project": "",
+      "query": "?analytics=off&focus=unknown"
+    }
+  ],
+  "projectChoice": {
+    "fields": [
+      {
+        "max": null,
+        "min": null,
+        "name": "projectType",
+        "required": false,
+        "type": null
+      },
+      {
+        "max": "3000",
+        "min": "10",
+        "name": "message",
+        "required": true,
+        "type": null
+      },
+      {
+        "max": "80",
+        "min": "2",
+        "name": "name",
+        "required": true,
+        "type": "text"
+      },
+      {
+        "max": "254",
+        "min": null,
+        "name": "email",
+        "required": true,
+        "type": "email"
+      },
+      {
+        "max": "120",
+        "min": null,
+        "name": "company",
+        "required": false,
+        "type": "text"
+      },
+      {
+        "max": "200",
+        "min": null,
+        "name": "website",
+        "required": false,
+        "type": "text"
+      }
+    ],
+    "message": "A sample project description for the local layout check.",
+    "name": "Preview Check",
+    "pressed": "AWS review",
+    "project": "AWS Infrastructure Review"
+  },
+  "responsive": [
+    {
+      "form": 0,
+      "h1": 1,
+      "navRight": 285,
+      "overflow": false,
+      "path": "/",
+      "view": 320,
+      "width": 320
+    },
+    {
+      "form": 1,
+      "h1": 1,
+      "navRight": 285,
+      "overflow": false,
+      "path": "/contact/",
+      "view": 320,
+      "width": 320
+    },
+    {
+      "form": 1,
+      "h1": 1,
+      "navRight": 285,
+      "overflow": false,
+      "path": "/services/",
+      "view": 320,
+      "width": 320
+    },
+    {
+      "form": 0,
+      "h1": 1,
+      "navRight": 721,
+      "overflow": false,
+      "path": "/",
+      "view": 768,
+      "width": 768
+    },
+    {
+      "form": 1,
+      "h1": 1,
+      "navRight": 721,
+      "overflow": false,
+      "path": "/contact/",
+      "view": 768,
+      "width": 768
+    },
+    {
+      "form": 1,
+      "h1": 1,
+      "navRight": 721,
+      "overflow": false,
+      "path": "/services/",
+      "view": 768,
+      "width": 768
+    },
+    {
+      "form": 0,
+      "h1": 1,
+      "navRight": 977,
+      "overflow": false,
+      "path": "/",
+      "view": 1024,
+      "width": 1024
+    },
+    {
+      "form": 1,
+      "h1": 1,
+      "navRight": 977,
+      "overflow": false,
+      "path": "/contact/",
+      "view": 1024,
+      "width": 1024
+    },
+    {
+      "form": 1,
+      "h1": 1,
+      "navRight": 977,
+      "overflow": false,
+      "path": "/services/",
+      "view": 1024,
+      "width": 1024
+    }
+  ],
+  "motion": {
+    "artwork": "paused",
+    "label": "Motion off",
+    "motion": "paused",
+    "pressed": "false"
+  },
+  "formSubmitted": false
+}
