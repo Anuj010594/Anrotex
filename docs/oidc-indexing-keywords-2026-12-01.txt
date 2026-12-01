@@ -1,0 +1,80 @@
+AWS OIDC article: indexing and keyword update — 1 December 2026
+
+Article
+https://www.anrotex.com/blog/github-actions-aws-oidc-trust-policy
+
+Indexing evidence
+The published article was included in IndexNow run 46651857882 for commit
+eeea4904ffc4ff4bb4fa39c7e7352f626b7658d8. Its saved state.json receipt records
+HTTP 200 and includes this exact canonical URL alongside the four updated
+discovery pages. This confirms acceptance of the notification, not indexing.
+Receipt: docs/analytics/2026-12-01/oidc-indexing-keywords/indexnow-receipt/state.json
+Run: https://github.com/Anuj010594/Anrotex/actions/runs/46651857882
+
+Google Search Console and Bing Webmaster Tools both require sign-in again.
+No manual indexing request or current indexed status is claimed. Complete
+URL Inspection after sign-in and request indexing once if appropriate.
+Google says crawl requests can take days to weeks and do not ensure inclusion:
+https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl
+
+Keyword selection
+Researched English troubleshooting queries in live search results. Official
+GitHub/AWS documentation and first-hand issues establish the technical intent
+and the actual error wording. They do not establish monthly search volume,
+ranking difficulty, target-country positions or likely click totals. Search
+Console query data was unavailable while signed out; these are relevance-led
+targets, not claims that Anrotex already receives traffic for each phrase.
+
+1. GitHub Actions AWS OIDC
+   Main topic in the search title, H1, description and blog listing.
+2. AWS OIDC trust policy example / GitHub Actions AWS trust policy
+   More explicit heading for the existing complete, restricted policy example.
+3. Could not assume role with OIDC
+   New troubleshooting heading distinguishes the denied-role error from timeouts
+   or expired tokens. The prefix alone does not establish a trust-policy fault.
+4. Not authorized to perform sts:AssumeRoleWithWebIdentity
+   Existing introductory error now also explained in the troubleshooting answer.
+5. GitHub Actions credentials could not be loaded
+   New short answer checks the intended OIDC method and permissions, without
+   presenting missing id-token permission as the only possible cause.
+6. GitHub Actions OIDC environment / id-token write
+   Clearer environment heading and explanation of token permission versus AWS
+   resource permissions. Existing environment subject and branch safety checks
+   remain in place.
+
+Implementation
+src/pages/blog/GitHubActionsAWSOIDC.tsx: title, H1, 149-character description,
+two error explanations, environment and policy headings, linked official source.
+src/pages/Blog.tsx: matching title and concise description for article discovery.
+URL, canonical, section anchors, schema structure, example code, enquiry tracking
+and service links preserved. No new assets, libraries or client-side behavior.
+No keyword stuffing, hidden keyword tags, duplicate pages or new results claims.
+
+Sources checked
+https://github.com/aws-actions/configure-aws-credentials
+https://github.com/aws-actions/configure-aws-credentials/blob/main/src/assumeRole.ts
+https://github.com/aws-actions/configure-aws-credentials/issues/1848
+https://github.com/aws-actions/configure-aws-credentials/issues/1068
+https://github.com/orgs/community/discussions/78846
+https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-aws
+https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#permissions
+Issues supply observed error language, not proof of a universal fix. Current
+official configuration documentation supplies the checks recommended in copy.
+
+Validation
+npm run build: passed, including all 28 prerendered pages and SEO checks.
+npx tsc -p tsconfig.app.json --noEmit: passed.
+git diff --check: passed.
+Local browser at 320px: readable headings and error text, no page overflow;
+one H1, expected canonical/title/description, no captured console errors.
+No new live AWS run, enquiry submission or performance benchmark was needed
+for this copy-only change. The existing role policy and workflow are unchanged.
+
+Publication and measurement
+Prepared on main. Publishing requires a fresh one-push exception to GitHub's
+required review/check rules, followed by restoration and verification.
+After release, verify the live title and content, then the automatic IndexNow
+receipt. In Search Console, filter this exact page and review actual queries,
+clicks, impressions and position over a complete 28-day reporting period.
+Use the existing article/service/enquiry events to assess whether readers reach
+the CI/CD offer and submit enquiries; do not judge success from rankings alone.

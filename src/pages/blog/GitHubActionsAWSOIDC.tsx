@@ -7,10 +7,10 @@ import trustPolicy from "@/content/examples/aws-oidc/trust-policy.json?raw";
 import identityWorkflow from "@/content/examples/aws-oidc/check-identity.yml?raw";
 
 const path = "/blog/github-actions-aws-oidc-trust-policy";
-const title = "GitHub Actions can’t assume an AWS role?";
-const description = "Fix AWS OIDC access errors in GitHub Actions. Check branch and environment trust policies, then verify the role without deploying your application.";
+const title = "GitHub Actions AWS OIDC: why role access fails";
+const description = "Fix GitHub Actions AWS OIDC errors. Check IAM role trust policies, id-token permissions and environment claims, then verify access without deploying.";
 const toc = [
-  { id: "find-failed-step", label: "Find the failed step" },
+  { id: "find-failed-step", label: "Find your AWS OIDC error" },
   { id: "environment-change", label: "Check the environment change" },
   { id: "subject-format", label: "Check the repository identity" },
   { id: "trust-policy", label: "Match the AWS trust policy" },
@@ -22,7 +22,7 @@ const inlineCodeClass = "!bg-transparent !p-0 !text-inherit";
 
 export default function GitHubActionsAWSOIDC() {
   return <>
-    <SEO title="GitHub Actions AWS OIDC: Fix Role Access Errors | Anrotex" description={description} path={path} type="article" structuredData={[
+    <SEO title="GitHub Actions AWS OIDC: Fix Trust Policy Errors | Anrotex" description={description} path={path} type="article" structuredData={[
       articleSchema({ headline: title, description, path, datePublished: "2026-12-01", dateModified: "2026-12-01", reviewed: false }),
       breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Insights", path: "/blog" }, { name: "GitHub Actions AWS access", path }]),
     ]} />
@@ -55,7 +55,15 @@ export default function GitHubActionsAWSOIDC() {
       </div>
       <p>AWS explains the distinction between a role’s <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_for-idp_oidc.html">trust policy and permissions policy</a>. For an error after authentication, follow its <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/troubleshoot_access-denied.html">access-denied troubleshooting guide</a>; resource policies, permissions boundaries and organization rules can also affect the result.</p>
 
-      <h2 id="environment-change">Adding an environment changes the subject</h2>
+      <h3>“Could not assume role with OIDC”</h3>
+      <p>Read the rest of the error. If it says <code className="[overflow-wrap:anywhere]">Not authorized to perform sts:AssumeRoleWithWebIdentity</code>, compare the role ARN and trust policy with the identity sent by this job. Check the account, provider, audience and subject. The environment and repository checks below explain two common mismatches.</p>
+      <p>A timeout or expired-token message needs a different check. Start with connectivity or token timing; loosening the trust policy will not fix either.</p>
+
+      <h3>“Credentials could not be loaded”</h3>
+      <p>This message alone does not prove the AWS trust policy is wrong. If you intend to use OIDC, check that <code>role-to-assume</code> contains the intended role ARN, the job has <code>id-token: write</code>, and <code>force-skip-oidc</code> is not enabled. A job-level permissions block can override the workflow-level setting.</p>
+      <p><code>id-token: write</code> lets the job request an identity token; it does not grant permission to change AWS resources. Check the <a href="https://github.com/aws-actions/configure-aws-credentials#oidc-configuration-details">credentials action’s OIDC settings</a> before replacing temporary access with stored AWS keys.</p>
+
+      <h2 id="environment-change">Why OIDC can fail after adding a GitHub environment</h2>
       <p>The token’s <code>sub</code>, or subject, identifies the job’s repository and context. With GitHub’s standard subject layout, a job naming an environment uses that environment in place of the branch context.</p>
       <figure className="my-8 rounded-2xl border border-brand-navy/20 bg-brand-stone/30 p-5 md:p-7">
         <figcaption className="font-bold text-brand-navy">Same repository. Same branch. Different subject.</figcaption>
@@ -81,7 +89,7 @@ export default function GitHubActionsAWSOIDC() {
       <p>If you use GitHub CLI, this read-only command returns the owner and repository IDs. Replace the example path. It does not tell you whether a custom subject template is active.</p>
       <pre className={codeClass} aria-label="Look up GitHub owner and repository IDs" tabIndex={0}><code className={inlineCodeClass}>{`gh api repos/example-team/payments-api --jq '{owner_id: .owner.id, repository_id: .id}'`}</code></pre>
 
-      <h2 id="trust-policy">Match one intended identity in the trust policy</h2>
+      <h2 id="trust-policy">AWS OIDC trust policy example for GitHub Actions</h2>
       <p>Here is a complete trust policy for the ID-based example. Replace the AWS account number, repository identity and environment before use. The GitHub OIDC provider must already exist in that AWS account. This example uses the standard AWS partition and <code>sts.amazonaws.com</code> audience.</p>
       <pre className={codeClass} aria-label="AWS role trust policy for one GitHub environment" tabIndex={0}><code className={inlineCodeClass}>{trustPolicy}</code></pre>
       <p><code>aud</code> identifies the intended recipient of the token. <code>sub</code> identifies the intended job context. Both must match here. For a job without an environment, use the appropriate branch subject instead. Do not add both identities unless both are deliberately allowed.</p>

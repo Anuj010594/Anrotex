@@ -10,8 +10,8 @@ const posts = [
   {
     topic: "GitHub Actions and AWS",
     problem: "Find why AWS refuses a job that used to work.",
-    title: "GitHub Actions Can’t Assume an AWS Role?",
-    description: "Check the branch, environment and repository identity in your OIDC trust policy. Verify the AWS connection without deploying the application.",
+    title: "GitHub Actions AWS OIDC: Why Role Access Fails",
+    description: "Fix role access errors with an IAM trust policy example, environment checks and a workflow that verifies AWS access without deploying.",
     link: "/blog/github-actions-aws-oidc-trust-policy",
     sections: [
       { id: "environment-change", label: "Check what changed" },
