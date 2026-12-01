@@ -1,0 +1,51 @@
+Anrotex article: GitHub Actions AWS OIDC trust policies
+Prepared 1 December 2026. Local review only; not pushed or published.
+
+Article
+GitHub Actions can’t assume an AWS role?
+Canonical: https://www.anrotex.com/blog/github-actions-aws-oidc-trust-policy
+Local preview: http://127.0.0.1:8099/blog/github-actions-aws-oidc-trust-policy/?analytics=off
+
+Purpose
+Answer a specific deployment problem that the existing CI/CD and Lambda guides only mention briefly: a role assumption failure after adding a GitHub environment or copying a policy with the wrong repository identity format.
+No search-volume estimate, ranking guarantee or client result is claimed.
+
+Contents
+- Distinguish a missing token permission, rejected role assumption and denied AWS service operation.
+- Show the branch-to-environment subject change and current name-based/ID-based formats.
+- Include an exact-match trust policy and a manual, main-only identity workflow using a dedicated test role.
+- Pin aws-actions/configure-aws-credentials to v6.3.2 commit dc15517bef6b1d2dbba9c6871a971c61ecfbc08e.
+- Explain negative checks, environment restrictions and the limits of a successful identity check.
+- Link to CI/CD setup, the enquiry form, release checklist and Lambda rollback guide.
+
+Integration
+Lazy route, prerender route, Vercel rewrite, sitemap entry and updated Insights collection date.
+Discoverable from Insights, CI/CD service, CI/CD guide and Lambda guide.
+Existing article layout, analytics events and enquiry-focus handling reused.
+One H1, unique title and description, canonical, BlogPosting and breadcrumb schema, existing brand OG image.
+No new runtime dependencies or shared design changes.
+
+Verification
+- Production build and TypeScript check passed.
+- SEO check passed for all 28 public routes and missing-page handling.
+- All 28 Vitest tests passed, including 4 new example checks: exact identity/audience; manual main-only workflow and job permissions; pinned action and consistent account; identity-only AWS command with no application checkout or deployment.
+- Browser widths checked: 1280, 768, 390 and 320 pixels. Fixed the long error message wrapping at 320px. No paragraph/diagram overflow remained.
+- Code blocks and tables have their own horizontal scrolling; article contents anchor checked.
+- Enquiry link opened the CI/CD Pipeline Setup form with the correct selection. Nothing was entered or submitted.
+- Direct prerendered preview loaded without browser errors. Vite preview needs the local trailing slash to serve that HTML rather than its homepage fallback. The production canonical remains slashless and has an explicit Vercel rewrite.
+- Analytics disabled throughout browser review.
+
+Limits
+No live GitHub Actions or AWS authentication run was performed. Local example checks are configuration checks, not proof of IAM enforcement. The article does not claim a completed live run or a human technical review.
+No changes were pushed, no indexing requests were submitted and no social posts were published.
+
+Primary sources checked 1 December 2026
+https://docs.github.com/en/actions/reference/security/oidc
+https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-aws
+https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments
+https://docs.github.com/en/actions/reference/security/secure-use
+https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_for-idp_oidc.html
+https://docs.aws.amazon.com/IAM/latest/UserGuide/troubleshoot_access-denied.html
+https://docs.aws.amazon.com/STS/latest/APIReference/API_GetCallerIdentity.html
+https://github.com/aws-actions/configure-aws-credentials
+https://github.com/aws-actions/configure-aws-credentials/releases/tag/v6.3.2

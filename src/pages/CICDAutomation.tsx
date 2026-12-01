@@ -159,6 +159,7 @@ export default function CICDAutomation() {
 
         <section className="px-6 py-20">
           <div className="mx-auto max-w-4xl">
+            <p className="mb-10 leading-relaxed text-brand-teal">Build passing but AWS refusing access? <TrackedLink to="/blog/github-actions-aws-oidc-trust-policy" eventName="Article Click" eventSource="cicd-service-oidc" className="font-semibold underline underline-offset-4">Check the GitHub Actions OIDC trust policy.</TrackedLink> The guide includes an identity check that does not deploy your application.</p>
             <h2 className="text-3xl font-bold tracking-tight md:text-4xl">Questions before an engagement</h2>
             <div className="mt-8 divide-y divide-brand-navy/15">
               {faqs.map(([question, answer]) => (

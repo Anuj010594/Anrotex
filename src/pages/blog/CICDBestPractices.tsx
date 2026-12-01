@@ -230,6 +230,8 @@ export default function CICDBestPractices() {
           explains the configuration.
         </p>
 
+        <p>AWS refusing the role after a workflow change? Follow our <TrackedLink to="/blog/github-actions-aws-oidc-trust-policy" eventName="Article Click" eventSource="cicd-guide-oidc">GitHub Actions OIDC troubleshooting guide</TrackedLink> to check the branch, environment and repository identity before changing permissions.</p>
+
         <h2 id="rollback">5. Make recovery part of the release</h2>
         <p>For a concrete implementation, follow our <TrackedLink to="/blog/aws-lambda-rollback-github-actions" eventName="Article Click" eventSource="cicd-guide-lambda-rollback">AWS Lambda rollback with GitHub Actions walkthrough</TrackedLink>. It includes the release code, a flow diagram and tests you can run locally without AWS.</p>
         <p>

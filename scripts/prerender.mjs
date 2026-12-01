@@ -24,6 +24,7 @@ const routes = [
   ["/blog", "Blog"],
   ["/blog/ecs-fargate-task-keeps-stopping", "blog/ECSFargateTaskStopping"],
   ["/blog/ecs-fargate-nat-gateway-vpc-endpoints", "blog/FargateNATGateway"],
+  ["/blog/github-actions-aws-oidc-trust-policy", "blog/GitHubActionsAWSOIDC"],
   ["/blog/fixed-price-aws-cost-audit", "blog/FixedPriceAWSCostAudit"],
   ["/blog/cluster-autoscaling-limits-quotas", "blog/ClusterAutoscalingLimits"],
   ["/blog/scheduled-predictive-kubernetes-autoscaling", "blog/ScheduledPredictiveAutoscaling"],

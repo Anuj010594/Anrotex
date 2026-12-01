@@ -8,6 +8,17 @@ import { breadcrumbSchema } from "@/lib/seo";
 
 const posts = [
   {
+    topic: "GitHub Actions and AWS",
+    problem: "Find why AWS refuses a job that used to work.",
+    title: "GitHub Actions Can’t Assume an AWS Role?",
+    description: "Check the branch, environment and repository identity in your OIDC trust policy. Verify the AWS connection without deploying the application.",
+    link: "/blog/github-actions-aws-oidc-trust-policy",
+    sections: [
+      { id: "environment-change", label: "Check what changed" },
+      { id: "check-identity", label: "Check access without deploying" },
+    ],
+  },
+  {
     topic: "Fargate networking",
     problem: "Check the connections before changing the network bill.",
     title: "Does Your ECS Fargate App Need a NAT Gateway?",

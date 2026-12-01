@@ -131,6 +131,7 @@ export default function LambdaDeploymentRollback() {
       <Code label="GitHub Actions settings for starting a release">{workflow}</Code>
       <p>The full workflow also downloads the selected code, sets up Python and installs the package versions recorded for the project. It uses a specific version of <code>aws-actions/configure-aws-credentials</code> to get temporary AWS access.</p>
       <p>That access uses <strong>OIDC</strong>, which lets GitHub prove its identity to AWS without storing long-lived AWS keys. The workflow then builds the application package and runs the release script:</p>
+      <p>If AWS refuses the role before the release starts, use our <TrackedLink to="/blog/github-actions-aws-oidc-trust-policy" eventName="Article Click" eventSource="lambda-guide-oidc">OIDC trust-policy walkthrough</TrackedLink> to check the identity and verify access without deploying.</p>
       <p>Use the downloaded <code>release.py</code> and <code>smoke.py</code> in your project's <code>scripts</code> folder when following these commands.</p>
       <Code label="Commands to package and release the application">{releaseCommand}</Code>
       <p>The package contains <code>GITHUB_SHA</code>, the identifier for the chosen code commit. The checks use it to confirm which code is running. Set <code>FUNCTION</code> to the Lambda function name, <code>API_URL</code> to the application's address and <code>REGION</code> to its AWS region.</p>

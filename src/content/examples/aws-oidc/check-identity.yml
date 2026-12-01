@@ -1,0 +1,31 @@
+# Copyright (c) 2026 Anrotex IT Systems LLP.
+# Learning and evaluation only: https://www.anrotex.com/downloads-policy
+name: Check AWS identity
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  check-identity:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    environment: production
+    permissions:
+      id-token: write
+    steps:
+      - name: Get temporary AWS credentials
+        uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
+        with:
+          role-to-assume: arn:aws:iam::111122223333:role/github-oidc-check
+          aws-region: us-east-2
+          audience: sts.amazonaws.com
+          allowed-account-ids: "111122223333"
+          role-duration-seconds: 900
+          role-session-name: oidc-check-${{ github.run_id }}
+          unset-current-credentials: true
+          retry-max-attempts: 2
+      - name: Show the AWS identity
+        run: aws sts get-caller-identity --query '{Account:Account,Arn:Arn}' --output json
