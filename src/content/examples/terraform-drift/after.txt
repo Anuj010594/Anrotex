@@ -1,0 +1,6 @@
+aws_vpc.example: Refreshing state... [id=vpc-7f3a2be7d2678d908]
+
+No changes. Your infrastructure matches the configuration.
+
+Terraform has compared your real infrastructure against your configuration
+and found no differences, so no changes are needed.

@@ -1,0 +1,6 @@
+PASS: baseline has no changes.
+PASS: the manual tag change produces one in-place reversal.
+PASS: refresh updates state without changing configuration.
+PASS: the next normal plan still proposes the reversal.
+PASS: updating configuration produces no changes and keeps the tag.
+Environment: local Moto simulator; no AWS account used.

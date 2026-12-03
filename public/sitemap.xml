@@ -50,7 +50,7 @@
   </url>
   <url>
     <loc>https://www.anrotex.com/blog</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://www.anrotex.com/blog/reduce-aws-costs</loc>
@@ -86,7 +86,7 @@
   </url>
   <url>
     <loc>https://www.anrotex.com/terraform-aws</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://www.anrotex.com/blog/ecs-fargate-task-keeps-stopping</loc>
@@ -111,5 +111,9 @@
   <url>
     <loc>https://www.anrotex.com/blog/github-actions-aws-oidc-trust-policy</loc>
     <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://www.anrotex.com/blog/terraform-aws-console-changes</loc>
+    <lastmod>2026-12-03</lastmod>
   </url>
 </urlset>

@@ -1,0 +1,50 @@
+Terraform article, 3 December 2026
+
+Title: Why Terraform wants to undo your AWS console changes
+Route: /blog/terraform-aws-console-changes
+Preview: http://127.0.0.1:8100/blog/terraform-aws-console-changes/?analytics=off
+Status: created on main for local review. Not pushed or deployed.
+
+Contents
+Explains the difference between Terraform configuration, state and the actual resource. Includes a responsive comparison diagram, the complete runnable example, original before-and-after plan output, the plan after a refresh-only apply, and five checked outcomes.
+New copy and example files were checked for em dashes. No human technical-review credit or client result is claimed.
+
+Example verification
+Ran src/content/examples/terraform-drift/run_example.py with Terraform 1.15.8, hashicorp/aws 6.70.0 and Moto 5.2.6 on macOS ARM64.
+Actual Terraform commands and the AWS provider ran against a temporary Moto server bound to 127.0.0.1. The Python AWS client also used only that local endpoint. Dummy credentials were supplied explicitly. No existing AWS profile was selected or used and no live AWS resource was created.
+
+Passed checks:
+1. The newly created simulated VPC has a normal plan with no changes.
+2. Changing its Owner tag from platform to on-call through the local EC2 API produces exactly one in-place update proposing on-call to platform.
+3. Applying a refresh-only plan records on-call in state while leaving main.tf unchanged.
+4. A subsequent normal plan still proposes the same reversal.
+5. Updating the configuration to on-call produces no changes, and the simulator still reports on-call.
+
+The script stops its simulator in a finally block. Its temporary Terraform directory is removed automatically. Captured JSON plans, original text, version details and source hashes are retained in docs/analytics/2026-12-03/terraform-drift. The four text files shown in the article are exact copies of the run output. No fictional plan output was added.
+This test demonstrates Terraform tag reconciliation, not live AWS permissions or application recovery. The article explains how readers can run it and the limits of the local simulator.
+
+Integration
+- Added a lazy application route, prerender route and explicit Vercel rewrite.
+- Added the canonical URL to the sitemap; updated dates only for this article, Insights and the Terraform service page.
+- Added incoming links from Insights and the Terraform service page.
+- Linked to related AWS authentication and release guides, Terraform services and a tracked DevOps enquiry.
+- Reused the article layout, canonical and social metadata, BlogPosting and breadcrumb schema. One H1. No added website runtime dependencies.
+
+Validation
+- Production build passed.
+- TypeScript application and API checks passed.
+- Existing 28 site tests passed.
+- SEO checks passed for all 29 public routes and missing-page handling, including canonical links, headings, metadata, schema, assets and internal links.
+- Verified that the complete code and captured output appear exactly in prerendered HTML.
+- Checked widths of 1280, 768, 390 and 320 pixels. No page, paragraph or diagram overflow. Code panels scroll horizontally within the article.
+- Expanded the configuration panel and reviewed the diagram and desktop opening.
+- Verified enquiry link activation and keyboard navigation to /contact?focus=devops, with DevOps consulting selected. No form was filled or submitted.
+- No browser error logs were reported. Preview used analytics=off.
+- Unrelated marketing files and existing untracked work were left untouched.
+
+Primary references
+https://developer.hashicorp.com/terraform/cli/commands/plan
+https://developer.hashicorp.com/terraform/tutorials/state/resource-drift
+https://developer.hashicorp.com/terraform/language/meta-arguments/lifecycle#ignore_changes
+https://docs.getmoto.org/en/latest/docs/server_mode.html
+https://raw.githubusercontent.com/hashicorp/terraform-provider-aws/v6.70.0/website/docs/guides/custom-service-endpoints.html.markdown

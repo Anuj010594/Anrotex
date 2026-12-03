@@ -8,6 +8,17 @@ import { breadcrumbSchema } from "@/lib/seo";
 
 const posts = [
   {
+    topic: "Terraform and AWS",
+    problem: "Keep a manual AWS fix from being undone by Terraform.",
+    title: "Why Terraform Wants to Undo Your AWS Console Changes",
+    description: "Read the before-and-after plans, see why refreshing state is not enough, and run a local example that keeps an intentional change.",
+    link: "/blog/terraform-aws-console-changes",
+    sections: [
+      { id: "read-the-plan", label: "Read the proposed reversal" },
+      { id: "try-the-example", label: "Run the drift example" },
+    ],
+  },
+  {
     topic: "GitHub Actions and AWS",
     problem: "Find why AWS refuses a job that used to work.",
     title: "GitHub Actions AWS OIDC: Why Role Access Fails",
