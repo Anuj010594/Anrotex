@@ -119,7 +119,7 @@ export default function TurnstileWidget({
 
   return (
     <div className="mt-5">
-      <div ref={containerRef} aria-label="Security verification" />
+      <div ref={containerRef} role="group" aria-label="Security verification" />
       {failed && (
         <div className="mt-2 text-sm" role="alert">
           <p>The security check could not finish. Your details are still here.</p>
