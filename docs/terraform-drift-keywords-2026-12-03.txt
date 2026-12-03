@@ -1,0 +1,36 @@
+Terraform article keyword and publication preparation, 3 December 2026
+
+Requested: publish the Terraform article from main, verify production, request indexing and add relevant keywords.
+Status: keyword update tested locally. Publication and indexing are pending the current release's GitHub administrator exception.
+
+Search wording added
+- Terraform drift: search title, H1 and Insights listing.
+- Terraform configuration drift: definition near the beginning.
+- Terraform drift detection: detection heading and service-page link wording.
+- AWS configuration drift: Insights summary.
+- Terraform refresh-only: explanatory heading and existing command examples.
+- Objects have changed outside of Terraform: exact message answer explaining the observed local refresh-only output.
+- Terraform ignore_changes: descriptive heading for the existing ownership discussion.
+- Manual AWS changes: heading explaining how to retain an intentional edit.
+
+These phrases describe the article's actual contents and appeared in current official Terraform documentation or related search results. No country-specific search volume, keyword difficulty or ranking guarantee was established. No meta-keywords tag, repeated keyword list or additional near-duplicate page was added.
+
+Title: Terraform Drift in AWS: Keep Your Console Changes | Anrotex (59 characters)
+Description: Detect Terraform drift in AWS, understand refresh-only plans and keep intentional console changes. Includes tested examples and before-and-after output. (152 characters)
+Canonical remains https://www.anrotex.com/blog/terraform-aws-console-changes
+
+The original executable example, diagram and captured plan files are unchanged. The exact Terraform message was checked against docs/analytics/2026-12-03/terraform-drift/refresh.txt from the successful run. No new AWS run is claimed.
+
+Validation
+Production build, application/API TypeScript checks and SEO checks for all 29 public routes passed. Previous 28 site tests and five example checks remain applicable because this update changes only article/listing/service-link wording. The updated article was reloaded and checked at 320 pixels: no text or diagram overflow, one H1 and no em dashes in the article. The 152-character description was verified in the browser.
+
+GitHub preflight
+Authenticated as Anuj010594. Main currently requires one approving review plus backend, frontend and terraform checks, with administrator enforcement enabled. A direct push needs a fresh temporary exception; previous approvals were for individual earlier pushes. The GitHub connector does not expose administrator-enforcement changes, so this release uses the established GitHub CLI procedure with complete protection snapshots and immediate restoration.
+
+After approval
+Push the prepared main commit, restore and compare all branch protections, verify the deployed commit and live article, check its responsive diagram and enquiry navigation, confirm the IndexNow receipt, and submit one indexing request each through Google Search Console and Bing Webmaster Tools. A successful submission does not mean a page is indexed.
+
+References checked
+https://developer.hashicorp.com/terraform/tutorials/state/resource-drift
+https://developer.hashicorp.com/terraform/cli/commands/plan
+https://developer.hashicorp.com/terraform/language/meta-arguments/lifecycle#ignore_changes

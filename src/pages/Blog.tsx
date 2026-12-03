@@ -10,11 +10,11 @@ const posts = [
   {
     topic: "Terraform and AWS",
     problem: "Keep a manual AWS fix from being undone by Terraform.",
-    title: "Why Terraform Wants to Undo Your AWS Console Changes",
-    description: "Read the before-and-after plans, see why refreshing state is not enough, and run a local example that keeps an intentional change.",
+    title: "Terraform Drift: Why AWS Console Changes Get Reversed",
+    description: "Detect AWS configuration drift, read the before-and-after plans and run a local Terraform example that keeps an intentional change.",
     link: "/blog/terraform-aws-console-changes",
     sections: [
-      { id: "read-the-plan", label: "Read the proposed reversal" },
+      { id: "read-the-plan", label: "Detect Terraform drift" },
       { id: "try-the-example", label: "Run the drift example" },
     ],
   },

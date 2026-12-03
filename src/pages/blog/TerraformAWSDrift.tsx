@@ -10,11 +10,11 @@ import afterRefreshPlan from "@/content/examples/terraform-drift/after-refresh.t
 import testResult from "@/content/examples/terraform-drift/result.txt?raw";
 
 const path = "/blog/terraform-aws-console-changes";
-const title = "Why Terraform wants to undo your AWS console changes";
-const description = "Changed AWS in the console? See why Terraform plans to undo it, compare tested plan output and learn how to keep an intentional change in your code.";
+const title = "Terraform drift: why AWS console changes get reversed";
+const description = "Detect Terraform drift in AWS, understand refresh-only plans and keep intentional console changes. Includes tested examples and before-and-after output.";
 const toc = [
   { id: "why-it-happens", label: "Why the change comes back" },
-  { id: "read-the-plan", label: "Read the proposed reversal" },
+  { id: "read-the-plan", label: "Detect Terraform drift" },
   { id: "refresh-is-not-a-fix", label: "What refreshing state does" },
   { id: "keep-the-change", label: "Keep an intentional change" },
   { id: "try-the-example", label: "Run the example yourself" },
@@ -26,7 +26,7 @@ const inlineCodeClass = "!bg-transparent !p-0 !text-inherit";
 
 export default function TerraformAWSDrift() {
   return <>
-    <SEO title="Terraform AWS Drift: Keep Intentional Console Changes | Anrotex" description={description} path={path} type="article" structuredData={[
+    <SEO title="Terraform Drift in AWS: Keep Your Console Changes | Anrotex" description={description} path={path} type="article" structuredData={[
       articleSchema({ headline: title, description, path, datePublished: "2026-12-03", dateModified: "2026-12-03", reviewed: false }),
       breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Insights", path: "/blog" }, { name: "Terraform and AWS changes", path }]),
     ]} />
@@ -38,7 +38,7 @@ export default function TerraformAWSDrift() {
       ctaHref="/contact?focus=devops" ctaLabel="Discuss your Terraform setup">
 
       <p>You increase a Lambda function’s timeout in the AWS console. The function starts working again. Later, Terraform proposes putting the old timeout back.</p>
-      <p>The fix reached AWS, but it never reached the code that manages it. Terraform calls this difference <strong>drift</strong>.</p>
+      <p>The fix reached AWS, but it never reached the code that manages it. This is <strong>Terraform configuration drift</strong>: the resource’s settings no longer match the intended configuration.</p>
       <p>The same problem can affect a resource tag, an instance setting or a network rule. Before applying a plan, decide whether the manual change should stay. A successful command is not enough to tell you that the right setting will survive.</p>
 
       <h2 id="why-it-happens">Why Terraform wants the old value back</h2>
@@ -51,7 +51,7 @@ export default function TerraformAWSDrift() {
       <p>A normal plan reads the managed resources and works out what must change to match the configuration. If the code still contains the old value, Terraform can propose restoring it. <code>terraform plan</code> shows the proposal; it does not apply those resource changes.</p>
       <p>This is the behaviour described in <a href="https://developer.hashicorp.com/terraform/cli/commands/plan">HashiCorp’s planning documentation</a>. It depends on the resource, the attribute and who manages that setting. Terraform does not discover every unmanaged resource in an AWS account.</p>
 
-      <h2 id="read-the-plan">A tag change makes the problem easy to see</h2>
+      <h2 id="read-the-plan">Detect Terraform drift before the next apply</h2>
       <p>Our example creates a VPC in <a href="https://docs.getmoto.org/en/latest/docs/server_mode.html">Moto, an AWS simulator running on your computer</a>. Terraform sets its <code>Owner</code> tag to <code>platform</code>. A Python call then changes the tag to <code>on-call</code>, outside Terraform, just as a console edit would.</p>
       <p>We ran the example with Terraform 1.15.8, AWS provider 6.70.0 and Moto 5.2.6. The output below comes from that local run. No AWS account is needed for this exercise.</p>
       <p>The next normal plan proposes one update:</p>
@@ -59,8 +59,10 @@ export default function TerraformAWSDrift() {
       <p>Read the direction of the <code>Owner</code> change: <code>on-call</code> is the current value, and <code>platform</code> is what Terraform proposes. Applying this plan would undo the tag edit. The VPC would be updated in place, not replaced.</p>
       <p>In a real environment, inspect the entire plan. Stop and investigate any unexpected deletion or replacement, even if the change you intended was small.</p>
 
-      <h2 id="refresh-is-not-a-fix">Refreshing state does not update your code</h2>
+      <h2 id="refresh-is-not-a-fix">What Terraform refresh-only updates</h2>
       <p><code>terraform plan -refresh-only</code> previews changes to Terraform’s records. Applying a refresh-only plan saves those observations without changing the managed resource to match the code. It does not rewrite your <code>.tf</code> files.</p>
+      <h3>“Objects have changed outside of Terraform”</h3>
+      <p>This message means Terraform detected a difference from its saved record. It does not mean the change is wrong. Our refresh-only plan reports the tag moving from <code>platform</code> to <code>on-call</code>, which is the change we made outside Terraform. A normal plan then answers a different question: what must change to match the code?</p>
       <figure className="my-8 rounded-2xl border border-brand-navy/20 bg-brand-stone/30 p-5 md:p-7">
         <figcaption className="font-bold text-brand-navy">After refreshing state, the code still asks for the old tag.</figcaption>
         <div className="mt-6 grid gap-4 sm:grid-cols-[1fr_auto_1fr_auto_1fr] sm:items-center">
@@ -79,7 +81,7 @@ export default function TerraformAWSDrift() {
       </details>
       <p>HashiCorp’s <a href="https://developer.hashicorp.com/terraform/tutorials/state/resource-drift">resource drift walkthrough</a> explains the same distinction. Do not treat a refresh-only apply as approval to run a normal apply afterwards.</p>
 
-      <h2 id="keep-the-change">Keep the change by updating the configuration</h2>
+      <h2 id="keep-the-change">Keep manual AWS changes in Terraform</h2>
       <p>First confirm that the new value is intentional and belongs in the configuration. In this example, we want <code>on-call</code> to stay. Change the tag in the resource definition:</p>
       <pre className={codeClass} aria-label="Configuration that keeps the new owner tag" tabIndex={0}><code className={inlineCodeClass}>{`tags = {
   Name  = "terraform-drift-example"
@@ -110,7 +112,7 @@ terraform version
       <pre className={codeClass} aria-label="Results of the Terraform drift checks" tabIndex={0}><code className={inlineCodeClass}>{testResult}</code></pre>
       <p>The local endpoint settings and disabled AWS identity checks belong only in this exercise. Keep your real environment’s authentication and account checks in place. The example demonstrates tag reconciliation; it does not test AWS permissions or how a live workload behaves after a change.</p>
 
-      <h2 id="ignore-changes">Should you use ignore_changes?</h2>
+      <h2 id="ignore-changes">When to use Terraform ignore_changes</h2>
       <p>Sometimes another system should own a particular setting. For example, an autoscaler may manage capacity while Terraform manages the surrounding infrastructure. In that arrangement, ignoring the specific attribute can be intentional.</p>
       <p>It is a different decision from keeping a manual fix in code. <code>ignore_changes</code> tells Terraform not to propose updates for the listed attributes; it does not copy their current values into your configuration. Avoid ignoring every attribute just to get a quiet plan. See <a href="https://developer.hashicorp.com/terraform/language/meta-arguments/lifecycle#ignore_changes">HashiCorp’s lifecycle reference</a> for the create and update behaviour.</p>
 
