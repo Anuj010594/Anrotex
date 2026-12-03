@@ -1,0 +1,85 @@
+Anrotex enquiry-form security changes
+3 December 2026
+
+Status
+Application changes are prepared locally on main and have not been pushed or
+deployed. Vercel sign-in is complete. The shared hosting rate limit is live and
+verified. The user created the Anrotex enquiries widget in Cloudflare. Its settings were
+verified: Managed mode, anrotex.com (including www.anrotex.com), pre-clearance
+off. VITE_TURNSTILE_SITE_KEY is now saved as a Production Config variable and
+TURNSTILE_SECRET_KEY as a Production Secret variable in Vercel. Both save
+confirmations and both production entries were observed. A new deployment is
+required before these values affect the live form. No credential was committed.
+
+Turnstile changes
+The handler no longer permits delivery when TURNSTILE_SECRET_KEY is absent,
+including when the old FORM_REQUIRE_TURNSTILE flag is false. A missing token,
+failed verification, unexpected action or unexpected hostname prevents email
+delivery. Production builds reject missing keys and Cloudflare's testing keys.
+The browser component now handles script errors/timeouts and widget errors with
+a retry button and an email alternative. Form values remain in the parent form.
+The privacy notice describes Turnstile as active and has an effective date of
+3 December 2026; that wording will be published with the activated integration.
+
+Rate limiting
+The current in-process Map is retained as a secondary guard. It still does not
+share counters across instances. Published Vercel Firewall rule: request method
+POST AND request path equals /api/send; key IP; five requests per ten-minute
+fixed window; action Too Many Requests (429). The rule was saved and published
+in Anuj's projects / anrotex on the Hobby plan. No previous custom rules or IP
+bypasses were present, and existing system mitigations were retained. Rule ID:
+rule_enquiry_submission_rate_limit_CLDG0w. It is a hosting setting, not code.
+Vercel counters are shared within each region, not globally across regions.
+At 2026-12-03T10:22:21Z, five requests with empty JSON returned the existing
+application's validation error (400). The sixth returned 429 with
+x-vercel-mitigated: deny from Vercel. Testing stopped at that response; no email
+could be sent from these invalid requests. This establishes edge enforcement,
+not a cross-region load test.
+Reference: https://vercel.com/docs/vercel-firewall/vercel-waf/rate-limiting
+
+Dependency changes
+nodemailer 8.0.11 -> 10.6.3
+react-router and react-router-dom 6.30.4 -> 7.18.7
+zod 3.25.76 -> 4.6.7
+Updated the StaticRouter import and removed BrowserRouter's obsolete v6 flag.
+The updated router and mailer require Node.js 20 or newer. Vercel's Build and
+Deployment settings show Node.js 24.x. npm audit --omit=dev reports zero
+vulnerabilities.
+The full audit still reports 23 development-tool dependency findings (13
+moderate, 7 high, 3 critical). This batch did not upgrade Vite/Vitest or the
+broader build toolchain. They are not deployed runtime dependencies; this does
+not mean they are harmless in every development or build configuration.
+SMTP transport also requires TLS and disables file and URL attachment access.
+
+Historical SMTP credential check
+The user explicitly authorised exactly one encrypted authentication attempt
+after the initial approval review blocked it. At 2026-12-03T10:10:17Z, the check
+connected using TLS to the historical Zoho SMTP endpoint and attempted AUTH
+PLAIN once. The response was 535 (rejected). No email was sent and no password
+was printed or saved in the evidence. This proves rejection in this check,
+not the date or mechanism of revocation. Provider-side revocation records have
+not been inspected. The earlier inbox-confirmed live form test used Google
+Workspace, not that old Zoho credential. Do not reuse the old credential.
+
+Validation
+35 Vitest tests passed across seven files. Coverage includes missing secret,
+missing token, expired verification, wrong hostname/action, provider failures,
+mail failure followed by a fresh verified retry, project selection, and the
+production build guard. Both TypeScript project checks and the release build
+passed; all 29 prerendered routes passed the SEO checks.
+Local browser checks passed with the real Contact/TurnstileWidget components
+and mocked verification/mail services: widget error disables submission and
+shows retry/email options; retry preserves all inputs and restores submission;
+a rate-limited response retains inputs, renews verification, focuses feedback
+and records no confirmed lead; a later successful retry focuses confirmation
+and records exactly one confirmed lead event. No extra live enquiry has been
+sent for this batch. Real Cloudflare widget verification remains pending the production deployment.
+The prior audit tests under docs/analytics/2026-12-03/form-audit describe the old
+implementation; the fail-open reproduction is intentionally obsolete now.
+
+Evidence
+docs/analytics/2026-12-03/form-hardening/npm-audit-production.json
+docs/analytics/2026-12-03/form-hardening/npm-audit-all.json
+docs/analytics/2026-12-03/form-hardening/old-smtp-credential-check.json
+docs/analytics/2026-12-03/form-hardening/production-rate-limit.json
+Previous delivery and security review: docs/form-function-security-review-2026-12-03.txt

@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { TURNSTILE_SITE_KEY } from "@/lib/turnstile";
 
 type TurnstileOptions = {
@@ -33,12 +33,26 @@ export default function TurnstileWidget({
   onTokenChange,
 }: TurnstileWidgetProps) {
   const containerRef = useRef<HTMLDivElement>(null);
+  const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     if (!TURNSTILE_SITE_KEY || !containerRef.current) return;
 
     let cancelled = false;
     let widgetId = "";
+    let script = document.getElementById(SCRIPT_ID) as HTMLScriptElement | null;
+    setFailed(false);
+
+    const fail = () => {
+      if (cancelled) return;
+      onTokenChange("");
+      setFailed(true);
+      if (script && !window.turnstile) script.dataset.failed = "true";
+    };
+    const loadTimeout = window.setTimeout(() => {
+      if (!window.turnstile) fail();
+    }, 15_000);
 
     const renderWidget = () => {
       if (
@@ -50,51 +64,69 @@ export default function TurnstileWidget({
         return;
       }
 
-      widgetId = window.turnstile.render(containerRef.current, {
-        sitekey: TURNSTILE_SITE_KEY,
-        action: "lead_form",
-        theme: "light",
-        callback: onTokenChange,
-        "expired-callback": () => onTokenChange(""),
-        "error-callback": () => onTokenChange(""),
-      });
+      window.clearTimeout(loadTimeout);
+      try {
+        widgetId = window.turnstile.render(containerRef.current, {
+          sitekey: TURNSTILE_SITE_KEY,
+          action: "lead_form",
+          theme: "light",
+          callback: (token) => {
+            if (cancelled) return;
+            setFailed(false);
+            onTokenChange(token);
+          },
+          "expired-callback": () => { if (!cancelled) onTokenChange(""); },
+          "error-callback": fail,
+        });
+      } catch {
+        fail();
+      }
     };
 
-    const existingScript = document.getElementById(
-      SCRIPT_ID,
-    ) as HTMLScriptElement | null;
+    if (script?.dataset.failed === "true" && !window.turnstile) {
+      script.remove();
+      script = null;
+    }
 
     if (window.turnstile) {
       renderWidget();
-    } else if (existingScript) {
-      existingScript.addEventListener("load", renderWidget, { once: true });
     } else {
-      const script = document.createElement("script");
-      script.id = SCRIPT_ID;
-      script.src = SCRIPT_URL;
-      script.async = true;
-      script.defer = true;
+      const isNewScript = !script;
+      script ??= document.createElement("script");
       script.addEventListener("load", renderWidget, { once: true });
-      document.head.appendChild(script);
+      script.addEventListener("error", fail, { once: true });
+      if (isNewScript) {
+        script.id = SCRIPT_ID;
+        script.src = SCRIPT_URL;
+        script.async = true;
+        script.defer = true;
+        document.head.appendChild(script);
+      }
     }
 
     return () => {
       cancelled = true;
-      existingScript?.removeEventListener("load", renderWidget);
+      window.clearTimeout(loadTimeout);
+      script?.removeEventListener("load", renderWidget);
+      script?.removeEventListener("error", fail);
       if (widgetId && window.turnstile) {
         window.turnstile.remove(widgetId);
       }
     };
-  }, [onTokenChange]);
+  }, [onTokenChange, attempt]);
 
   if (!TURNSTILE_SITE_KEY) return null;
 
   return (
     <div className="mt-5">
       <div ref={containerRef} aria-label="Security verification" />
-      <p className="mt-2 text-xs text-brand-teal">
-        Security verification protects this form from automated abuse.
-      </p>
+      {failed && (
+        <div className="mt-2 text-sm" role="alert">
+          <p>The security check could not finish. Your details are still here.</p>
+          <button type="button" className="underline" onClick={() => setAttempt((value) => value + 1)}>Try the security check again</button>
+          <p>Or email <a className="underline" href="mailto:sales@anrotex.com">sales@anrotex.com</a>.</p>
+        </div>
+      )}
     </div>
   );
 }

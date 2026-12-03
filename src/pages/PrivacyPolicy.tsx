@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import PolicyPage from "@/components/PolicyPage";
 
 export default function PrivacyPolicy() {
-  return <PolicyPage title="Privacy policy" description="What information we collect through this website, why we use it and how to contact us about your privacy." path="/privacy-policy">
+  return <PolicyPage title="Privacy policy" description="What information we collect through this website, why we use it and how to contact us about your privacy." path="/privacy-policy" effectiveDate="3 December 2026">
     <p>This website is operated by Anrotex IT Systems LLP, Pune, India, LLPIN ACY-8754. For privacy questions or requests, email <a href="mailto:sales@anrotex.com">sales@anrotex.com</a>.</p>
 
     <h2>When you contact us</h2>
@@ -12,7 +12,7 @@ export default function PrivacyPolicy() {
 
     <h2>Website operation and security</h2>
     <p>Vercel hosts this website. When you visit, hosting and security services process technical information such as your IP address, browser, requested page and request time to deliver the site and investigate errors or abuse.</p>
-    <p>The enquiry form temporarily uses your IP address to limit repeated submissions. It can also use Cloudflare Turnstile to check for automated submissions. Cloudflare processes browser and network information for that check; see its <a href="https://www.cloudflare.com/turnstile-privacy-policy/" target="_blank" rel="noreferrer">Turnstile privacy notice</a>.</p>
+    <p>The enquiry form temporarily uses your IP address to limit repeated submissions. It also uses Cloudflare Turnstile to check for automated submissions. Cloudflare processes browser and network information for that check; see its <a href="https://www.cloudflare.com/turnstile-privacy-policy/" target="_blank" rel="noreferrer">Turnstile privacy notice</a>.</p>
 
     <h2 id="cookies">Analytics, cookies and your choice</h2>
     <p>With your permission, Google Analytics uses cookies to help us understand page visits, traffic sources, service interest and enquiry steps. This can include device and browser information, approximate location, campaign links and whether a form was started or submitted.</p>

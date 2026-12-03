@@ -1,0 +1,55 @@
+{
+  "checked_at": "2026-12-03T10:22:21.987482+00:00",
+  "payload": "empty JSON object; invalid enquiry; no mail can be sent",
+  "requests": [
+    {
+      "attempt": 1,
+      "status": 400,
+      "retry_after": null,
+      "vercel_mitigated": null,
+      "content_type": "application/json; charset=utf-8",
+      "body_preview": "{\"success\":false,\"error\":\"Required\"}"
+    },
+    {
+      "attempt": 2,
+      "status": 400,
+      "retry_after": null,
+      "vercel_mitigated": null,
+      "content_type": "application/json; charset=utf-8",
+      "body_preview": "{\"success\":false,\"error\":\"Required\"}"
+    },
+    {
+      "attempt": 3,
+      "status": 400,
+      "retry_after": null,
+      "vercel_mitigated": null,
+      "content_type": "application/json; charset=utf-8",
+      "body_preview": "{\"success\":false,\"error\":\"Required\"}"
+    },
+    {
+      "attempt": 4,
+      "status": 400,
+      "retry_after": null,
+      "vercel_mitigated": null,
+      "content_type": "application/json; charset=utf-8",
+      "body_preview": "{\"success\":false,\"error\":\"Required\"}"
+    },
+    {
+      "attempt": 5,
+      "status": 400,
+      "retry_after": null,
+      "vercel_mitigated": null,
+      "content_type": "application/json; charset=utf-8",
+      "body_preview": "{\"success\":false,\"error\":\"Required\"}"
+    },
+    {
+      "attempt": 6,
+      "status": 429,
+      "retry_after": null,
+      "vercel_mitigated": "deny",
+      "content_type": "application/json",
+      "body_preview": "{\"error\":{\"code\":\"429\",\"message\":\"Too Many Requests\",\"id\":\"bom1::mg2ch-1796293341991-a4160358514b\"}}\n"
+    }
+  ],
+  "rate_limit_observed": true
+}

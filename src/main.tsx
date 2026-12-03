@@ -6,7 +6,7 @@ import "./components/service-studio.css";
 import App from "./App";
 
 const app = (
-  <BrowserRouter future={{ v7_startTransition: true }}>
+  <BrowserRouter>
     <App />
   </BrowserRouter>
 );

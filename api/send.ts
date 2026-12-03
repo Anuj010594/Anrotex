@@ -15,6 +15,7 @@ type TurnstileResponse = {
   "error-codes"?: string[];
 };
 
+// Secondary guard; the Vercel Firewall rule must enforce the shared regional limit.
 const rateLimitStore = new Map<string, RateLimitEntry>();
 const DEFAULT_ALLOWED_ORIGINS = [
   "https://www.anrotex.com",
@@ -130,10 +131,8 @@ async function validateTurnstile(
   idempotencyKey: string,
 ) {
   const secret = process.env.TURNSTILE_SECRET_KEY?.trim();
-  const turnstileRequired = process.env.FORM_REQUIRE_TURNSTILE === "true";
-
   if (!secret) {
-    return { success: !turnstileRequired, reason: "not_configured" };
+    return { success: false, reason: "not_configured" };
   }
 
   if (!token) {
@@ -247,6 +246,12 @@ export default async function handler(req: any, res: any) {
         reason: turnstile.reason,
       }),
     );
+    if (turnstile.reason === "not_configured") {
+      return res.status(503).json({
+        success: false,
+        error: "Enquiries are temporarily unavailable. Please email us directly.",
+      });
+    }
     return res.status(400).json({
       success: false,
       code: "verification_failed",
@@ -273,6 +278,9 @@ export default async function handler(req: any, res: any) {
       host: SMTP_HOST,
       port: SMTP_PORT,
       secure: SMTP_PORT === 465,
+      requireTLS: true,
+      disableFileAccess: true,
+      disableUrlAccess: true,
       auth: {
         user: SMTP_USER,
         pass: SMTP_PASS,
