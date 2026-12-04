@@ -1,0 +1,24 @@
+Would you move a service to a smaller EC2 instance if CPU usage peaked at 30%?
+
+I would check three things first:
+
+1. Memory. An app using 2.5 GiB has much less room on a 4 GiB instance than on an 8 GiB instance.
+2. Busy periods. A five-minute average can hide a short spike that slows requests.
+3. Recovery. If one replica fails, the remaining instances still need to carry the load.
+
+The price difference can be worth investigating.
+
+For example, three Linux c6i.xlarge instances in AWS Ohio cost US$372.30 for 730 hours each at public On-Demand rates. Three c6i.large instances cost US$186.15.
+
+That is a potential US$186.15 monthly compute saving, if the smaller setup passes the tests.
+
+Storage, NAT gateways, load balancers and existing commitments still need their own checks. They do not disappear when you resize an instance.
+
+At Anrotex, we have added this comparison and a completed, editable EC2 plan to our AWS cost guide. It includes the assumptions, checks and recovery plan, so you can work through your own change.
+
+Guide and free worksheet:
+https://www.anrotex.com/blog/reduce-aws-costs?utm_source=linkedin&utm_medium=social&utm_campaign=aws-cost-guide-20261203&utm_content=ec2-example#rightsizing-example
+
+What has stopped your team from resizing an instance: missing memory data, traffic spikes or recovery concerns?
+
+Prices checked 3 December 2026. Example calculation, before storage, networking, support, tax and implementation costs.

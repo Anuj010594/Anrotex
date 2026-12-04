@@ -42,7 +42,7 @@ export default function AwsCostReductionBlog() {
         path="/blog/reduce-aws-costs"
         type="article"
         image={sharingImage}
-        imageAlt="Reduce AWS costs with confidence — a practical checklist for safer cost decisions. Cloud resources and a checklist, by Anrotex."
+        imageAlt="Cloud resources and an AWS cost-review checklist by Anrotex."
         imageWidth={1730}
         imageHeight={909}
         structuredData={[
@@ -53,7 +53,7 @@ export default function AwsCostReductionBlog() {
               "Trace an AWS bill increase, choose which costs to investigate, and plan changes with an EC2 example and a free cost-review worksheet.",
             path: "/blog/reduce-aws-costs",
             datePublished: "2026-06-16",
-            dateModified: "2026-11-28",
+            dateModified: "2026-12-03",
           }),
           breadcrumbSchema([
             { name: "Home", path: "/" },
@@ -68,7 +68,7 @@ export default function AwsCostReductionBlog() {
         title="How to reduce AWS costs: a practical checklist"
         description="Find which charges are driving your AWS bill, choose the changes worth testing, and measure the result. Start with unused resources, then review capacity, storage, network costs and commitments."
         published="16 June 2026"
-        updated="28 November 2026"
+        updated="3 December 2026"
         readTime="16 minute read"
         toc={toc}
         ctaTitle="Find the waste in your AWS estate."
@@ -77,27 +77,18 @@ export default function AwsCostReductionBlog() {
         ctaLabel="Explore the AWS cost review"
       >
         <div className="rounded-xl border border-brand-navy/10 bg-brand-stone/55 p-6 md:p-8">
-          <p className="m-0 text-xs font-bold uppercase tracking-[0.18em] text-brand-navy">
-            The short answer
+          <p className="!mt-0 text-xl font-semibold leading-relaxed text-brand-navy">
+            Start with the charge that grew. Find the workload behind it, check
+            what it needs to run reliably, then test one change at a time.
+            A smaller instance can help, but storage, network charges and
+            existing commitments may still keep the bill high.
           </p>
-          <p className="mt-3 text-xl font-semibold leading-relaxed text-brand-navy">
-            To reduce your AWS bill safely, establish a reliable baseline, remove
-            resources that provide no value, right-size compute and storage using
-            utilization data, then introduce commitments and guardrails.
-          </p>
-          <div className="mt-6 border-t border-brand-navy/15 pt-6">
-            <h2 className="!pt-0 !text-xl">Start with one cost change</h2>
-            <p>Use the free worksheet to work through a change before you commit to it. For a smaller EC2 instance:</p>
-            <ol>
-              <li><strong>Record the cost.</strong> Compare the current and proposed instance costs using your AWS rates and existing commitments.</li>
-              <li><strong>Set the checks.</strong> Agree acceptable response times, memory use and recovery checks before testing the smaller size.</li>
-              <li><strong>Measure the result.</strong> Compare actual costs and workload volume after the change. Keep the previous configuration ready if the checks fail.</li>
-            </ol>
-            <TrackedLink to="#worksheet" eventSource="aws-guide-worksheet-intro" className="inline-flex items-center gap-2 font-bold underline underline-offset-4">
-              Get the free cost-review worksheet <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-            </TrackedLink>
-            <p className="!mb-0 text-sm">Editable Excel workbook. No email required.</p>
-          </div>
+          <nav aria-label="Start your AWS cost review" className="mt-5 flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold">
+            <a href="#why-bill-increased">Find a bill increase</a>
+            <a href="#rightsizing-example">Compare two EC2 sizes</a>
+            <a href="#network-costs">Check network charges</a>
+            <TrackedLink to="#worksheet" eventSource="aws-guide-worksheet-intro">Get the free worksheet</TrackedLink>
+          </nav>
         </div>
 
         <h2 id="why-bill-increased">Why did your AWS bill increase?</h2>
@@ -157,7 +148,13 @@ export default function AwsCostReductionBlog() {
             <Download className="h-4 w-4 shrink-0" aria-hidden="true" />
             Download the worksheet (.xlsx)
           </TrackedLink>
-          <p className="!mb-0 text-sm">Editable Excel workbook. No email required. Save one copy per workload and proposed change.</p>
+          <p>
+            Want to see how to fill it in?{" "}
+            <TrackedLink to="/downloads/aws-ec2-cost-review-example.xlsx" reloadDocument download="anrotex-ec2-cost-review-example.xlsx" eventSource="aws-guide-worksheet-example">
+              Download the completed EC2 plan (.xlsx)
+            </TrackedLink>. It includes the rates, calculation and checks from the example below. The Results sheet is ready for your measurements after rollout.
+          </p>
+          <p className="!mb-0 text-sm">Editable Excel workbooks. No email required. Save one copy per workload and proposed change.</p>
           <DownloadNotice />
         </section>
 
@@ -212,7 +209,7 @@ export default function AwsCostReductionBlog() {
           . Cost Optimization Hub consolidates recommendations for rightsizing,
           idle resources, Savings Plans, and reservations across supported AWS
           services. Treat its estimated savings as a prioritized investigation
-          list—not an instruction to implement every recommendation automatically.
+          list. Check each recommendation before applying it.
         </p>
 
         <h3>Create a cost map that engineering can act on</h3>
@@ -352,7 +349,7 @@ export default function AwsCostReductionBlog() {
           </li>
           <li>
             Use Spot Instances for interruption-tolerant workers, batch jobs, and
-            flexible container capacity—not for workloads that cannot handle
+            flexible container capacity. Avoid it for workloads that cannot handle
             interruption.
           </li>
         </ul>
@@ -412,31 +409,47 @@ export default function AwsCostReductionBlog() {
 
         <h2 id="rightsizing-example">4. Worked example: test a smaller EC2 instance</h2>
         <p>
-          Suppose a service has three replicas, each with 4 vCPUs and 8 GiB of
-          memory. Across 28 representative days, including scheduled jobs and a
+          Suppose a service runs on three c6i.xlarge instances in US East (Ohio),
+          each with 4 vCPUs and 8 GiB of memory. Across 28 representative days, including scheduled jobs and a
           known traffic peak, the highest observed five-minute CPU value is 30%
-          and memory reaches 2.5 GiB per instance. This makes a 2-vCPU, 4-GiB
-          instance in the same architecture a candidate for testing. Those
+          and memory reaches 2.5 GiB per instance. A c6i.large has 2 vCPUs and
+          4 GiB of memory, making it a candidate for testing. Those
           observations alone do not prove it can handle shorter bursts or failover.
         </p>
         <div className="mt-6 rounded-2xl border border-brand-navy/10 bg-brand-stone/55 p-6">
           <p className="!mt-0 font-bold">Calculate the monthly compute cost</p>
           <p>
-            For this example, use $0.20/hour before and $0.12/hour after,
-            730 hours per month, three replicas in both configurations, and no
-            Savings Plans or Reserved Instances covering the usage.
+            AWS lists Linux On-Demand rates in US East (Ohio) at $0.17 per hour
+            for c6i.xlarge and $0.085 for c6i.large, checked on 3 December 2026.
+            This comparison uses shared tenancy, three instances running for
+            730 hours each, and no Savings Plans or Reserved Instances.
           </p>
-          <ul>
-            <li>Current compute: 3 × 730 × $0.20 = <strong>$438.00/month</strong>.</li>
-            <li>Candidate compute: 3 × 730 × $0.12 = <strong>$262.80/month</strong>.</li>
-            <li>Potential reduction: <strong>$175.20/month, or 40% of this compute cost</strong>.</li>
-          </ul>
+          <div className="overflow-x-auto">
+            <table className="!min-w-0">
+              <caption className="sr-only">Monthly EC2 instance usage at 730 hours per instance, in US dollars</caption>
+              <thead><tr><th scope="col">Configuration</th><th scope="col">Monthly compute cost</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">3 × c6i.xlarge</th><td><strong>$372.30</strong><br /><span>3 × 730 × $0.17</span></td></tr>
+                <tr><th scope="row">3 × c6i.large</th><td><strong>$186.15</strong><br /><span>3 × 730 × $0.085</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><strong>Potential compute reduction: $186.15 per month, or 50%.</strong> The smaller configuration still needs to pass load and recovery tests.</p>
           <p className="!mb-0">
-            This excludes storage, data transfer, support, tax, and testing costs.
-            Replace the sample rates with those for your region, operating system,
-            instance type, and purchase arrangement. The 40% difference applies only to the compute charges in this example.
+            Check the current <a href="https://aws.amazon.com/ec2/pricing/on-demand/" rel="noreferrer" target="_blank">AWS On-Demand prices</a> and <a href="https://aws.amazon.com/ec2/instance-types/c6i/" rel="noreferrer" target="_blank">C6i specifications</a> before using these figures.
+            Hours vary by month. Use your actual region, operating system, rates and running hours.
           </p>
         </div>
+        <h3>What happens to the rest of the bill?</h3>
+        <ul>
+          <li><strong>EBS volumes and snapshots:</strong> keeping the same storage and retention leaves those charges in place.</li>
+          <li><strong>Load balancers, NAT gateways and data transfer:</strong> a smaller instance does not remove these resources or their traffic charges.</li>
+          <li><strong>Savings Plans and reservations:</strong> a commitment payment can stay the same. Freed coverage may help another eligible workload, but it may not reduce the next invoice.</li>
+          <li><strong>Testing and rollout:</strong> include temporary extra instances, engineering time, support and tax when comparing the full cost.</li>
+        </ul>
+        <p>
+          The $186.15 estimate covers instance usage only. Add the other charges to both sides before forecasting savings for the whole workload. The <a href="#worksheet">completed EC2 plan</a> keeps these assumptions beside the calculation.
+        </p>
         <ol>
           <li>Check the candidate&apos;s network and EBS throughput, CPU credits where relevant, memory headroom, and application compatibility.</li>
           <li>Test representative peaks and failure scenarios against agreed latency, error-rate, queue, and saturation limits.</li>

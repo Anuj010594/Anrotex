@@ -1,0 +1,51 @@
+AWS cost guide distribution
+Prepared 3 December 2026. Drafts only. Nothing sent or posted.
+
+RESOURCE
+https://www.anrotex.com/blog/reduce-aws-costs
+Publish and verify the completed workbook before sharing these drafts.
+
+1. LinkedIn
+Use linkedin-aws-example.txt. The hook asks about a real resizing decision and the post explains the checks before linking. Choose the personal or company profile before publication. Do not claim a measured client saving.
+
+2. DevOps'ish editorial suggestion
+Verified source: https://devopsish.com/
+Verified contact form: https://devopsish.com/contact/
+The publication covers DevOps and cloud engineering and names Chris Short as its author. The public contact form accepts a message. No promise of accepting contributed links or including this article was found.
+Fit: a concrete, editable cost-and-recovery plan for engineers responsible for a small AWS workload.
+Suggested message, subject if available: EC2 cost comparison with an editable review plan
+
+Hi Chris,
+I’m Anuj from Anrotex. We have added a worked EC2 resizing example to our AWS cost guide: three c6i.xlarge instances compared with three c6i.large instances, using dated AWS Ohio prices.
+The accompanying Excel plan keeps the rates, excluded charges, load checks and recovery plan together. It is free to download without a signup.
+Would this be useful for a future DevOps'ish resource selection?
+https://www.anrotex.com/blog/reduce-aws-costs#rightsizing-example
+Thanks,
+Anuj
+
+3. Last Week in AWS community
+Verified rules: https://www.lastweekinaws.com/community/
+The rules direct self-authored articles and commercial announcements to #vendor-announcements. Do not post the guide in general channels. Membership and access have not been checked. This is a discussion/distribution route, not an indexable backlink claim.
+Suggested post, only in the allowed channel after access is confirmed:
+
+I’m Anuj from Anrotex. I put together an EC2 cost-review example with an editable Excel plan. It compares three c6i.xlarge instances with three c6i.large instances using dated Ohio prices, and lists the load, memory and recovery checks before resizing. It also separates potential compute savings from the charges that stay on the bill. No signup is needed for the worksheet.
+https://www.anrotex.com/blog/reduce-aws-costs?utm_source=lastweekinaws&utm_medium=community&utm_campaign=aws-cost-guide-20261203&utm_content=ec2-plan#rightsizing-example
+I would welcome feedback on checks you would add before approving a smaller instance.
+
+4. Existing agency conversations
+Use only in a current, relevant conversation with a known delivery owner. Check the latest reply, exclusions and weekly follow-up history before choosing a recipient. No new buyer, supplier acceptance or open assignment is asserted here.
+Suggested wording:
+
+We have added an EC2 cost-review example and an editable plan to Anrotex’s AWS guide. It puts the cost estimate, load checks and recovery steps in one place. It may help when a client asks whether a smaller instance is worth testing.
+https://www.anrotex.com/blog/reduce-aws-costs?utm_source=agency-partner&utm_medium=referral&utm_campaign=aws-cost-guide-20261203&utm_content=ec2-plan#rightsizing-example
+
+Do not send this to a new list or reuse it after an explicit refusal. Record actual sends only after the user reports or authorizes them.
+
+NOT READY FOR SUBMISSION
+FinOps Foundation asset library: https://www.finops.org/community/contributing-content/
+Its contribution rules require open-source, ungated resources and prohibit lead-generating or sales content. The present guide includes a paid review offer, and the download terms are not an open-source licence. Do not submit the current commercial guide as an eligible contribution or change its licence without approval.
+DevOps Weekly: https://www.devopsweekly.com/ confirms the newsletter and author, but a public editorial submission policy was not verified. Lower priority than the explicit contact route above.
+
+MEASUREMENT
+Use the AWS guide enquiries and AWS guide actions tabs in the saved GA4 exploration. Count confirmed, relevant buyer enquiries from inbox review separately from form events, tests and vendor pitches. Review referred visits, preview clicks and download clicks alongside those enquiries. Keep editorial links canonical if the publisher prefers clean URLs; do not require a tagged link or a followed backlink as a condition of sharing.
+No paid links, reciprocal-link demands, rankings guarantees, outreach or publication has been arranged.

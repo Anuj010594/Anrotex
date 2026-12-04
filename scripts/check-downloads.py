@@ -6,11 +6,28 @@ from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 import subprocess
 import sys
+import re
+import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parent.parent
 DOWNLOADS = ROOT / "public/downloads"
 MEMBERS = {"lambda-rollback/" + name for name in
            ["README.txt", "TERMS.txt", "release.py", "smoke.py", "test_release.py"]}
+
+for workbook in DOWNLOADS.glob("*.xlsx"):
+    with ZipFile(workbook) as archive:
+        assert archive.testzip() is None, workbook.name
+        for name in archive.namelist():
+            assert not any(part in name.lower() for part in
+                           ["vbaproject", "macrosheet", "externallinks/", "connections.xml", "querytables/", "embeddings/", "activex/"]), name
+            if name.endswith(".rels"):
+                for relation in ET.fromstring(archive.read(name)):
+                    if relation.get("TargetMode") == "External":
+                        assert relation.get("Type", "").endswith("/hyperlink"), name
+                        assert relation.get("Target", "").startswith("https://"), name
+            if name.startswith("xl/worksheets/") and name.endswith(".xml"):
+                for formula in ET.fromstring(archive.read(name)).iter("{http://schemas.openxmlformats.org/spreadsheetml/2006/main}f"):
+                    assert not re.search(r"\b(?:WEBSERVICE|RTD|CALL|EXEC|REGISTER\.ID)\s*\(|\[|\|", formula.text or "", re.I), name
 
 with ZipFile(DOWNLOADS / "lambda-rollback-tests.zip") as archive:
     assert set(archive.namelist()) == MEMBERS and len(archive.namelist()) == len(MEMBERS)

@@ -1,0 +1,56 @@
+AWS guide, worksheet and enquiry reporting
+Prepared 3 December 2026; final mobile review 4 December 2026
+
+STATUS
+
+Website changes are local on main, awaiting publication. GA4 report changes are saved in the existing Anrotex website property. One authorised production enquiry was delivered and verified in the sales inbox. No outreach or LinkedIn post was sent.
+
+GUIDE AND DOWNLOAD
+
+Kept /blog/reduce-aws-costs, its title, canonical, main heading and existing service links. Simplified the opening and added four direct routes to the bill investigation, EC2 comparison, network charges and worksheet.
+
+The EC2 example now identifies c6i.xlarge and c6i.large, Linux shared-tenancy On-Demand usage in US East (Ohio), and prices checked on 3 December. Three instances at 730 hours each cost $372.30 and $186.15 respectively. The potential $186.15 difference is instance usage only. The guide identifies storage, networking, commitments and implementation costs that may remain, and requires load/recovery checks before resizing. The workload metrics are introduced as a hypothetical example, not a client outcome or live test.
+
+Added public/downloads/aws-ec2-cost-review-example.xlsx alongside the unchanged blank worksheet. Its Plan sheet contains the example, editable price/hours inputs, formulas, assumptions, acceptance checks and recovery plan. Results stays unfilled until actual measurements are available. AWS source links are native HTTPS hyperlinks. The file has no macros, external workbook links, external data connections or embedded executable objects. The package checker now checks XLSX relationships and formula patterns as well as the existing downloadable-code archive.
+
+The new two-column cost table fits the tested 390px phone viewport without horizontal scrolling. No new images, dependencies or interactive JavaScript were added. The workbook is downloaded on demand and is not loaded with the article.
+
+REPORTS
+
+https://analytics.google.com/analytics/web/?authuser=2#/analysis/a411624868p558510601/edit/npnXSh4ESj6phkdAmvrgLA
+Use the Google account sales@anrotex.com. The account number in authuser can change with the browser session.
+
+Saved and reloaded:
+- AWS guide enquiries: guide page_view, then form_start, then generate_lead. Neither a worksheet download nor a preview visit is mandatory.
+- AWS guide actions: worksheet, completed-plan, review-preview and review-enquiry clicks, with event placement, source, campaign and country.
+- Existing Resource interest and AWS worksheet to enquiry now include the completed-plan link.
+
+Both new reports restrict the hostname to anrotex.com/www.anrotex.com and exclude Session source qa. The funnel describes users' journeys over the selected reporting period. It is not same-session conversion or proof of causal attribution.
+
+PROTECTED ENQUIRY TEST
+
+Exactly one submission was authorised and sent through the production AWS review form with marker AWS-GUIDE-20261203. Automatic bot verification completed. The site displayed success. Gmail receipt at 2026-12-03T15:38:47Z confirmed the message, AWS review choice and approved qa / verification campaign. No second enquiry was sent. A later diagnostic visit only focused the form and opened cookie preferences; it did not submit. Analytics exclusion was restored afterwards.
+
+Verification limit: Realtime showed the test visit but not form_start or generate_lead at the checks. Consent was visibly allowed; browser logs did not establish a site tracking exception. The cause of the missing custom events remains unresolved. Do not treat inbox delivery as proof of GA4 ingestion or claim that this test's processed campaign exclusion has been verified. Inspect processed 3 December event and campaign data after Google's processing window. Use the existing test marker and receipt; do not send another enquiry without authorisation.
+
+PROMOTION
+
+Prepared marketing/resource-promotion/2026-12-03/linkedin-aws-example.txt and distribution.txt. They contain a tagged LinkedIn post, a DevOps'ish editorial submission draft, a Last Week in AWS vendor-channel draft and a resource note for an existing relevant agency conversation. These are suggested channels, not secured placements or confirmed buyer interest. Confirm the destination/profile before sending. Publish the worksheet first. FinOps Foundation is not recommended for this commercial guide under its published contribution requirements.
+
+CHECKS
+
+- Production-style build passed, including API type checking and 29 prerendered routes with SEO/hosting checks.
+- All 35 existing application tests passed.
+- Download validation passed, including 23 isolated Lambda tests, archive integrity, fingerprints and package rejection checks.
+- Workbook formulas checked at normal, edited, zero and missing candidate rates; final formula error count zero. Both worksheets rendered and reviewed. Native Excel application testing was not performed.
+- The served local workbook matched the reviewed file byte for byte.
+- Desktop opening and comparison reviewed at 1440px. Mobile reviewed at 390px with no page overflow; cost table width and parent width both 277px.
+- Review-preview link opened the correct page. Enquiry link opened /contact?focus=aws-review with AWS Infrastructure Review selected. No local enquiry submitted.
+- The existing guide canonical and single H1 were verified. Public article and promotion text contain no em dashes or internal drafting labels.
+- git diff --check passed. No changes to the original blank worksheet, analytics consent, form security or deployment configuration.
+
+FOLLOW-UP
+
+Google accepted the AWS guide indexing request on 3 December in the preceding batch. Do not repeatedly resubmit it. Review the indexed crawl around 10 December, then compare complete post-crawl periods with the same page/query filters. Ranking recovery is not guaranteed by this change. No reminder was created.
+
+Evidence: docs/analytics/2026-12-03/site-performance/ec2-price-check.json, aws-reporting-update.json, aws-guide-enquiry-test.json. Build, test and worksheet-generation scratch files remain in tmp/aws-guide-20261203. Unrelated marketing edits and existing untracked records were left untouched.

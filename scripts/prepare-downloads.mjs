@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 
 const files = [
   "aws-cost-review-worksheet.xlsx",
+  "aws-ec2-cost-review-example.xlsx",
   "cicd-release-checklist.txt",
   "node-ci.yml",
   "lambda-rollback-tests.zip",
