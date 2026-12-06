@@ -8,6 +8,17 @@ import { breadcrumbSchema } from "@/lib/seo";
 
 const posts = [
   {
+    topic: "EC2 costs",
+    problem: "Find why charges continue after an instance stops.",
+    title: "Stopped EC2 Instances Still Costing Money?",
+    description: "Trace EBS, snapshot, Elastic IP and commitment charges, work through a monthly cost example and check what is safe to remove.",
+    link: "/blog/stopped-ec2-instance-charges",
+    sections: [
+      { id: "find-the-charge", label: "Find the remaining charge" },
+      { id: "cost-example", label: "Work through the cost example" },
+    ],
+  },
+  {
     topic: "Terraform and AWS",
     problem: "Keep a manual AWS fix from being undone by Terraform.",
     title: "Terraform Drift: Why AWS Console Changes Get Reversed",

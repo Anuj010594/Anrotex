@@ -20,9 +20,16 @@ const readAsset = async (path) => {
 };
 const guideImages = new Map([
   ["/blog/reduce-aws-costs", "/images/og/aws-cost-guide.png"],
+  ["/blog/stopped-ec2-instance-charges", "/images/og/aws-cost-guide.png"],
   ["/blog/cicd-best-practices", "/images/og/cicd-guide.png"],
   ["/blog/aws-lambda-rollback-github-actions", "/images/og/cicd-guide.png"],
   ["/blog/kubernetes-scaling-best-practices", "/images/og/kubernetes-scaling-guide.png"],
+]);
+const reviewedGuides = new Set([
+  "/blog/reduce-aws-costs",
+  "/blog/cicd-best-practices",
+  "/blog/aws-lambda-rollback-github-actions",
+  "/blog/kubernetes-scaling-best-practices",
 ]);
 const manifest = JSON.parse(await readFile("dist/.vite/manifest.json", "utf8"));
 const pageChunks = Object.entries(manifest)
@@ -126,7 +133,7 @@ for (const url of urls) {
       assert.equal(schema.image, image, `Mismatched article image: ${url.pathname}`);
       const reviewer = schema.mainEntityOfPage.reviewedBy;
       assert.equal(schema.mainEntityOfPage["@type"], "WebPage", `Reviewer must describe the page: ${url.pathname}`);
-      if (guideImages.has(url.pathname)) assert.equal(reviewer?.["@type"], "Person", `Missing confirmed engineer credit: ${url.pathname}`);
+      if (reviewedGuides.has(url.pathname)) assert.equal(reviewer?.["@type"], "Person", `Missing confirmed engineer credit: ${url.pathname}`);
       if (reviewer) {
         assert(html.includes(`href="${reviewer.url}"`) && html.includes(reviewer.name) && html.includes(reviewer.jobTitle), `Reviewer must match the visible credit: ${url.pathname}`);
       } else {

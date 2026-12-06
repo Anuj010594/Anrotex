@@ -50,7 +50,7 @@
   </url>
   <url>
     <loc>https://www.anrotex.com/blog</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-06</lastmod>
   </url>
   <url>
     <loc>https://www.anrotex.com/blog/reduce-aws-costs</loc>
@@ -115,5 +115,9 @@
   <url>
     <loc>https://www.anrotex.com/blog/terraform-aws-console-changes</loc>
     <lastmod>2026-12-03</lastmod>
+  </url>
+  <url>
+    <loc>https://www.anrotex.com/blog/stopped-ec2-instance-charges</loc>
+    <lastmod>2026-12-06</lastmod>
   </url>
 </urlset>

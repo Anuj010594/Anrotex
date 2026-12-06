@@ -419,6 +419,7 @@ export default function AwsCostOptimization() {
             <div className="mt-14 grid gap-6 lg:grid-cols-2">
               <div className="rounded-2xl bg-brand-stone/55 p-7">
                 <h3 className="text-2xl font-bold">What to prepare</h3>
+                <p className="mt-5 leading-relaxed text-brand-teal">Already stopped an instance but still seeing charges? Use our <TrackedLink to="/blog/stopped-ec2-instance-charges" eventName="Article Click" eventSource="aws-audit-stopped-ec2" className="font-semibold underline underline-offset-4">EC2 storage and address checks</TrackedLink> to identify what remains on the bill.</p>
                 <ul className="mt-5 list-disc space-y-3 pl-5 leading-relaxed text-brand-teal">
                   <li>The in-scope accounts, regions, services, and workload owners.</li>
                   <li>Billing history, ideally three complete months, plus existing Savings Plans and reservations.</li>

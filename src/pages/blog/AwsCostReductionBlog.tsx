@@ -274,6 +274,7 @@ export default function AwsCostReductionBlog() {
 
         <div className="mt-8 rounded-2xl border border-brand-navy/10 bg-brand-stone/55 p-6">
           <h3 className="!mt-0">Stopping a resource does not stop every charge</h3>
+          <p>Still paying after switching an instance off? Follow the <TrackedLink to="/blog/stopped-ec2-instance-charges" eventName="Article Click" eventSource="aws-guide-stopped-ec2">stopped EC2 charges guide</TrackedLink> to trace storage, retained addresses and commitments, with a worked monthly cost example.</p>
           <p>
             A stopped EC2 instance no longer incurs instance usage charges, but
             retained EBS volumes and Elastic IP addresses can still cost money.

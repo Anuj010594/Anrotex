@@ -52,6 +52,7 @@
     { "source": "/blog/ecs-fargate-nat-gateway-vpc-endpoints", "destination": "/blog/ecs-fargate-nat-gateway-vpc-endpoints/index.html" },
     { "source": "/blog/github-actions-aws-oidc-trust-policy", "destination": "/blog/github-actions-aws-oidc-trust-policy/index.html" },
     { "source": "/blog/terraform-aws-console-changes", "destination": "/blog/terraform-aws-console-changes/index.html" },
+    { "source": "/blog/stopped-ec2-instance-charges", "destination": "/blog/stopped-ec2-instance-charges/index.html" },
     { "source": "/blog/fixed-price-aws-cost-audit", "destination": "/blog/fixed-price-aws-cost-audit/index.html" },
     { "source": "/blog/cluster-autoscaling-limits-quotas", "destination": "/blog/cluster-autoscaling-limits-quotas/index.html" },
     { "source": "/blog/scheduled-predictive-kubernetes-autoscaling", "destination": "/blog/scheduled-predictive-kubernetes-autoscaling/index.html" },

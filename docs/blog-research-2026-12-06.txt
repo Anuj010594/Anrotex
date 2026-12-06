@@ -1,0 +1,106 @@
+New article research and implementation, 6 December 2026 (IST)
+
+Decision
+Create /blog/stopped-ec2-instance-charges: Stopped EC2 instances still costing money? Check these charges.
+The broader AWS cost guide already owns the general cost-reduction topic. This page answers a narrower billing problem: retained resources after a stop, rather than another general savings checklist. The existing guide mentions it briefly; the new page explains how to trace the bill, estimate retained costs and assess removal safely. Link both ways.
+
+Search Console: current UI checked 6 December
+Domain property sc-domain:anrotex.com. Web (text), page contains https://www.anrotex.com/ to exclude other subdomains. Last complete 28 days shown: 7 November to 4 December; comparison 10 October to 6 November.
+Headline: 10 clicks versus 5; 2,659 impressions versus 1,091; CTR 0.4% versus 0.5%; average position 20.9 versus 21.2. Rounded UI percentages.
+All 91 query comparison rows reviewed. Every disclosed query has zero clicks. Query-table totals do not explain all chart impressions/clicks; hidden queries and filtered reporting mean the visible terms cannot be credited with the ten clicks.
+
+Current relevant query evidence (impressions; prior impressions; current position):
+reduce aws costs: 117; 179; 16.4
+reduce aws bill: 71; 166; 15.3
+reduce ec2 bill: 30; 21; 11.8
+reduce your aws bill: 27; 49; 15.9
+reduce aws cost: 24; 44; 20.5
+how to reduce aws costs: 23; 18; 17.0
+ci/cd automation services: 20; 33; 16.0
+how to save your aws bill: 20; 19; 19.9
+aws kosten senken: 20; 43; 66.8
+who offers a fixed price cloud cost audit for aws: 17; 0; 2.1
+aws cost optimization checklist: 13; 4; 17.2
+essential container in task exited: 10; 0; 11.9
+ci cd best practices: 8; 0; 21.4
+ci cd automation services: 7; 1; 16.6
+ci/cd pipeline automation services: 7; 1; 19.9
+github actions best practices: 6; 0; 16.0
+ecs stop task: 6; 0; 16.7
+predictive autoscaling kubernetes: 4; 0; 17.3
+predictive scaling kubernetes: 4; 0; 18.3
+aws cost audit: 3; 0; 67.0
+how to reduce ec2 and rds costs without complex setup?: 1; 0; 11.0
+Historical adjacent queries now zero: lower ec2 costs quickly (13 prior); how to reduce ec2 costs (11 prior); reduce ec2 cost (1 prior); reduce ec2 costs (1 prior).
+
+Pages reviewed (28-day impressions; clicks):
+/blog/reduce-aws-costs: 412; 0 (previous 708; 0)
+/aws-cost-optimization: 307; 1
+/blog/cicd-best-practices: 267; 0
+/kubernetes-scaling: 260; 0
+/blog/scheduled-predictive-kubernetes-autoscaling: 250; 1
+/blog/github-actions-aws-oidc-trust-policy: 247; 0
+/blog/ecs-fargate-task-keeps-stopping: 228; 0
+/blog/aws-lambda-rollback-github-actions: 193; 1
+/ci-cd-automation: 126; 0
+Homepage: 41; 7
+
+Recent check: 28 November to 4 December versus 21 to 27 November.
+Headline: 4 versus 2 clicks; about 1.7K versus 437 impressions; position 22 versus 22.2. This growth is spread across newer pages, not a demonstrated AWS-guide recovery.
+Leading recent disclosed terms: fixed-price AWS cost-audit question 11, essential container in task exited 10, github actions best practices 6, ecs stop task 6, ci cd best practices 6. The EC2 bill query has only one impression in this recent week. Thus the choice is based on the strongest broader 28-day theme and a distinct useful subtopic, not a claim that stopped-instance searches are already growing.
+Recent leading page impressions: scheduled/predictive Kubernetes 250, AWS OIDC 247, ECS stopping 212, CI/CD guide 181. These subjects already have detailed articles.
+Country rows inspected: US 72 recent impressions, UAE 2, Canada 2 among the visible rows. Filtered table is partial. No country-specific volume or demand claims made.
+
+Bing Webmaster Tools: refreshed 6 December
+https://www.bing.com/webmasters/searchperf?siteUrl=https://www.anrotex.com/
+30 days, 6 November to 5 December: 7 impressions, 1 click, 14.29% CTR. Sole listed page is /blog/aws-lambda-rollback-github-actions, position 4.57.
+Five disclosed queries, one impression each:
+how to revert aws lambda deployment from prod: 0 clicks, position 10
+how to revert aws lambda deployment: 0, position 8
+lambda rollback strategy using aliases using github actions workflow: 0, position 2
+what kind of settings re need in lambda to have github actions rollback lambda to good state: 1, position 2
+how to rollback lambda in aws?: 0, position 6
+These already fit the Lambda article. Five query impressions do not explain the seven-page total. Sample is too small to prefer a new Lambda article over the broader Google cost theme.
+
+GA4: existing Anrotex website property 558510601
+Signed-in access works. Traffic acquisition report 16112878381, 7 November to 4 December, with saved main-hostname filter ^(www\.)?anrotex\.com$ and session source excluding qa. No saved settings changed.
+15 sessions, 8 engaged, 72 events, 31 seconds average session engagement.
+Sources: google/organic 10 sessions, direct 2, bing/organic 1, linkedin.com/referral 1, usc-excel.officeapps.live.com/referral 1.
+Key-event selector explicitly set to generate_lead: 2 submissions, both from homepage landing sessions. One attributed to Google, one direct. These events do not establish qualified buyer enquiries; earlier records identify a vendor pitch among previous submissions. No new enquiry was sent.
+Landing pages: / 11 sessions, (not set) 2, Lambda rollback 1, Terraform drift 1. No measured AWS-guide landing sessions. Consent, exclusions and small volumes limit comparison with Search Console.
+https://analytics.google.com/analytics/web/?authuser=2#/a411624868p558510601/reports/explorer?collectionId=business-objectives&r=16112878381
+
+Keyword mapping
+Observed primary phrase: reduce ec2 bill, used naturally in the introduction and checklist heading.
+Observed supporting phrases: how to reduce AWS costs, reduce your AWS bill, AWS cost optimization checklist, EC2 cost reduction, AWS cost audit/review. Place in explanatory copy, relevant questions and links without repeating every grammatical variation.
+New related search candidates: stopped EC2 instance charges, stopped EC2 instance still charged, EBS charges after stopping EC2, retained Elastic IP charges, EC2-Other costs, Savings Plans after stopping an instance. These are content/research hypotheses, not measured Anrotex query volumes. Explain these topics in the title, description and relevant sections; no invented volume estimates.
+Do not insert unrelated CI/CD, Kubernetes, OIDC, competitor names, German phrases, misspellings or commit-hash research strings into this English EC2 article. Keep their relevant existing pages as owners. The research-like -site: query and commit-hash searches may include verification activity; they are not proven buyer demand.
+
+Technical research
+Reviewed public search results for stopped EC2 billing and reducing EC2 costs through scheduling. Technical claims use primary AWS documentation, checked 6 December:
+https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-lifecycle.html
+https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Stop_Start.html
+https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/how-ec2-instance-stop-start-works.html
+https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/checklistforunwantedcharges.html
+https://docs.aws.amazon.com/cost-management/latest/userguide/ce-filtering.html
+https://aws.amazon.com/ebs/pricing/
+https://aws.amazon.com/vpc/pricing/
+https://docs.aws.amazon.com/savingsplans/latest/userguide/what-is-savings-plans.html
+https://docs.aws.amazon.com/cost-management/latest/userguide/coh-stop-idle-resources.html
+https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-capacity-reservations.html
+https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateway-pricing.html
+Prices are explicit example inputs, not an unverified quote for a named region. Local Python calculation has no AWS credentials, network calls, file writes or infrastructure actions.
+
+Implementation
+Use existing InsightArticle and SEO components. Organization authorship; no unconfirmed individual review credit. One H1; unique title/description; BlogPosting and breadcrumb schema; existing appropriate AWS social image; prerendered HTML; sitemap entry. Three incoming links: Insights listing, AWS guide, AWS cost service. Tracked outgoing worksheet, review preview, review offer and enquiry links reuse existing analytics.
+No dependencies or form/report settings changed. Everything remains on main. Preserve unrelated marketing/linkedin/2026-10-12/guide-distribution.md changes. Publication is separate from creating the page; branch-protection exceptions from earlier releases do not apply to a new push.
+
+Measurement after publication
+Record release date and indexing outcome, then compare the first complete 28-day period with the next matched period. Check page-specific impressions, disclosed query intent and clicks alongside the existing AWS guide so movement between pages is not mistaken for new demand. In GA4 exclude qa and other hosts; inspect new-article landing sessions, tracked service/worksheet actions and generate_lead events. Confirm buyer relevance before counting qualified enquiries. Do not attribute a ranking change to a release based only on timing.
+
+Validation, 6 December
+35 existing application tests passed. Python output independently checked: 16.00 storage + 3.60 address = 19.60. Script imports only Decimal, makes no external calls and changes no resources.
+SEO checks pass for 30 prerendered pages, all local links/anchors, heading structure, metadata, schema, sharing-image dimensions, hosting rewrites and missing-page responses. Added a dedicated Vercel rewrite for this article. Shared social-image reuse no longer incorrectly implies an engineer review: the four user-confirmed reviewed guides retain their separate required-credit list.
+Desktop and 390/360px viewport reviews completed. Phone table now uses two columns with no page overflow; table fits at 325/295px respectively (browser scrollbar leaves 375/345px content width). Calculation disclosure works. Article CTA opens /contact?focus=aws-review with AWS Infrastructure Review selected; no submission sent. Browser tests excluded analytics.
+Vite preview without a trailing slash falls back to homepage HTML, causing a hydration warning on both existing and new article routes. Direct directory preview with slash serves the correct prerender and has no browser warnings or errors. This is a local preview routing distinction; production Vercel has the explicit clean-URL rewrite. Section link lands at the expected heading. Use http://127.0.0.1:8092/blog/stopped-ec2-instance-charges/?analytics=off for review.
+New article route JavaScript is about 6.2 KB gzip. No dependencies, videos or extra large images added. This is an asset-size check, not a measured production Core Web Vitals claim.

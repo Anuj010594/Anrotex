@@ -28,6 +28,7 @@ const ECSFargateTaskStopping = lazy(() => import("./pages/blog/ECSFargateTaskSto
 const FargateNATGateway = lazy(() => import("./pages/blog/FargateNATGateway"));
 const GitHubActionsAWSOIDC = lazy(() => import("./pages/blog/GitHubActionsAWSOIDC"));
 const TerraformAWSDrift = lazy(() => import("./pages/blog/TerraformAWSDrift"));
+const StoppedEC2Costs = lazy(() => import("./pages/blog/StoppedEC2Costs"));
 const FixedPriceAWSCostAudit = lazy(() => import("./pages/blog/FixedPriceAWSCostAudit"));
 const ClusterAutoscalingLimits = lazy(() => import("./pages/blog/ClusterAutoscalingLimits"));
 const ScheduledPredictiveAutoscaling = lazy(() => import("./pages/blog/ScheduledPredictiveAutoscaling"));
@@ -122,6 +123,7 @@ function App() {
             <Route path="/blog/ecs-fargate-nat-gateway-vpc-endpoints" element={<FargateNATGateway />} />
             <Route path="/blog/github-actions-aws-oidc-trust-policy" element={<GitHubActionsAWSOIDC />} />
             <Route path="/blog/terraform-aws-console-changes" element={<TerraformAWSDrift />} />
+            <Route path="/blog/stopped-ec2-instance-charges" element={<StoppedEC2Costs />} />
             <Route path="/blog/fixed-price-aws-cost-audit" element={<FixedPriceAWSCostAudit />} />
             <Route path="/blog/cluster-autoscaling-limits-quotas" element={<ClusterAutoscalingLimits />} />
             <Route path="/blog/scheduled-predictive-kubernetes-autoscaling" element={<ScheduledPredictiveAutoscaling />} />
