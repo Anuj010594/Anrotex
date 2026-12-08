@@ -1,0 +1,43 @@
+{
+  "apiVersion": "keda.sh/v1alpha1",
+  "kind": "ScaledObject",
+  "metadata": {
+    "name": "checkout-schedule",
+    "namespace": "scaling-test"
+  },
+  "spec": {
+    "scaleTargetRef": {
+      "name": "checkout"
+    },
+    "minReplicaCount": 2,
+    "maxReplicaCount": 12,
+    "advanced": {
+      "horizontalPodAutoscalerConfig": {
+        "name": "checkout-schedule",
+        "behavior": {
+          "scaleDown": {
+            "stabilizationWindowSeconds": 300
+          }
+        }
+      }
+    },
+    "triggers": [
+      {
+        "type": "cron",
+        "metadata": {
+          "timezone": "America/New_York",
+          "start": "45 8 * * 1-5",
+          "end": "0 18 * * 1-5",
+          "desiredReplicas": "6"
+        }
+      },
+      {
+        "type": "cpu",
+        "metricType": "Utilization",
+        "metadata": {
+          "value": "60"
+        }
+      }
+    ]
+  }
+}

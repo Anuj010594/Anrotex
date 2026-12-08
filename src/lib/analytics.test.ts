@@ -33,6 +33,34 @@ afterEach(() => {
 const commands = () => (window.dataLayer ?? []).map((command) => Array.from(command as ArrayLike<unknown>));
 const pageViews = () => commands().filter(([type, name]) => type === "event" && name === "page_view");
 
+it("retains the UK AI Search marker without accepting arbitrary marker values or private query fields", async () => {
+  const { analyticsUrl } = await import("./analytics");
+  expect(analyticsUrl("https://www.anrotex.com/blog/reduce-aws-costs?googsrc=ai-uk&utm_source=google&email=private%40example.com#private"))
+    .toBe("https://www.anrotex.com/blog/reduce-aws-costs?utm_source=google&googsrc=ai-uk");
+  for (const value of ["", "AI-UK", "ai-us", "private%40example.com", "ai-uk-extra"]) {
+    expect(analyticsUrl(`/services?googsrc=${value}`)).toBe("https://www.anrotex.com/services");
+  }
+});
+
+it("keeps AI attribution on the landing page after consent and updates it on navigation", async () => {
+  window.location.href = "https://www.anrotex.com/blog/reduce-aws-costs?googsrc=ai-uk&email=private%40example.com";
+  const analytics = await import("./analytics");
+  analytics.trackPageView("/blog/reduce-aws-costs", "AWS costs");
+  expect(commands()).toHaveLength(0);
+  analytics.setAnalyticsConsent("granted");
+  const landing = "https://www.anrotex.com/blog/reduce-aws-costs?googsrc=ai-uk";
+  expect(pageViews()).toHaveLength(1);
+  expect(pageViews()[0][2]).toMatchObject({ page_location: landing });
+  expect(commands().find(([type]) => type === "set")?.[1]).toMatchObject({ page_location: landing });
+  window.location.href = "https://www.anrotex.com/contact?focus=aws-review";
+  analytics.trackPageView("/contact", "Contact");
+  expect(pageViews()[1][2]).toMatchObject({
+    page_location: "https://www.anrotex.com/contact?focus=aws-review",
+    page_referrer: landing,
+  });
+  expect(JSON.stringify(commands())).not.toContain("private");
+});
+
 it("does not load Google or replay interactions collected before consent", async () => {
   const analytics = await import("./analytics");
   analytics.trackPageView("/services", "Services");

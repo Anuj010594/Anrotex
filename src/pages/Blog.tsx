@@ -88,11 +88,11 @@ const posts = [
     topic: "Kubernetes autoscaling",
     problem: "Prepare capacity before traffic rises.",
     title: "Scheduled and Predictive Kubernetes Autoscaling",
-    description: "Choose between a schedule and a forecast, coordinate pods and nodes, and test changes in an existing cluster.",
+    description: "Combine a KEDA schedule with CPU scaling. Check replica targets and see what happens when the planned traffic window ends.",
     link: "/blog/scheduled-predictive-kubernetes-autoscaling",
     sections: [
       { id: "choose-a-method", label: "Compare scaling methods" },
-      { id: "schedule-capacity", label: "Plan for a known traffic peak" },
+      { id: "keda-example", label: "Read the KEDA example" },
     ],
   },
   {

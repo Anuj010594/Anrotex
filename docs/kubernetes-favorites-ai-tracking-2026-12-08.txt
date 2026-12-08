@@ -1,0 +1,42 @@
+Kubernetes guide, Google Favorites and AI attribution
+Date: 8 December 2026, IST
+Branch: main
+Release status: local implementation, not pushed or deployed.
+
+Changes
+
+1. Expanded the scheduled and predictive Kubernetes autoscaling guide with a KEDA Cron plus CPU ScaledObject, replica target comparisons, a runnable Python calculation, test-cluster instructions, controller ownership, timezones, readiness and recovery checks. Updated its search title, description, blog listing, Article dateModified and sitemap lastmod. Preserved the canonical route and original publication date.
+2. Added an optional Google Favorites link after the content in the shared InsightArticle component. It uses a normal link and existing click tracking, with no new third-party script or popup. The link opens https://www.google.com/preferences/favorites?q=anrotex.com. The Anrotex entry was verified, unchecked; no Google preference was changed.
+3. Preserved only googsrc=ai-uk through analyticsUrl. Other marker values, arbitrary query parameters and fragments remain excluded. Existing consent and visit exclusions still apply. The marker is retained in the initial Google configuration and landing page event, and ordinary route navigation replaces the current page URL normally.
+
+Verification
+
+- npm test: 37 tests passed, including two added attribution/privacy tests.
+- python3 -B scripts/test_keda_schedule.py: six tests passed.
+- Replica calculation output: 2 / 6 / 9 / 9 / 2 across the five published scenarios.
+- The ScaledObject passed JSON-schema validation against the official KEDA 2.21.0 v1alpha1 CRD. This does not substitute for server admission and a cluster run.
+- KEDA release manifest downloaded for read-only validation: https://github.com/kedacore/keda/releases/download/v2.21.0/keda-2.21.0.yaml
+- Manifest SHA-256: b43c89ffeef81722d7e2dd2c079d74789767a0f89cae1336cff784994814f6d7
+- npm run build passed, including API type checking, client/server builds and SEO verification of all 30 prerendered routes.
+- Targeted ESLint and git diff --check passed.
+- Reviewed browser layout at 360, 390 and 1365-pixel viewport overrides. No page-wide horizontal overflow; long code and tables scroll inside their containers. Verified article section navigation and the expandable Python example. Restored the viewport override afterwards.
+- Verified all 12 rendered articles have one H1 and one Favorites link. Checked the guide's canonical, indexing, description length and Kubernetes enquiry link.
+- Verified the Favorites link reaches Google's Anrotex result without selecting it.
+- Prerendered preview loads without browser errors. Plain Vite preview paths without the trailing slash fall back to homepage HTML; the correct local review path below serves the article HTML. Production uses its existing explicit Vercel rewrite.
+- Checked added public copy for internal labels and em dashes.
+
+Limits
+
+Docker Desktop is incomplete on this machine: the daemon is unavailable and its app executable is missing. No Kubernetes cluster or AWS account was used. The published output is from the local replica calculation, not an observed autoscaling deployment. The guide explains this and provides the cluster checks separately.
+
+The new attribution value identifies only Google's documented UK AI Search clicks. It does not identify every AI visit, change source/medium or backfill historical traffic. After deployment, GA4 can filter Page location or Landing page + query string for googsrc=ai-uk; use a session segment for subsequent enquiries. No live GA4 report settings were changed in this batch.
+
+Local review
+http://127.0.0.1:8092/blog/scheduled-predictive-kubernetes-autoscaling/?analytics=off
+
+References
+https://keda.sh/docs/2.21/scalers/cron/
+https://keda.sh/docs/2.21/scalers/cpu/
+https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/
+https://developers.google.com/search/docs/appearance/favorites
+https://developers.google.com/search/docs/monitor-debug/identify-google-search-traffic

@@ -69,6 +69,8 @@ export function analyticsUrl(value: string) {
       const value = url.searchParams.get(key);
       if (value && /^[a-zA-Z0-9_.~-]{1,100}$/.test(value)) clean.searchParams.set(key, value);
     }
+    // Google identifies UK AI Search clicks with this specific value.
+    if (url.searchParams.get("googsrc") === "ai-uk") clean.searchParams.set("googsrc", "ai-uk");
     return clean.href;
   } catch {
     return "";

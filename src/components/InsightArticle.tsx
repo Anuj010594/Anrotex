@@ -119,7 +119,20 @@ const InsightArticle = ({
 
     <main id="main-content" tabIndex={-1} className="insight-body bg-brand-off-white px-6 pb-24 md:pb-32">
       <div className="container grid gap-12 lg:grid-cols-[minmax(0,1fr)_19rem] lg:gap-20">
-        <article className="article-content min-w-0">{children}</article>
+        <article className="article-content min-w-0">
+          {children}
+          <div className="mt-12 border-t border-brand-navy/15 pt-6">
+            <p className="!mt-0 !mb-3 !text-base">Want to find our guides again?</p>
+            <TrackedLink
+              to="https://www.google.com/preferences/favorites?q=anrotex.com"
+              eventSource="article-google-favorites"
+              className="inline-flex min-h-11 items-center gap-2 font-semibold underline underline-offset-4"
+            >
+              Add Anrotex to your Google Favorites
+              <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+            </TrackedLink>
+          </div>
+        </article>
 
         <aside className="lg:pt-2">
           <div className="space-y-5 lg:sticky lg:top-28">
