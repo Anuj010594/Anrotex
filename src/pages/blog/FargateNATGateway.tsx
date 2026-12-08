@@ -2,6 +2,7 @@ import { ArrowDownIcon as ArrowDown, ArrowRightIcon as ArrowRight } from "@phosp
 import InsightArticle from "@/components/InsightArticle";
 import SEO from "@/components/SEO";
 import TrackedLink from "@/components/TrackedLink";
+import FargateNetworkCalculator from "@/components/FargateNetworkCalculator";
 import { articleSchema, breadcrumbSchema } from "@/lib/seo";
 import costExample from "@/content/examples/fargate_network_costs.py?raw";
 import endpointExample from "@/content/examples/fargate-endpoints/main.tf?raw";
@@ -9,11 +10,12 @@ import endpointTests from "@/content/examples/fargate-endpoints/endpoints.tftest
 
 const path = "/blog/ecs-fargate-nat-gateway-vpc-endpoints";
 const title = "Does your ECS Fargate app need a NAT gateway?";
-const description = "Compare NAT gateway and VPC endpoint costs for ECS Fargate. See two network designs, a Python cost example and Terraform checks before changing routes.";
+const description = "Compare ECS Fargate NAT gateway and VPC endpoint costs with a calculator, network diagrams and tested examples. Check when private endpoints lower your bill.";
 const toc = [
   { id: "map-connections", label: "Map the connections" },
   { id: "network-designs", label: "Compare the network designs" },
   { id: "cost-comparison", label: "Compare monthly costs" },
+  { id: "cost-calculator", label: "Calculate your networking costs" },
   { id: "run-calculation", label: "Run the cost example" },
   { id: "terraform-example", label: "Check the Terraform example" },
   { id: "check-connectivity", label: "Test the connections" },
@@ -49,12 +51,12 @@ function NetworkDiagram({ endpoints }: { endpoints: boolean }) {
 export default function FargateNATGateway() {
   return <>
     <SEO title="ECS Fargate: NAT Gateway vs VPC Endpoints | Anrotex" description={description} path={path} type="article" structuredData={[
-      articleSchema({ headline: title, description, path, datePublished: "2026-11-28", dateModified: "2026-11-28", reviewed: false }),
+      articleSchema({ headline: title, description, path, datePublished: "2026-11-28", dateModified: "2026-12-08", reviewed: false }),
       breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Insights", path: "/blog" }, { name: "Fargate networking costs", path }]),
     ]} />
     <InsightArticle eyebrow="ECS Fargate networking" title={title}
       description="Your containers need images, logs, secrets and sometimes an external API. Follow those connections before deciding whether a NAT gateway or private endpoints make sense."
-      published="28 November 2026" updated="28 November 2026" readTime="12 minute read" reviewed={false} toc={toc}
+      published="28 November 2026" updated="8 December 2026" readTime="14 minute read" reviewed={false} toc={toc}
       ctaTitle="Review your AWS costs and connections." ctaDescription="Our US$500 infrastructure review covers one workload, one account and region, and up to 20 agreed resources. Changes are scoped separately."
       ctaHref="/contact?focus=aws-review" ctaLabel="Discuss an AWS review">
 
@@ -62,6 +64,7 @@ export default function FargateNATGateway() {
         <p className="!mt-0"><strong>A Fargate task does not always need a NAT gateway. It needs a working route to every service it uses.</strong></p>
         <p>Private endpoints can cover supported AWS services. If your IPv4-only application also calls a public payment, email or other external API, those endpoints alone are not enough. Keep an appropriate outbound route.</p>
         <p>In the example below, replacing NAT with four interface endpoints lowers the monthly networking subtotal from <strong>US$77.50 to US$59.40</strong>. Keeping NAT and adding those endpoints raises the external-API design from <strong>US$78.40 to US$133.30</strong>. The connections you need determine which comparison applies.</p>
+        <p><a href="#cost-calculator">Calculate the costs for your application</a> by changing the traffic, number of AZs and endpoint services.</p>
       </div>
 
       <h2 id="map-connections">Start with the application’s connections</h2>
@@ -89,7 +92,7 @@ export default function FargateNATGateway() {
       <p><strong>Four interface endpoints across two AZs means eight billed endpoint network connections.</strong> Merely placing endpoints in both AZs does not guarantee every request remains within its AZ; check DNS resolution and traffic paths if cross-AZ charges matter.</p>
 
       <h2 id="cost-comparison">Compare the monthly networking costs</h2>
-      <p>Rates checked on <strong>28 November 2026</strong> for <strong>US East (Ohio)</strong>. The calculation uses 730 hours, two NAT gateways where needed, one public IPv4 address per NAT gateway, and four interface endpoints in each of two AZs where needed. Both designs already use an S3 gateway endpoint.</p>
+      <p>Rates checked on <strong>8 December 2026</strong> for <strong>US East (Ohio)</strong>. The calculation uses 730 hours, two NAT gateways where needed, one public IPv4 address per NAT gateway, and four interface endpoints in each of two AZs where needed. Both designs already use an S3 gateway endpoint.</p>
       <div className="overflow-x-auto" role="region" aria-label="AWS networking rates used in the comparison" tabIndex={0}>
         <table><thead><tr><th scope="col">Charge</th><th scope="col">Rate used</th><th scope="col">Monthly fixed cost</th></tr></thead><tbody>
           <tr><td>NAT gateway hours</td><td>US$0.045 per gateway-hour</td><td>2 × 730 × US$0.045 = US$65.70</td></tr>
@@ -114,6 +117,8 @@ export default function FargateNATGateway() {
       <h3>When does adding endpoints pay for itself?</h3>
       <p>If NAT must remain, moving eligible traffic from US$0.045 to US$0.01 per GB saves US$0.035 per GB in processing. Four endpoints across two AZs add US$58.40 per month. That needs about <strong>1,669 GB per month</strong> of eligible traffic to cover the added endpoint hours: <code>58.40 ÷ 0.035</code>. This threshold excludes transfer differences and assumes the same pricing tier.</p>
       <p>A smaller endpoint set has a different threshold. For example, routing image layers through the S3 gateway can avoid NAT processing without adding interface endpoint hours for that S3 traffic. Choose endpoints for their access requirements as well as their cost. Keep a required private connection even when it is not the cheapest option.</p>
+
+      <FargateNetworkCalculator />
 
       <h2 id="run-calculation">Run the cost calculation on your computer</h2>
       <p>Save this as <code>fargate_network_costs.py</code> and run it with Python 3. It makes no network requests and needs no AWS credentials. Read the <a href="/downloads-policy">code usage and safe-use terms</a> before using the examples.</p>

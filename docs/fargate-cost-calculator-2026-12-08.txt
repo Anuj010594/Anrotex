@@ -1,0 +1,38 @@
+Fargate networking calculator, 8 December 2026
+
+Implemented locally on main. Not published.
+Preview: http://127.0.0.1:8092/blog/ecs-fargate-nat-gateway-vpc-endpoints/?analytics=off#cost-calculator
+
+Changes
+- Added the calculator to the existing guide, with editable AZ count, endpoint service count, hours, traffic and unit prices.
+- Compared NAT, interface endpoints and NAT plus endpoints, with hourly/address and processing costs shown separately.
+- An explicit public IPv4 dependency makes the endpoint-only design unavailable even with zero current traffic.
+- Calculated the threshold for adding endpoints while retaining all NAT gateways. No threshold is claimed when endpoint processing has no per-GB saving.
+- Added links from the introduction, guide contents and Insights listing, plus the existing tracked AWS review enquiry route.
+- Updated description, article modification date and only this guide's sitemap modification date. Canonical route retained.
+- No dependencies, pricing API calls, calculator input analytics or form submissions added. No em dashes in the calculator or guide.
+
+Pricing sources checked
+https://aws.amazon.com/vpc/pricing/
+https://aws.amazon.com/privatelink/pricing/
+https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonVPC/current/us-east-2/index.json
+Ohio defaults: NAT 0.045 USD/hour and 0.045 USD/GB; public IPv4 0.005 USD/hour; interface endpoint 0.01 USD/AZ/hour and 0.01 USD/GB in the first monthly regional PB. AWS's public Ohio price list confirmed interface hourly and tiered processing rates.
+
+Verification
+- All 45 Vitest tests passed, including 8 new calculator tests. The defaults are compared directly with the independent Python Decimal example.
+- All 5 existing Python Fargate networking tests passed.
+- Application TypeScript check, API TypeScript check and focused ESLint passed.
+- Production build and SEO checks passed for all 30 routes.
+- Prerendered article has one H1, one calculator anchor, the original canonical URL and the default results.
+- Browser checks: 1365 px desktop, 390 px and 360 px phone viewports. No page-level horizontal overflow; all inputs have accessible labels.
+- Verified default estimates, external API with zero and 20 GB, 2,000 GB AWS traffic, edited endpoint processing prices, invalid blank input and reset.
+- Default totals: NAT 77.50 USD, endpoints 59.40 USD, combined 132.40 USD. With 20 GB public traffic: NAT 78.40 USD, combined 133.30 USD. Endpoint-only is unavailable.
+- At 2,000 GB AWS traffic and 20 GB public traffic: NAT 163.90 USD and combined 152.30 USD.
+- Calculator review link opened the AWS Infrastructure Review enquiry page with the correct option selected. No enquiry was submitted.
+- No calculator-page browser console errors observed.
+- Route JS compressed size: 9,641 to 12,155 bytes, an increase of 2,514 bytes. No network-speed or field Core Web Vitals benchmark was run.
+
+Limits
+This estimates the stated networking subtotal, not a full bill or connection test. It uses one NAT/address per AZ and the same selected endpoint service set per AZ. It excludes transfer differences, application/service charges, taxes and discounts. One endpoint processing rate is applied, with defaults suitable only when total account traffic in the region remains in the first 1 PB tier. Input traffic is capped at that tier's 1,048,576 GB boundary. No AWS resources were created or changed.
+
+The unrelated marketing/linkedin/2026-10-12/guide-distribution.md modification and other local research files were left untouched.

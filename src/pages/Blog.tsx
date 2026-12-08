@@ -44,10 +44,10 @@ const posts = [
     topic: "Fargate networking",
     problem: "Check the connections before changing the network bill.",
     title: "Does Your ECS Fargate App Need a NAT Gateway?",
-    description: "Compare NAT and private endpoint costs across two Availability Zones, follow the network diagrams, and run the Python calculation and Terraform checks.",
+    description: "Calculate NAT gateway and VPC endpoint costs for your Fargate app, compare network designs, and check when private endpoints lower the bill.",
     link: "/blog/ecs-fargate-nat-gateway-vpc-endpoints",
     sections: [
-      { id: "cost-comparison", label: "Compare monthly costs" },
+      { id: "cost-calculator", label: "Calculate networking costs" },
       { id: "terraform-example", label: "Check the endpoint configuration" },
     ],
   },
