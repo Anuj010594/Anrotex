@@ -78,8 +78,9 @@ export function analyticsUrl(value: string) {
 }
 
 function googleEvent(name: string, data: Record<string, AnalyticsValue>) {
-  if (!googleStarted || getAnalyticsConsent() !== "granted" || isAnalyticsExcluded()) return;
+  if (!googleStarted || getAnalyticsConsent() !== "granted" || isAnalyticsExcluded() || !window.gtag) return false;
   window.gtag?.("event", name, data);
+  return true;
 }
 
 export function trackPageView(path: string, title: string) {
@@ -151,6 +152,7 @@ const googleEvents = new Map([
   ["Service Click", "service_click"],
   ["Article Click", "article_click"],
   ["Case Study Click", "case_study_click"],
+  ["Calculator Used", "calculator_use"],
   ["Lead Form Started", "form_start"],
   ["Lead Form Submitted", "generate_lead"],
   ["Lead Form Error", "form_error"],
@@ -191,5 +193,5 @@ export function trackEvent(
   if (safeData.focus) {
     parameters.service_interest = safeData.focus;
   }
-  googleEvent(eventName, parameters);
+  return googleEvent(eventName, parameters);
 }

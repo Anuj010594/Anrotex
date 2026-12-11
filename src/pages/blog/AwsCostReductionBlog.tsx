@@ -533,7 +533,7 @@ export default function AwsCostReductionBlog() {
           and transfer costs in the estimate.
         </p>
 
-        <p>Running containers on ECS Fargate? Our <TrackedLink to="/blog/ecs-fargate-nat-gateway-vpc-endpoints" eventName="Article Click" eventSource="aws-guide-fargate-network">NAT gateway and VPC endpoint comparison</TrackedLink> includes the two-AZ costs, connection diagrams and checks before changing routes.</p>
+        <p>Running containers on ECS Fargate? Use our <TrackedLink to="/blog/ecs-fargate-nat-gateway-vpc-endpoints#cost-calculator" eventName="Article Click" eventSource="aws-guide-fargate-network">NAT gateway vs VPC endpoints cost calculator</TrackedLink> to compare monthly networking costs using your traffic and rates. The guide also explains which connections to check before changing routes.</p>
 
         <h3 id="log-costs">CloudWatch logs and monitoring</h3>
         <p>

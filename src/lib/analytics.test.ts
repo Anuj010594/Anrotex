@@ -200,3 +200,87 @@ it("keeps Vercel tracking available when GA4 is unconfigured and is safe during 
   vi.stubGlobal("window", undefined);
   expect(() => analytics.trackEvent("CTA Click", data)).not.toThrow();
 });
+
+it("records one valid calculator change per visit without sending workload or price inputs", async () => {
+  const { setAnalyticsConsent } = await import("./analytics");
+  const { createFargateCalculatorTracker } = await import("./fargate-calculator-analytics");
+  const { defaultNetworkCostValues: defaults } = await import("./fargate-network-costs");
+  setAnalyticsConsent("granted");
+  const record = createFargateCalculatorTracker();
+  record(defaults, false);
+  record({ ...defaults, awsGb: "100.00" }, false);
+  record({ ...defaults, awsGb: "" }, false);
+  record({ ...defaults, zones: "0" }, true);
+  expect(commands().filter(([, name]) => name === "calculator_use")).toHaveLength(0);
+  record({ ...defaults, awsGb: "2345", endpointHourly: "0.01234" }, false);
+  record({ ...defaults, awsGb: "4567" }, true);
+  record(defaults, false);
+  record(defaults, true);
+  expect(commands().filter(([, name]) => name === "calculator_use")).toEqual([
+    ["event", "calculator_use", { event_source: "fargate-network-calculator" }],
+  ]);
+  expect(window.vaq).toEqual([["event", { name: "Calculator Used", data: { source: "fargate-network-calculator" } }]]);
+  // Returning to the article creates a new calculator visit.
+  createFargateCalculatorTracker()(defaults, true);
+  expect(commands().filter(([, name]) => name === "calculator_use")).toHaveLength(2);
+  expect(JSON.stringify(commands().filter(([type]) => type === "event"))).not.toMatch(/2345|4567|0\.01234|awsGb|endpointHourly/);
+});
+
+it("does not replay calculator use before consent and respects withdrawal, staff and preview exclusions", async () => {
+  const { setAnalyticsConsent } = await import("./analytics");
+  const { createFargateCalculatorTracker } = await import("./fargate-calculator-analytics");
+  const { defaultNetworkCostValues: defaults } = await import("./fargate-network-costs");
+  const record = createFargateCalculatorTracker();
+  record(defaults, true);
+  setAnalyticsConsent("denied");
+  record(defaults, true);
+  expect(window.vaq).toBeUndefined();
+  setAnalyticsConsent("granted");
+  expect(commands().some(([, name]) => name === "calculator_use")).toBe(false);
+  record(defaults, true);
+  expect(commands().filter(([, name]) => name === "calculator_use")).toHaveLength(1);
+  setAnalyticsConsent("denied");
+  createFargateCalculatorTracker()(defaults, true);
+  for (const url of ["http://localhost:8092/", "https://anrotex-preview.vercel.app/", "https://www.anrotex.com/?analytics=off", "https://www.anrotex.com/services"]) {
+    window.location.href = url;
+    setAnalyticsConsent("granted");
+    createFargateCalculatorTracker()(defaults, true);
+  }
+  expect(commands().filter(([, name]) => name === "calculator_use")).toHaveLength(1);
+  expect(window.vaq).toHaveLength(1);
+});
+
+it("connects calculator use to the existing AWS review enquiry events without creating a lead early", async () => {
+  const { setAnalyticsConsent, trackEvent, trackPageView } = await import("./analytics");
+  const { createFargateCalculatorTracker } = await import("./fargate-calculator-analytics");
+  const { defaultNetworkCostValues } = await import("./fargate-network-costs");
+  window.location.href = "https://www.anrotex.com/blog/ecs-fargate-nat-gateway-vpc-endpoints";
+  setAnalyticsConsent("granted");
+  trackPageView(window.location.pathname, "Fargate networking");
+  createFargateCalculatorTracker()(defaultNetworkCostValues, true);
+  trackEvent("Service Click", { source: "fargate-calculator-review", destination: "/contact?focus=aws-review" });
+  window.location.href = "https://www.anrotex.com/contact?focus=aws-review";
+  trackPageView("/contact", "Contact");
+  trackEvent("Lead Form Started", { focus: "AWS Infrastructure Review" });
+  expect(commands().some(([, name]) => name === "generate_lead")).toBe(false);
+  trackEvent("Lead Form Submitted", { focus: "AWS Infrastructure Review" });
+  expect(commands().filter(([type, name]) => type === "event" && name !== "page_view")).toEqual([
+    ["event", "calculator_use", { event_source: "fargate-network-calculator" }],
+    ["event", "service_click", { event_source: "fargate-calculator-review", link_url: "https://www.anrotex.com/contact?focus=aws-review" }],
+    ["event", "form_start", { form_name: "enquiry", service_interest: "AWS Infrastructure Review" }],
+    ["event", "generate_lead", { form_name: "enquiry", service_interest: "AWS Infrastructure Review" }],
+  ]);
+});
+
+it("does not repeatedly queue calculator activity when GA4 is unconfigured", async () => {
+  vi.stubEnv("VITE_GA4_MEASUREMENT_ID", "");
+  const { setAnalyticsConsent } = await import("./analytics");
+  const { createFargateCalculatorTracker } = await import("./fargate-calculator-analytics");
+  const { defaultNetworkCostValues } = await import("./fargate-network-costs");
+  setAnalyticsConsent("granted");
+  const record = createFargateCalculatorTracker();
+  record(defaultNetworkCostValues, true);
+  record({ ...defaultNetworkCostValues, awsGb: "2000" }, true);
+  expect(window.vaq).toBeUndefined();
+  expect(commands()).toHaveLength(0);
+});

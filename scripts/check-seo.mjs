@@ -288,8 +288,12 @@ for (const source of ["fargate_network_costs.py", "fargate-endpoints/main.tf", "
   assert(networkGuide.includes(escapeHtml(await readFile(`src/content/examples/${source}`, "utf8"))), `Networking guide must display the exact tested example: ${source}`);
 }
 for (const html of [blog, terraform, awsGuide, ecsGuide]) {
-  assert(html.includes('href="/blog/ecs-fargate-nat-gateway-vpc-endpoints"'), "Networking guide must be discoverable from Insights, AWS costs, ECS and Terraform");
+  assert.match(html, /href="\/blog\/ecs-fargate-nat-gateway-vpc-endpoints(?:#cost-calculator)?"/, "Networking guide must be discoverable from Insights, AWS costs, ECS and Terraform");
 }
+for (const html of [homepage, terraform, awsGuide, await readFile("dist/aws-cost-optimization/index.html", "utf8")]) {
+  assert(html.includes('href="/blog/ecs-fargate-nat-gateway-vpc-endpoints#cost-calculator"'), "Calculator links must lead directly to the estimate");
+}
+assert(networkGuide.includes('id="cost-calculator"'), "Calculator links need a matching destination");
 assert(networkGuide.includes('href="/contact?focus=aws-review"') && networkGuide.includes('href="/aws-review-preview"'), "Networking guide must lead to the review and preview");
 assert.equal([...networkGuide.matchAll(/<figure\b/g)].length, 2, "Networking guide must include both connection diagrams");
 assert.doesNotMatch(networkGuide, /illustrative|not a client result|publication boundaries|internal use|keyword target|SEO batch/i);

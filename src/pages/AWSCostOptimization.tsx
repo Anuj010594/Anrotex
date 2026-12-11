@@ -177,7 +177,7 @@ export default function AwsCostOptimization() {
       <main id="main-content" tabIndex={-1} className="service-studio-page text-brand-navy">
         <ServiceHero service="aws" />
 
-        <div className="service-studio-inner service-resource-links"><TrackedLink to="/blog/reduce-aws-costs#why-bill-increased" eventName="Article Click" eventSource="aws-audit-hero">Find why your AWS bill grew</TrackedLink><TrackedLink to="/blog/reduce-aws-costs#worksheet" eventName="Article Click" eventSource="aws-audit-worksheet">Get the free cost-review worksheet</TrackedLink></div>
+        <div className="service-studio-inner service-resource-links"><TrackedLink to="/blog/reduce-aws-costs#why-bill-increased" eventName="Article Click" eventSource="aws-audit-hero">Find why your AWS bill grew</TrackedLink><TrackedLink to="/blog/reduce-aws-costs#worksheet" eventName="Article Click" eventSource="aws-audit-worksheet">Get the free cost-review worksheet</TrackedLink><TrackedLink to="/blog/ecs-fargate-nat-gateway-vpc-endpoints#cost-calculator" eventName="Article Click" eventSource="aws-audit-network-calculator">Calculate NAT gateway and VPC endpoint costs</TrackedLink></div>
         <section id={awsReview.focus} aria-labelledby="aws-review-heading" className="service-scope-section scroll-mt-28 bg-brand-mint px-6 py-16 md:py-20">
           <div className="container grid gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
             <div>
@@ -247,7 +247,7 @@ export default function AwsCostOptimization() {
               <h3 className="mt-4 text-2xl font-bold">Test a smaller EC2 size while retaining three replicas</h3>
               <dl className="mt-7 space-y-5 text-sm leading-relaxed">
                 <div><dt className="font-bold">Current resource usage</dt><dd className="mt-1 text-brand-teal">Consider three 4-vCPU, 8-GiB instances whose highest five-minute CPU reading is 30% and memory usage reaches 2.5 GiB over 28 days. A 2-vCPU, 4-GiB instance could be worth testing under peak traffic and failover conditions.</dd></div>
-                <div><dt className="font-bold">Potential monthly savings</dt><dd className="mt-1 text-brand-teal">Using example rates of $0.20 and $0.12 per hour, three replicas running 730 hours would cost $438.00 and $262.80 respectively—a difference of $175.20 per month in compute charges. Use your own AWS rates and check existing commitments. Storage, transfer, support, tax, and testing costs are additional.</dd></div>
+                <div><dt className="font-bold">Potential monthly savings</dt><dd className="mt-1 text-brand-teal">Using example rates of $0.20 and $0.12 per hour, three replicas running 730 hours would cost $438.00 and $262.80 respectively, a difference of $175.20 per month in compute charges. Use your own AWS rates and check existing commitments. Storage, transfer, support, tax, and testing costs are additional.</dd></div>
                 <div><dt className="font-bold">What to check before switching</dt><dd className="mt-1 text-brand-teal">Check memory headroom, network and disk limits, peak latency, error rates, and recovery capacity. Keep the previous configuration ready in case you need to roll back.</dd></div>
                 <div><dt className="font-bold">How to confirm the savings</dt><dd className="mt-1 text-brand-teal">Roll out gradually after performance tests pass. Compare costs and workload volume before and after the change, including any extra spend on other services.</dd></div>
               </dl>

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import TrackedLink from "@/components/TrackedLink";
+import { createFargateCalculatorTracker } from "@/lib/fargate-calculator-analytics";
 import {
   calculateNetworkCosts, defaultNetworkCostValues, networkCostFields, type NetworkCostField,
 } from "@/lib/fargate-network-costs";
@@ -11,6 +12,7 @@ const rateFields: NetworkCostField[] = ["natHourly", "ipv4Hourly", "natPerGb", "
 export default function FargateNetworkCalculator() {
   const [values, setValues] = useState(defaultNetworkCostValues);
   const [needsPublicIpv4, setNeedsPublicIpv4] = useState(false);
+  const [trackUse] = useState(createFargateCalculatorTracker);
   const { costs, errors } = calculateNetworkCosts(values, needsPublicIpv4);
 
   const field = (key: NetworkCostField) => {
@@ -19,7 +21,11 @@ export default function FargateNetworkCalculator() {
       <label htmlFor={`network-${key}`} className="block text-sm font-semibold leading-6 text-brand-navy">{definition.label}</label>
       <input id={`network-${key}`} type="number" inputMode={definition.whole ? "numeric" : "decimal"}
         min={definition.min} max={definition.max} step={definition.whole ? 1 : "any"} required
-        value={values[key]} onChange={event => setValues(current => ({ ...current, [key]: event.target.value }))}
+        value={values[key]} onChange={event => {
+          const next = { ...values, [key]: event.target.value };
+          setValues(next);
+          trackUse(next, needsPublicIpv4);
+        }}
         aria-invalid={Boolean(errors[key])} aria-describedby={errors[key] ? `network-${key}-error` : undefined}
         className="mt-2 min-h-12 w-full rounded border border-brand-navy/40 bg-brand-off-white px-3 py-2 text-base text-brand-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-navy" />
       {errors[key] && <span id={`network-${key}-error`} className="mt-2 block text-sm leading-5 text-red-800">{errors[key]}</span>}
@@ -39,8 +45,11 @@ export default function FargateNetworkCalculator() {
     <p className="!text-sm !leading-6">Count AWS service traffic once across all AZs and endpoint services, including requests and responses. Leave out image layers and other S3 traffic that use the free S3 gateway endpoint.</p>
     <label className="mt-6 flex cursor-pointer items-start gap-3 text-base leading-6 text-brand-navy">
       <input type="checkbox" checked={needsPublicIpv4} onChange={event => {
-        setNeedsPublicIpv4(event.target.checked);
-        if (!event.target.checked) setValues(current => ({ ...current, internetGb: "0" }));
+        const checked = event.target.checked;
+        const next = checked ? values : { ...values, internetGb: "0" };
+        setNeedsPublicIpv4(checked);
+        setValues(next);
+        trackUse(next, checked);
       }} className="mt-1 h-5 w-5 shrink-0 accent-brand-navy" />
       <span>The app needs external APIs or other public IPv4 connections</span>
     </label>
