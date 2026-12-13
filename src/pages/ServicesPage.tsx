@@ -1,5 +1,6 @@
 import Navbar from "@/components/Navbar";
 import CloudOperationsCard from "@/components/CloudOperationsCard";
+import MigrationEnquiry from "@/components/MigrationEnquiry";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import ServiceHero from "@/components/ServiceHero";
@@ -104,7 +105,8 @@ export default function ServicesPage() {
                   <TrackedLink to={`/contact?focus=${project.focus}`} eventSource={`services-project:${project.focus}`} className="mt-7 inline-flex items-center gap-2 rounded-full bg-brand-navy px-5 py-3 text-sm font-bold text-brand-off-white transition hover:bg-brand-teal">
                     {project.action} <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
                   </TrackedLink>
-                  {project.focus === "aws-review" && <TrackedLink to="/aws-review-preview" eventName="Service Click" eventSource="services-aws-preview" className="mt-4 inline-block font-semibold text-brand-navy underline underline-offset-4">Preview the findings and action plan</TrackedLink>}
+                  <p className="mt-4 text-sm leading-relaxed text-brand-teal">{project.evidence.description}</p>
+                  <TrackedLink to={project.evidence.path} eventName="Service Click" eventSource={project.focus === "aws-review" ? "services-aws-preview" : `services-example:${project.focus}`} className="mt-3 inline-block font-semibold text-brand-navy underline underline-offset-4">{project.evidence.label}</TrackedLink>
                   {project.focus === "terraform-foundation" && <TrackedLink to="/terraform-aws" eventName="Service Click" eventSource="services-terraform-details" className="mt-4 inline-block font-semibold text-brand-navy underline underline-offset-4">Explore the Terraform setup and handover</TrackedLink>}
                   </div>
                 </article>
@@ -117,6 +119,7 @@ export default function ServicesPage() {
             <p className="mt-4 max-w-3xl leading-relaxed text-brand-teal">Working through the bill yourself? Follow our <TrackedLink to="/blog/reduce-aws-costs#why-bill-increased" eventName="Article Click" eventSource="services-aws-cost-guide" className="font-semibold text-brand-navy underline underline-offset-4">AWS cost reduction checklist</TrackedLink> to find which charges changed and decide what to investigate first.</p>
           </div>
         </section>
+        <MigrationEnquiry source="services" />
         <section id="service-questions" aria-labelledby="service-questions-heading" className="scroll-mt-24 border-y border-brand-navy/10 bg-brand-mint/30 px-6 py-16 md:py-20">
           <div className="container max-w-4xl">
             <h2 id="service-questions-heading" className="text-3xl font-bold tracking-tight text-brand-navy md:text-4xl">Which project fits your team?</h2>
@@ -231,7 +234,7 @@ export default function ServicesPage() {
               <h2 id="first-conversation" className="text-3xl font-bold tracking-tight text-brand-navy">A useful first call starts with your priorities.</h2>
               <p className="mt-5 leading-relaxed text-brand-teal">You do not need a complete specification. Tell us what is happening, who it affects, and what a better result would look like. A short outline of your tools, constraints and timeline is enough to begin.</p>
               <p className="mt-4 leading-relaxed text-brand-teal">Please keep passwords, access keys and customer data out of the enquiry form. If the work needs system access, we agree the permissions and a secure way to provide it separately.</p>
-              <TrackedLink to="/contact" eventSource="services-first-call" className="mt-6 inline-flex items-center gap-2 rounded-full bg-brand-navy px-6 py-3 font-bold text-brand-off-white">Book a free consultation <ArrowRight className="h-4 w-4" aria-hidden="true" /></TrackedLink>
+              <TrackedLink to="/contact" eventSource="services-first-call" className="mt-6 inline-flex items-center gap-2 rounded-full bg-brand-navy px-6 py-3 font-bold text-brand-off-white">Request a free consultation <ArrowRight className="h-4 w-4" aria-hidden="true" /></TrackedLink>
             </div>
             <aside className="rounded-3xl bg-brand-mint/50 p-6 md:p-8">
               <h3 className="text-2xl font-bold text-brand-navy">See how the work connects.</h3>

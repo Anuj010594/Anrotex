@@ -1019,3 +1019,60 @@ body::before { inset:0; background:url('/images/studio/sculpture-paper.webp') ce
  .enquiry-scope-heading { flex-direction:column; gap:12px; }
  .enquiry-scope-heading h2,.enquiry-scope-heading h3 { max-width:none; }
 }
+
+/* Offer comparisons and project examples share the existing paper layout. */
+.project-offers-early { contain-intrinsic-block-size:auto 640px; }
+.offer-comparison { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); border-block:1px solid #b49b7b88; }
+.offer-comparison-item { display:flex; flex-direction:column; min-width:0; padding:32px; }
+.offer-comparison-item:first-child { padding-left:0; }
+.offer-comparison-item:last-child { padding-right:0; }
+.offer-comparison-item + .offer-comparison-item { border-left:1px solid #b49b7b88; }
+.offer-comparison-item h3 { font-size:26px; line-height:1.18; letter-spacing:-.035em; font-weight:500; }
+.offer-fit,.offer-summary { font-size:14px; line-height:23px; color:#4f594c; margin-top:16px; }
+.offer-price { display:flex; flex-wrap:wrap; align-items:baseline; gap:8px 16px; margin-top:24px; }
+.offer-price strong { font-size:36px; line-height:1.2; font-weight:400; letter-spacing:-.04em; }
+.offer-price span { font-size:12px; color:#4f594c; }
+.offer-actions { display:flex; flex-direction:column; align-items:start; gap:16px; margin-top:auto; padding-top:28px; }
+.offer-actions .underlined-link { font-size:15px; }
+.offer-example { font-size:13px; line-height:22px; text-decoration:underline; text-underline-offset:4px; }
+.offer-migration { display:flex; flex-wrap:wrap; align-items:baseline; gap:12px 24px; padding-top:28px; }
+.offer-migration > p { font-size:18px; line-height:26px; }
+.offer-migration > span { width:100%; font-size:13px; line-height:22px; color:#4f594c; }
+.migration-section { padding-block:64px; border-block:1px solid #b49b7b88; scroll-margin-top:100px; }
+.migration-layout { display:grid; grid-template-columns:1fr 1fr; gap:64px; }
+.migration-layout h2 { font-size:clamp(30px,3.3vw,44px); line-height:1.12; letter-spacing:-.04em; max-width:20ch; }
+.migration-layout p:not(.section-kicker) { color:#4f594c; font-size:16px; line-height:26px; margin-top:20px; max-width:60ch; }
+.migration-layout .underlined-link { margin-top:24px; }
+.migration-detail { border-left:1px solid #b49b7b88; padding-left:40px; }
+.migration-detail h3 { font-size:22px; line-height:28px; letter-spacing:-.03em; }
+.migration-detail ul { margin-top:16px; padding-left:20px; list-style:disc; font-size:14px; line-height:24px; }
+.migration-detail li + li { margin-top:8px; }
+.migration-layout .migration-detail p { font-size:13px; line-height:22px; }
+.enquiry-proof { margin-top:28px; padding-left:20px; border-left:2px solid #9a4e34; max-width:48ch; }
+.enquiry-proof h2,.enquiry-proof h3 { font-size:20px; line-height:26px; letter-spacing:-.025em; font-weight:500; }
+.enquiry-proof p,.enquiry-migration-note { margin-top:12px; font-size:13px; line-height:22px; color:#4f594c; }
+.enquiry-proof a { display:inline-flex; align-items:center; gap:10px; margin-top:12px; font-size:13px; line-height:22px; text-decoration:underline; text-underline-offset:4px; }
+.enquiry-proof svg { flex-shrink:0; }
+.enquiry-migration-note { padding-block:20px; border-block:1px solid #b49b7b88; margin-top:24px; }
+.enquiry-project-shortcuts { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+@media (max-width:900px) {
+ .offer-comparison-item { padding:24px 20px; }
+ .offer-comparison-item h3 { font-size:23px; }
+ .migration-layout { gap:32px; }
+ .migration-detail { padding-left:24px; }
+}
+@media (max-width:767px) {
+ .offer-comparison { grid-template-columns:1fr; }
+ .offer-comparison-item,.offer-comparison-item:first-child,.offer-comparison-item:last-child { padding:28px 0; }
+ .offer-comparison-item + .offer-comparison-item { border-left:0; border-top:1px solid #b49b7b88; }
+ .offer-comparison-item h3 { font-size:26px; }
+ .offer-price { margin-top:20px; }
+ .offer-actions { padding-top:20px; gap:16px; }
+ .offer-migration { display:block; }
+ .offer-migration > a,.offer-migration > span { display:flex; margin-top:12px; }
+ .migration-section { padding-block:48px; }
+ .migration-layout { grid-template-columns:1fr; }
+ .migration-detail { border-left:0; border-top:1px solid #b49b7b88; padding:24px 0 0; }
+ .enquiry-proof { margin-top:24px; padding-left:16px; }
+ .enquiry-project-shortcuts button { font-size:12px; }
+}

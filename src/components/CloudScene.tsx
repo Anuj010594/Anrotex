@@ -52,7 +52,7 @@ export default function CloudScene() {
               <div className="story-node node-data" aria-hidden="true"><span>Shared data</span><strong>Database</strong><small>DynamoDB</small></div>
             </div>
             <div id="release-story-detail" className="story-detail" aria-live="polite" aria-atomic="true">
-              <p className="story-detail-count">0{step + 1} / 04 — {current.short}</p>
+              <p className="story-detail-count">0{step + 1} / 04: {current.short}</p>
               <h3>{current.heading}</h3>
               <p>{current.description}</p>
             </div>

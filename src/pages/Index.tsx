@@ -15,15 +15,15 @@ const Index = () => (
       title="DevOps Consulting & Cloud Cost Optimization | Anrotex"
       description="DevOps consulting for small product teams and development agencies. Improve CI/CD, AWS costs and cloud reliability with hands-on engineering and clear handover."
       path="/"
-      imageAlt="Anrotex — DevOps consulting, cloud cost optimization, and platform engineering"
+      imageAlt="Anrotex: DevOps consulting, cloud cost optimization, and platform engineering"
     />
     <Navbar />
     <main id="main-content" tabIndex={-1}>
       <Hero />
+      <StartingProjects />
       <CloudScene />
       <Services />
       <CaseStudies />
-      <StartingProjects />
       <LatestInsights />
       <Team />
     </main>

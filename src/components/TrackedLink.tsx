@@ -15,6 +15,7 @@ const TrackedLink = ({
 }: TrackedLinkProps) => (
   <Link
     {...props}
+    data-contact-source={eventSource}
     to={to}
     onClick={(event) => {
       trackEvent(eventName, {

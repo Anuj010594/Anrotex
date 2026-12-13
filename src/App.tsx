@@ -6,6 +6,7 @@ import AnalyticsPreferences from "./components/AnalyticsPreferences";
 import ErrorBoundary from "./components/ErrorBoundary";
 import PageLoadError from "./components/PageLoadError";
 import { analyticsUrl, isAnalyticsExcluded } from "./lib/analytics";
+import { installContactTracking } from "./lib/contact-tracking";
 
 const Index = lazy(() => import("./pages/Index"));
 const ServicesPage = lazy(() => import("./pages/ServicesPage"));
@@ -84,6 +85,7 @@ const DeferredTelemetry = () => {
 
 function App() {
   const { pathname, search, hash } = useLocation();
+  useEffect(installContactTracking, []);
 
   return (
     <SiteExperience>

@@ -1,3 +1,4 @@
+import MigrationEnquiry from "@/components/MigrationEnquiry";
 import ServiceHero from "@/components/ServiceHero";
 import { ArrowRightIcon as ArrowRight, CheckIcon as Check } from "@phosphor-icons/react";
 import Navbar from "@/components/Navbar";
@@ -45,6 +46,7 @@ export default function DevOpsConsulting() {
             <ul className="space-y-4">{["Releases require manual work or depend on one engineer.", "Infrastructure differs between environments and is hard to reproduce.", "Cloud spend or capacity grows without a clear link to demand.", "Incidents reveal gaps in monitoring, access or recovery procedures."].map(item => <li key={item} className="flex gap-3 leading-relaxed"><Check className="mt-1 h-5 w-5 shrink-0 text-brand-teal" aria-hidden="true" />{item}</li>)}</ul>
           </div>
         </section>
+        <MigrationEnquiry source="devops" />
         <section id="deliverables" className="scroll-mt-24 px-6 py-20 md:py-24">
           <div className="mx-auto max-w-6xl">
             <h2 className="text-3xl font-bold tracking-tight md:text-4xl">What your team receives</h2>

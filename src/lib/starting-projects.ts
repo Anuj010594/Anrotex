@@ -4,6 +4,14 @@ export const STARTING_PROJECTS = [
     focus: "aws-review",
     price: "US$500",
     days: 5,
+    fit: "Your AWS bill is growing, or you need a second look at the setup.",
+    summary: "A review of one workload with findings, a practical action plan and a walkthrough.",
+    evidence: {
+      title: "See what an AWS review includes.",
+      description: "Follow one finding from resource usage to a recommendation, cost estimate and checks before a change.",
+      label: "Preview the findings and action plan",
+      path: "/aws-review-preview",
+    },
     scope: "One existing workload, one AWS account and one primary region, covering up to 20 agreed resources.",
     deliverables: [
       "Architecture overview and resource inventory",
@@ -22,6 +30,14 @@ export const STARTING_PROJECTS = [
     focus: "cicd-setup",
     price: "US$1,500",
     days: 10,
+    fit: "Releases take too many manual steps or are difficult to recover.",
+    summary: "A pipeline for one app and an existing AWS staging environment, with health and rollback checks.",
+    evidence: {
+      title: "See a release recover from failure.",
+      description: "Our Lambda example shows the release code, failure checks and tests for switching to a previous version.",
+      label: "Explore the rollback example",
+      path: "/blog/aws-lambda-rollback-github-actions",
+    },
     scope: "One application, one repository and one CI platform, deploying to one existing AWS staging target.",
     deliverables: [
       "Build, existing-test and staging deployment workflow with agreed permissions",
@@ -40,6 +56,14 @@ export const STARTING_PROJECTS = [
     focus: "terraform-foundation",
     price: "US$3,000",
     days: 15,
+    fit: "You have a working container and need a repeatable AWS setup.",
+    summary: "ECS Fargate infrastructure for one app, with staging, production configuration and handover.",
+    evidence: {
+      title: "See how we check Terraform changes.",
+      description: "Our worked example compares plans before and after an AWS console change, so the intended change is clear.",
+      label: "Read the Terraform example",
+      path: "/blog/terraform-aws-console-changes",
+    },
     scope: "New ECS Fargate infrastructure for one stateless HTTP application, in one AWS account and region, with staging and production configuration.",
     deliverables: [
       "Architecture and running-cost estimate, with Terraform and protected remote state",

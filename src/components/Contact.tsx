@@ -1,21 +1,12 @@
 import { ArrowUpRightIcon, CheckCircleIcon as CheckCircle2, LockKeyIcon as LockKeyhole, EnvelopeIcon as Mail } from "@phosphor-icons/react";
 import { FormEvent, useCallback, useEffect, useRef, useState } from "react";
 import { Link, useLocation, useSearchParams } from "react-router-dom";
+import EnquiryProof from "@/components/EnquiryProof";
 import TurnstileWidget from "@/components/TurnstileWidget";
 import { trackEvent } from "@/lib/analytics";
 import { TURNSTILE_SITE_KEY } from "@/lib/turnstile";
-import { PROJECT_TYPES } from "@/lib/project-types";
+import { PROJECT_FOCUS, PROJECT_TYPES } from "@/lib/project-types";
 import { STARTING_PROJECTS } from "@/lib/starting-projects";
-
-const projectFocus = new Map<string, (typeof PROJECT_TYPES)[number]>([
-  ...STARTING_PROJECTS.map((project) => [project.focus, project.name] as const),
-  ["aws-audit", "AWS Cost Optimization Audit"],
-  ["aws-cost", "Reduce cloud costs"],
-  ["cicd", "Improve deployment speed"],
-  ["devops", "DevOps consulting"],
-  ["agency", "Agency cloud delivery"],
-  ["kubernetes", "Scale Kubernetes reliably"],
-]);
 
 const awsCopy = {
   title: "Discuss your AWS costs.",
@@ -30,6 +21,11 @@ const serviceCopy = new Map([
   }] as const),
   ["AWS Cost Optimization Audit", awsCopy],
   ["Reduce cloud costs", awsCopy],
+  ["AWS application migration", {
+    title: "Discuss your move to AWS.",
+    description: "Tell us what your application runs on today and what needs to move. We will agree the work, checks and responsibilities before quoting the project.",
+    prompt: "What does your application run on today? Tell us about its database and file storage, your deadline and any limits on downtime. A short outline is enough. Please leave credentials and customer data out.",
+  }],
   ["Improve deployment speed", {
     title: "Discuss your deployment pipeline.",
     description: "Tell us what makes releases slow or unreliable. We will help you identify a practical first step for your team.",
@@ -56,6 +52,7 @@ const quickProjects = [
   { label: "AWS review", value: "AWS Infrastructure Review" },
   { label: "Release pipeline", value: "CI/CD Pipeline Setup" },
   { label: "Terraform setup", value: "Terraform AWS Foundation" },
+  { label: "AWS migration", value: "AWS application migration" },
 ];
 
 const Contact = ({ standalone = false }: { standalone?: boolean }) => {
@@ -73,7 +70,7 @@ const Contact = ({ standalone = false }: { standalone?: boolean }) => {
   const [searchParams] = useSearchParams();
   const location = useLocation();
   const focus = searchParams.get("focus");
-  const defaultProjectType = projectFocus.get(focus ?? "") ?? "";
+  const defaultProjectType = PROJECT_FOCUS.get(focus ?? "") ?? "";
   const projectTypeRef = useRef<HTMLSelectElement>(null);
   const copy = serviceCopy.get(projectType);
   const selectedProject = STARTING_PROJECTS.find((project) => project.name === projectType);
@@ -190,14 +187,15 @@ const Contact = ({ standalone = false }: { standalone?: boolean }) => {
               <a href={`/services#${selectedProject.focus}`} target="_blank" rel="noopener noreferrer">Read the scope and exclusions <ArrowUpRightIcon size={16} aria-hidden="true" /><span className="sr-only"> (opens in a new tab)</span></a>
             </div>
           )}
-
+          {projectType === "AWS application migration" && <p className="enquiry-migration-note">Migration has its own agreed scope, fee and timeline. Database work, the switch to AWS and ongoing support are not included in the fixed-price starting projects.</p>}
+          <EnquiryProof projectType={projectType} standalone={standalone} />
         </div>
 
         <div className="enquiry-sheet">
           {submitted ? (
             <div className="enquiry-success">
               <CheckCircle2 size={56} weight="light" aria-hidden="true" />
-              <Subheading ref={successRef} tabIndex={-1}>Thanks — we received it.</Subheading>
+              <Subheading ref={successRef} tabIndex={-1}>Thanks. We received your message.</Subheading>
               <p>We will review the details and get back to you within one business day.</p>
               <Link to="/portfolio/cloud-operations" className="underlined-link">Explore our engineering work <ArrowUpRightIcon size={18} aria-hidden="true" /></Link>
             </div>
@@ -231,7 +229,7 @@ const Contact = ({ standalone = false }: { standalone?: boolean }) => {
               </fieldset>
 
               <label className="absolute -left-[10000px] top-auto h-px w-px overflow-hidden" aria-hidden="true">Website<input name="website" type="text" autoComplete="off" tabIndex={-1} maxLength={200} /></label>
-              {error && <div ref={feedbackRef} tabIndex={-1} className="enquiry-error" role="alert"><p>{error}</p><a href="mailto:sales@anrotex.com">Email sales@anrotex.com <ArrowUpRightIcon size={15} aria-hidden="true" /></a></div>}
+              {error && <div ref={feedbackRef} tabIndex={-1} className="enquiry-error" role="alert"><p>{error}</p><a href="mailto:sales@anrotex.com" data-contact-source="enquiry-recovery">Email sales@anrotex.com <ArrowUpRightIcon size={15} aria-hidden="true" /></a></div>}
               <TurnstileWidget key={turnstileKey} onTokenChange={handleTurnstileToken} />
               <div className="enquiry-send">
                 <p>We use your details to reply to this enquiry. Read our <Link to="/privacy-policy" target="_blank" rel="noopener noreferrer">privacy policy<span className="sr-only"> (opens in a new tab)</span></Link>.</p>
@@ -250,7 +248,7 @@ const Contact = ({ standalone = false }: { standalone?: boolean }) => {
               <li><span>03</span><div><strong>You decide how to proceed.</strong><p>Discuss the scope before committing. No obligation.</p></div></li>
             </ol>
           </div>
-          <a className="enquiry-email" href="mailto:sales@anrotex.com"><Mail size={20} aria-hidden="true" /><span>Prefer email?<strong>sales@anrotex.com</strong></span><ArrowUpRightIcon size={18} aria-hidden="true" /></a>
+          <a className="enquiry-email" href="mailto:sales@anrotex.com" data-contact-source="enquiry-email"><Mail size={20} aria-hidden="true" /><span>Prefer email?<strong>sales@anrotex.com</strong></span><ArrowUpRightIcon size={18} aria-hidden="true" /></a>
         </div>
       </div>
     </section>

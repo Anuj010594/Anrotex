@@ -16,7 +16,7 @@ const validLead = {
 describe("leadSubmissionSchema", () => {
   it("accepts a valid lead", () => {
     expect(leadSubmissionSchema.safeParse(validLead).success).toBe(true);
-    for (const projectType of ["DevOps consulting", "Scale Kubernetes reliably", "AWS Infrastructure Review", "CI/CD Pipeline Setup", "Terraform AWS Foundation"]) {
+    for (const projectType of ["DevOps consulting", "Scale Kubernetes reliably", "AWS Infrastructure Review", "CI/CD Pipeline Setup", "Terraform AWS Foundation", "AWS application migration"]) {
       expect(leadSubmissionSchema.safeParse({ ...validLead, projectType }).success).toBe(true);
     }
     expect(leadSubmissionSchema.safeParse({ ...validLead, projectType: "Unknown service" }).success).toBe(false);
