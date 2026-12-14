@@ -132,9 +132,10 @@ for (const url of urls) {
     schemaTypes.add(schema["@type"]);
     if (schema["@id"] === `${url.href}#webpage`) assert.equal(schema.url, url.href, `Wrong structured page URL: ${url.pathname}`);
     if (schema["@type"] === "BlogPosting") {
-      if (["/blog/reduce-aws-costs", "/blog/fixed-price-aws-cost-audit"].includes(url.pathname)) {
+      if (["/blog/reduce-aws-costs", "/blog/fixed-price-aws-cost-audit", "/blog/scheduled-predictive-kubernetes-autoscaling",
+        "/blog/ecs-fargate-task-keeps-stopping", "/blog/github-actions-aws-oidc-trust-policy"].includes(url.pathname)) {
         const modified = sitemapDates.get(url.href);
-        assert(modified, "Missing AWS article modification date");
+        assert(modified, "Missing article modification date");
         assert.equal(schema.dateModified, modified, "Article and sitemap modification dates must agree");
         const visibleDate = new Date(modified).toLocaleDateString("en-GB", { dateStyle: "long", timeZone: "UTC" });
         assert(html.replaceAll("<!-- -->", "").includes("Updated " + visibleDate), "Display the same article date as the sitemap");
@@ -185,6 +186,12 @@ const cicd = await readFile("dist/ci-cd-automation/index.html", "utf8");
 assert.equal([...cicd.matchAll(/<details\b/g)].length, 7, "CI/CD FAQs must be in the initial HTML");
 assert(cicd.includes("A previous application artifact is only useful"), "Missing FAQ answer in prerendered content");
 assert(cicd.includes('href="/contact?focus=cicd"'), "Missing focused CI/CD enquiry link");
+const setupSection = cicd.split('id="cicd-setup"')[1]?.split("</section>")[0] ?? "";
+for (const detail of ["US$1,500", 'href="/contact?focus=cicd-setup"', 'href="#pipeline-handover"', 'href="#pipeline-pricing"',
+  'preload="none"', 'src="/media/lambda-rollback/rollback-walkthrough.mp4"']) {
+  assert(setupSection.includes(detail), `Missing pipeline offer detail: ${detail}`);
+}
+assert(cicd.includes('id="pipeline-handover"') && cicd.includes('id="pipeline-pricing"'), "Missing handover or extra scope");
 const { html: contact } = await render("/contact?focus=cicd");
 assert.match(contact, /<option[^>]*selected=""[^>]*>Improve deployment speed<\/option>/);
 
@@ -306,6 +313,19 @@ for (const focus of ["aws-review", "cicd-setup", "terraform-foundation"]) {
 const agency = await readFile("dist/solutions/index.html", "utf8");
 const terraform = await readFile("dist/terraform-aws/index.html", "utf8");
 const ecsGuide = await readFile("dist/blog/ecs-fargate-task-keeps-stopping/index.html", "utf8");
+assert.match(ecsGuide, /<title[^>]*>[^<]*Essential container in task exited/, "Keep the exact error in the ECS title");
+assert(ecsGuide.indexOf('id="other-causes"') > 0 && ecsGuide.indexOf('id="other-causes"') < ecsGuide.indexOf('id="try-the-failure"'), "Show the ECS lookup before the startup exercise");
+for (const code of [0, 1, 137]) assert(ecsGuide.includes(`Exit code ${code}<`), `Missing ECS exit code ${code}`);
+const oidcGuide = await readFile("dist/blog/github-actions-aws-oidc-trust-policy/index.html", "utf8");
+for (const target of ["role-denied", "credentials-not-loaded", "service-denied", "environment-change"]) {
+  assert(oidcGuide.includes(`href="#${target}"`) && oidcGuide.includes(`id="${target}"`), `Missing OIDC error link: ${target}`);
+}
+const replayGuide = await readFile("dist/blog/scheduled-predictive-kubernetes-autoscaling/index.html", "utf8");
+assert(replayGuide.includes('id="scaling-comparison"') && replayGuide.includes('href="/kubernetes-scaling#review-scope"'), "Connect the comparison to the cluster review");
+assert(replayGuide.replaceAll("<!-- -->", "").includes("Scheduled scaling missed 12,960 of 187,200 requests"), "Prerender the tested early peak");
+for (const html of [cicd, replayGuide, ecsGuide, oidcGuide, blog]) {
+  assert.doesNotMatch(html, /\u2014|&mdash;|internal use|SEO batch|keyword target|not a client result/i);
+}
 const networkGuide = await readFile("dist/blog/ecs-fargate-nat-gateway-vpc-endpoints/index.html", "utf8");
 for (const source of ["fargate_network_costs.py", "fargate-endpoints/main.tf", "fargate-endpoints/endpoints.tftest.hcl"]) {
   assert(networkGuide.includes(escapeHtml(await readFile(`src/content/examples/${source}`, "utf8"))), `Networking guide must display the exact tested example: ${source}`);

@@ -1,5 +1,6 @@
+import "./pipeline-example.css";
 import ServiceHero from "@/components/ServiceHero";
-import { ArrowRightIcon as ArrowRight, CheckIcon as Check, ShieldCheckIcon as ShieldCheck } from "@phosphor-icons/react";
+import { ArrowRightIcon as ArrowRight, ShieldCheckIcon as ShieldCheck } from "@phosphor-icons/react";
 import Navbar from "@/components/Navbar";
 import CloudOperationsCard from "@/components/CloudOperationsCard";
 import Footer from "@/components/Footer";
@@ -31,12 +32,12 @@ const tools = [
 const process = [
   ["Assess the current release", "Walk through a representative change from commit to production. Review pipeline runs, deployment history, dependencies, and the incidents that matter to your team."],
   ["Agree the scope", "Rank changes by impact and risk. Define the repositories, environments, access, deliverables, and acceptance checks before implementation."],
-  ["Implement and validate", "Make changes in small steps. Exercise the proposed release and recovery path in an agreed test environment before a controlled production rollout."],
+  ["Implement and validate", "Make changes in small steps. Test the release and recovery steps in staging. We plan a production rollout only if you ask for a separate quote."],
   ["Measure and hand over", "Compare the agreed measures with the baseline, explain the remaining tradeoffs, and leave the configuration and runbooks with your engineers."],
 ];
 
 const faqs = [
-  ["What does CI/CD consulting include?", "We review how your team builds, tests and releases an application, then agree the changes needed. The work can include pipeline configuration, deployment checks, access controls, recovery steps and handover. The fixed-price setup below is a focused starting point for one application in an existing AWS staging environment."],
+  ["What does CI/CD consulting include?", "We review how your team builds, tests and releases an application, then agree the changes needed. The work can include pipeline configuration, deployment checks, access controls, recovery steps and handover. The fixed-price setup is a focused starting point for one application in an existing AWS staging environment."],
   ["Does the US$1,500 setup include production deployment?", "The fixed-price setup deploys to one existing AWS staging target. Production rollout, database migrations, new infrastructure and additional environments need a separate scope. We confirm the deployment target and the previous version that can safely be restored before starting."],
   ["Can you improve our existing CI/CD pipeline?", "Yes. We start with the current workflow and its bottlenecks. An engagement can focus on slow builds, unreliable releases, manual approvals, or rollback readiness without requiring a tool migration."],
   ["What access do you need?", "An assessment starts with relevant pipeline configuration, run history, and architecture context. We agree the minimum repository, runner, and environment permissions needed before implementation. Production changes follow an agreed rollout plan."],
@@ -65,56 +66,107 @@ export default function CICDAutomation() {
       <main id="main-content" tabIndex={-1} className="service-studio-page text-brand-navy">
         <ServiceHero service="cicd" />
 
-        <section id="cicd-setup" aria-labelledby="pipeline-setup-heading" className="service-scope-section scroll-mt-24 px-6 pb-20 md:pb-24">
-          <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[1.1fr_1fr]">
+        <section id="cicd-setup" aria-labelledby="pipeline-setup-heading" className="scroll-mt-24">
+          <div className="max-w-6xl pipeline-offer">
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand-navy">Start with one application</p>
-              <h2 id="pipeline-setup-heading" className="mt-4 text-3xl font-bold tracking-tight md:text-4xl">{pipelineSetup.name}</h2>
-              <p className="mt-5 text-3xl font-bold">{pipelineSetup.price}<span className="ml-2 text-sm font-normal">one-time fee</span></p>
-              <p className="mt-2 font-semibold text-brand-navy">{pipelineSetup.days} business days after agreed access and inputs</p>
-              <p className="mt-5 leading-relaxed text-brand-navy">{pipelineSetup.scope}</p>
-              <p className="mt-4 leading-relaxed text-brand-navy">We set up the workflow to build your application, run its existing tests and deploy to staging. You receive deployment health checks, notifications, a test of restoring a compatible previous version, operating instructions and a 60-minute handover.</p>
+              <p className="section-kicker">One application · One repository</p>
+              <h2 id="pipeline-setup-heading" className="text-3xl">{pipelineSetup.name}</h2>
+              <p className="mt-5 text-3xl font-semibold">{pipelineSetup.price} <span className="text-base font-normal">one-time fee</span></p>
+              <p className="mt-2 leading-relaxed">{pipelineSetup.days} business days once we agree on scope and have the access and information we need.</p>
+              <p className="mt-5 leading-relaxed">We connect one CI platform to your existing AWS staging environment. Each release builds the app, runs your tests and checks that the deployed version works. Your team gets alerts, a rollback test, written instructions and a 60-minute walkthrough.</p>
+              <p className="mt-4 leading-relaxed"><strong>What we need from you</strong></p>
+              <p className="mt-1 leading-relaxed">{pipelineSetup.inputs}</p>
+              <p className="mt-5 leading-relaxed"><strong>What changes the price?</strong> A second repository, a new environment or a rollout to production needs a separate quote. <a href="#pipeline-pricing" className="underline">See the full list</a>.</p>
               <div className="mt-7 flex flex-wrap items-center gap-5">
-                <TrackedLink to={`/contact?focus=${pipelineSetup.focus}`} eventSource="cicd-setup-enquiry" className="inline-flex items-center gap-2 rounded-full bg-brand-navy px-6 py-3.5 text-sm font-bold text-brand-off-white transition hover:bg-brand-teal">
+                <TrackedLink to={`/contact?focus=${pipelineSetup.focus}`} eventSource="cicd-setup-enquiry" className="inline-flex items-center gap-2 rounded-full bg-brand-navy px-6 py-3.5 text-sm font-bold text-brand-off-white">
                   {pipelineSetup.action}<ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
                 </TrackedLink>
-                <TrackedLink to={`/services#${pipelineSetup.focus}`} eventName="Service Click" eventSource="cicd-setup-scope" className="font-semibold underline underline-offset-4">Full scope and pricing terms</TrackedLink>
+                <a href="#pipeline-handover" className="font-semibold underline">Preview the handover</a>
               </div>
-              <p className="mt-6 leading-relaxed">See a failed Lambda release switch back in our 72-second walkthrough, using a local test with simulated AWS responses. <TrackedLink to="/blog/aws-lambda-rollback-github-actions#watch-rollback" eventName="Article Click" eventSource="cicd-setup-rollback-guide" className="font-semibold underline underline-offset-4">Watch the rollback walkthrough</TrackedLink>.</p>
             </div>
-            <div>
-              <h3 className="text-xl font-bold">What we need before starting</h3>
-              <p className="mt-4 leading-relaxed text-brand-navy">{pipelineSetup.inputs}</p>
-              <h3 className="mt-7 text-xl font-bold">What we check before handover</h3>
-              <ul className="mt-4 list-disc space-y-2 pl-5 leading-relaxed text-brand-navy">
-                <li>An agreed commit builds, passes the existing tests and deploys to staging.</li>
-                <li>The deployed application passes the agreed health checks.</li>
-                <li>A compatible previous version can be restored, with recovery limits documented.</li>
-              </ul>
-              <h3 className="mt-7 text-xl font-bold">What needs a separate quote</h3>
-              <p className="mt-4 leading-relaxed text-brand-navy">{pipelineSetup.exclusions}</p>
-              <p className="mt-4 leading-relaxed text-brand-navy">Need a new AWS environment first? <TrackedLink to="/terraform-aws" eventName="Service Click" eventSource="cicd-needs-infrastructure" className="font-semibold underline underline-offset-4">Check whether the Terraform AWS Foundation fits your application.</TrackedLink></p>
-              <p className="mt-7 border-t border-brand-navy/15 pt-5 text-sm leading-relaxed text-brand-navy">Prices are in US dollars. Applicable taxes, AWS and CI usage, and third-party licenses are additional. Delivery starts after the scope is agreed and required access and inputs are ready.</p>
+            <figure>
+              <video controls playsInline preload="none" width={1080} height={1350} poster="/media/lambda-rollback/rollback-poster.jpg"
+                aria-label="Lambda rollback test with on-screen text and no audio" aria-describedby="pipeline-film">
+                <source src="/media/lambda-rollback/rollback-walkthrough.mp4" type="video/mp4" />
+                <a href="/media/lambda-rollback/rollback-walkthrough.mp4">Download the Lambda rollback video</a>
+              </video>
+              <figcaption id="pipeline-film">Watch a failed Lambda release return to version 7 in this 72-second video. The test runs locally with simulated AWS responses. <TrackedLink to="/blog/aws-lambda-rollback-github-actions#watch-rollback" eventName="Article Click" eventSource="cicd-setup-rollback-guide" className="underline">See the code and tests</TrackedLink>.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section aria-labelledby="pipeline-example" className="pipeline-example">
+          <div className="max-w-6xl">
+            <h2 id="pipeline-example" className="scroll-mt-28 text-3xl">What changes on release day?</h2>
+            <p className="mt-4 max-w-3xl leading-relaxed">Here’s how a team that deploys by hand could release one application to AWS staging.</p>
+            <ol className="pipeline-route" aria-label="Example staging pipeline">
+              {[
+                ["Build", "Create a package from the agreed commit and record its version."],
+                ["Test", "Run your existing tests. A failed check stops the release here."],
+                ["Deploy", "Send the same tested package to AWS staging."],
+                ["Verify", "Check the version and run a request through the application."],
+                ["Recover", "If the check fails, alert the team and follow the tested recovery steps."],
+              ].map(([name, detail], index) => <li key={name}><span aria-hidden="true">0{index + 1}</span><b>{name}</b>{detail}</li>)}
+            </ol>
+            <div className="pipeline-compare">
+              <div aria-hidden="true"><span>Step</span><span>Manual release</span><span>With the pipeline</span></div>
+              {[
+                ["Choose a version", "An engineer picks a build and checks which tests ran.", "The workflow records the commit and deploys the version that passed."],
+                ["Check the release", "Someone opens the app and searches the logs.", "The pipeline checks the agreed health signals and sends the result to your team."],
+                ["Handle a failure", "The team looks for a working build and decides how to restore it.", "The team has a tested way to restore a compatible version and check it again."],
+              ].map(([step, before, after]) => <div key={step}>
+                <strong>{step}</strong><span><b>Manual release</b>{before}</span><span><b>With the pipeline</b>{after}</span>
+              </div>)}
             </div>
           </div>
         </section>
 
-        <section className="border-y border-brand-navy/10 bg-brand-stone/50 px-6 py-16">
-          <div className="mx-auto grid max-w-6xl gap-8 md:grid-cols-2 md:gap-16">
-            <div><h2 className="text-3xl font-bold tracking-tight">When a pipeline review helps</h2><p className="mt-4 leading-relaxed text-brand-teal">For teams whose delivery process has become a source of delay or operational risk. We can improve an established platform or help put the first repeatable release process in place.</p></div>
-            <ul className="space-y-4">
-              {["Build queues and repeated work slow down feedback.", "Releases depend on manual steps or one engineer's knowledge.", "Staging and production follow different deployment paths.", "A failed release has no rehearsed recovery procedure."].map((item) => (
-                <li key={item} className="flex gap-3 leading-relaxed"><Check className="mt-1 h-5 w-5 shrink-0 text-brand-teal" aria-hidden="true" />{item}</li>
-              ))}
-            </ul>
+        <section id="pipeline-handover" aria-labelledby="handover-title" className="scroll-mt-24">
+          <div className="max-w-6xl pipeline-handover">
+            <div>
+              <h2 id="handover-title" className="text-3xl">What your team keeps</h2>
+              <p className="mt-5 leading-relaxed">You keep the workflow in your repository, a release checklist and recovery instructions for your application. During handover we run a release together and show your team where to find the results.</p>
+              <p className="mt-4 leading-relaxed">Before we finish, we check an agreed version in staging, restore the previous compatible version and verify it again. We document when a rollback would be unsafe, such as after an incompatible database change.</p>
+              <div className="mt-6 flex flex-wrap gap-x-6 gap-y-4">
+                <TrackedLink to={`/contact?focus=${pipelineSetup.focus}`} eventSource="cicd-handover-enquiry" className="font-semibold underline">Discuss your staging pipeline</TrackedLink>
+                <TrackedLink to="/blog/cicd-best-practices#release-kit" eventName="Article Click" eventSource="cicd-handover-checklist" className="font-semibold underline">See the release checklist</TrackedLink>
+              </div>
+            </div>
+            <article className="pipeline-record" aria-labelledby="record-title">
+              <p className="section-kicker">Sample handover · Lambda recovery test</p>
+              <h3 id="record-title">Version 8 failed. Version 7 restored.</h3>
+              <dl>
+                <div><dt>Before release</dt><dd>Version 7 served requests. Version 8 passed its first health, write and read checks.</dd></div>
+                <div><dt>What failed</dt><dd>After the switch to version 8, a request through the gateway returned HTTP 500.</dd></div>
+                <div><dt>Recovery</dt><dd>The workflow switched back to version 7 and marked the release as failed.</dd></div>
+                <div><dt>Verification</dt><dd>Four authenticated requests passed in a separate check. The service rejected an unsigned request.</dd></div>
+              </dl>
+              <p>From the <a href="#cicd-setup" className="underline">local test in the video</a>. Investigate the gateway failure before retrying version 8.</p>
+            </article>
+          </div>
+        </section>
+
+        <section id="pipeline-pricing" aria-labelledby="pricing-title" className="scroll-mt-24">
+          <div className="max-w-6xl grid gap-8 md:grid-cols-2">
+            <div>
+              <h2 id="pricing-title" className="text-3xl">When do you need a separate quote?</h2>
+              <p className="mt-5 leading-relaxed">For example, if your tests already run but you also want production deployments, we can quote for production approvals, checks and recovery separately.</p>
+              <TrackedLink to="/contact?focus=cicd" eventSource="cicd-custom-quote" className="mt-5 inline-block font-semibold underline">Ask about a wider rollout</TrackedLink>
+            </div>
+            <div>
+              <h3 className="text-xl">Outside the {pipelineSetup.price} setup</h3>
+              <p className="mt-3 leading-relaxed">{pipelineSetup.exclusions}</p>
+              <p className="mt-4 leading-relaxed">Need a new AWS environment first? <TrackedLink to="/terraform-aws" eventName="Service Click" eventSource="cicd-needs-infrastructure" className="underline">See the Terraform AWS Foundation</TrackedLink>.</p>
+              <p className="mt-4 leading-relaxed">Applicable taxes, AWS and CI usage, and third-party licenses are additional. <TrackedLink to={`/services#${pipelineSetup.focus}`} eventName="Service Click" eventSource="cicd-setup-scope" className="underline">Full scope and pricing terms</TrackedLink>.</p>
+            </div>
           </div>
         </section>
 
         <section id="deliverables" className="scroll-mt-24 px-6 py-20 md:py-24">
           <div className="mx-auto max-w-6xl">
             <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand-teal">From assessment to handover</p>
-            <h2 className="mt-4 text-3xl font-bold tracking-tight md:text-4xl">What your team receives</h2>
-            <p className="mt-5 max-w-3xl leading-relaxed text-brand-teal">We agree the deliverables for your repositories and environments before work starts. Depending on that scope, the engagement includes:</p>
+            <h2 className="mt-4 text-3xl font-bold tracking-tight md:text-4xl">CI/CD consulting for existing pipelines</h2>
+            <p className="mt-5 max-w-3xl leading-relaxed text-brand-teal">If releases stall in a queue or only one engineer knows how to deploy, we can review the whole process. We agree a separate scope and price for this work.</p>
             <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
               {deliverables.map(([title, text]) => (
                 <article key={title} className="rounded-3xl border border-brand-navy/10 p-6"><h3 className="text-xl font-bold">{title}</h3><p className="mt-3 leading-relaxed text-brand-teal">{text}</p></article>

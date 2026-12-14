@@ -1,0 +1,57 @@
+.scaling-replay {
+  container-type:inline-size;
+  margin:1.75rem 0;
+  font-size:16px;
+  line-height:1.5;
+  font-variant-numeric:tabular-nums;
+  color:#30271e;
+}
+.capacity-settings { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); gap:16px; }
+.capacity-settings label { display:grid; min-width:0; gap:6px; font-size:14px; font-weight:600; }
+.capacity-settings select { background:#fff7eb; border:1px solid #9b876e; padding:8px; min-height:44px; width:100%; color:#30271e; border-radius:2px; font-size:16px; font-weight:400; }
+.capacity-methods { display:flex; margin-top:18px; background:#3c352d; }
+.capacity-methods button { flex:1; min-height:46px; padding-inline:3px; color:#fff2dc; font-size:15px; border-top:3px solid transparent; }
+.capacity-methods button[aria-pressed=true] { background:#211e1b; border-color:#ffbd7b; font-weight:600; }
+.capacity-chart { background:#211e1b; color:#fff4e1; padding:20px 24px; font-size:14px; }
+.capacity-key,.capacity-axis,.capacity-reading { display:flex; flex-wrap:wrap; justify-content:space-between; gap:4px 16px; }
+.capacity-key { justify-content:flex-start; }
+.capacity-key span::before { content:""; display:inline-block; vertical-align:middle; width:24px; border-top:3px dashed #ffc887; margin-right:7px; }
+.capacity-key span+span::before { border-top:3px solid #85daca; }
+.capacity-plot { position:relative; margin:26px 4px 12px 26px; height:clamp(145px,32cqi,205px); cursor:crosshair; }
+.capacity-plot svg { display:block; width:100%; height:100%; overflow:visible; }
+.capacity-plot span { position:absolute; width:100%; text-indent:-24px; line-height:0; border-top:1px solid #fff4e123; color:#d4cbbb; font-size:12px; }
+.capacity-cursor { position:absolute; inset-block:-5px; border-left:1px solid ivory; pointer-events:none; }
+.capacity-axis { margin-left:22px; color:#ded3c2; font-size:13px; }
+.capacity-chart input { display:block; width:calc(100% - 18px); margin-left:18px; height:44px; cursor:ew-resize; accent-color:#ffcd95; }
+.capacity-methods button:focus-visible,.capacity-chart input:focus-visible { outline:2px solid white; outline-offset:-4px; }
+.capacity-reading { padding-top:14px; border-top:1px solid #fff4e14a; }
+.capacity-reading b { color:#ffcd95; }
+.scaling-replay .capacity-summary { font-weight:600; margin:18px 0; }
+.article-content .scaling-replay table { table-layout:fixed; width:100%; min-width:0; margin:0; font-size:15px; line-height:1.35; color:#352d25; }
+.article-content .scaling-replay :is(th,td) { padding:12px 4px; color:inherit; vertical-align:middle; text-align:center; border-bottom:1px solid #92785c70; background:transparent; }
+.article-content .scaling-replay th:first-child { text-align:left; width:32%; padding-left:0; font-weight:500; }
+.article-content .scaling-replay td[data-selected=true] { background:#ae63381a; font-weight:600; }
+.scaling-replay .capacity-note { font-size:14px; line-height:1.55; margin:14px 0; }
+.scaling-replay details { border-block:1px solid #92785c70; }
+.scaling-replay summary { font-weight:600; padding-block:14px; cursor:pointer; }
+.scaling-replay details p { margin:0 0 1em; }
+@container (max-width:540px) {
+  .capacity-settings { grid-template-columns:1fr; gap:10px; }
+  .capacity-chart { padding:16px 12px; font-size:13px; }
+  .capacity-methods button { font-size:13px; }
+  .capacity-reading { display:grid; grid-template-columns:auto auto; gap:6px; }
+  .capacity-reading span:nth-child(even) { text-align:right; }
+  .article-content .scaling-replay table { font-size:clamp(12px,3.5cqi,14px); }
+  .article-content .scaling-replay :is(th,td) { padding:9px 1px; }
+  .article-content .scaling-replay th:first-child { width:26%; }
+}
+@container (max-width:350px) {
+  .capacity-key span::before { width:14px; }
+  .article-content .scaling-replay table { display:block; font-size:13px; }
+  .scaling-replay :is(thead,tbody) { display:block; }
+  .scaling-replay tr { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .article-content .scaling-replay th:first-child { width:auto; grid-column:1/-1; border:none; }
+  .scaling-replay thead th:first-child { position:absolute; clip-path:inset(50%); }
+  .article-content .scaling-replay tbody th { text-align:center; font-weight:600; padding-bottom:0; }
+  .scaling-replay .capacity-reading { grid-template-columns:1fr 1fr; gap:4px 8px; }
+}

@@ -1,4 +1,5 @@
 import InsightArticle from "@/components/InsightArticle";
+import ScalingReplay from "@/components/ScalingReplay";
 import SEO from "@/components/SEO";
 import TrackedLink from "@/components/TrackedLink";
 import { articleSchema, breadcrumbSchema } from "@/lib/seo";
@@ -7,7 +8,7 @@ import replicaCalculation from "@/content/examples/keda-schedule/replica_targets
 
 const path = "/blog/scheduled-predictive-kubernetes-autoscaling";
 const title = "Scheduled and predictive Kubernetes autoscaling";
-const description = "Plan Kubernetes autoscaling with a KEDA Cron and CPU example. Check replica targets, peak readiness and what happens after the schedule ends.";
+const description = "Compare scheduled and predictive Kubernetes autoscaling against the same traffic. Simulate an early peak, then try a KEDA Cron and CPU example.";
 const codeClass = "mt-6 overflow-x-auto rounded-2xl bg-brand-navy p-5 text-sm leading-6 text-brand-off-white";
 const inlineCodeClass = "!bg-transparent !p-0 !text-inherit";
 const replicaOutput = `Before the window, quiet: 2 replicas
@@ -16,6 +17,7 @@ During the window, busy: 9 replicas
 After the window, still busy: 9 replicas
 After the window, quiet: 2 replicas`;
 const toc = [
+  { id: "scaling-comparison", label: "Compare a traffic spike" },
   { id: "choose-a-method", label: "Choose the scaling method" },
   { id: "existing-cluster", label: "Check the existing cluster" },
   { id: "schedule-capacity", label: "Prepare for a known peak" },
@@ -29,17 +31,18 @@ const toc = [
 export default function ScheduledPredictiveAutoscaling() {
   return <>
     <SEO title="Scheduled & Predictive Kubernetes Autoscaling | Anrotex" description={description} path={path} type="article" structuredData={[
-      articleSchema({ headline: title, description, path, datePublished: "2026-11-23", dateModified: "2026-12-08", reviewed: false }),
+      articleSchema({ headline: title, description, path, datePublished: "2026-11-23", dateModified: "2026-12-14", reviewed: false }),
       breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Insights", path: "/blog" }, { name: "Scheduled and predictive scaling", path }]),
     ]} />
-    <InsightArticle eyebrow="Preparing for peak traffic" title={title} description="Bring capacity online before a predictable traffic increase. Start with the workload you already run, measure how long it takes to become ready and keep a way to handle unexpected demand."
-      published="23 November 2026" updated="8 December 2026" readTime="12 minute read" reviewed={false} toc={toc}
+    <InsightArticle eyebrow="Preparing for peak traffic" title={title} description="Should you start more pods at a fixed time or predict demand from past traffic? See how each approach handles an early peak, a sudden spike and a quiet morning."
+      introActions={<a href="#scaling-comparison" className="mt-5 inline-flex min-h-11 items-center font-semibold underline underline-offset-4">Compare three ways to scale Kubernetes</a>}
+      published="23 November 2026" updated="14 December 2026" readTime="14 minute read" reviewed={false} toc={toc}
       ctaTitle="Prepare your cluster for its next peak." ctaDescription="Review scaling delays, controller settings and capacity limits with a plan your team can test." ctaHref="/contact?focus=kubernetes" ctaLabel="Discuss Kubernetes scaling">
 
-      <p>For an existing Kubernetes project, use scheduled scaling when you know when demand will rise. Consider predictive scaling when past traffic patterns can support a useful forecast. Keep live demand signals available for traffic that does not follow the plan.</p>
-      <p>Both approaches need to cover two layers: application replicas and the nodes that run them. More replicas will not serve requests while they are waiting for a node, downloading an image or failing a readiness check.</p>
+      <ScalingReplay />
 
       <h2 id="choose-a-method">Choose the method that matches the traffic</h2>
+      <p>A pod can only serve requests once it has a node to run on, has downloaded its image and has passed its readiness check. Measure that whole delay before choosing when to add capacity.</p>
       <div className="overflow-x-auto" role="region" aria-label="Scaling method comparison" tabIndex={0}>
         <table>
           <thead><tr><th scope="col">Method</th><th scope="col">Useful when</th><th scope="col">Main trade-off</th></tr></thead>
@@ -132,7 +135,15 @@ kubectl --context="$TEST_CONTEXT" -n scaling-test get hpa checkout-schedule --wa
       <p>To end this trial, delete only the ScaledObject you created, wait for its generated HPA to be removed, and restore the test Deployment’s original replica count. Leave unrelated controllers and namespaces in place. Apply the same checks to an early peak, a missed metric and a delayed node before using the schedule for customer traffic.</p>
 
       <h2 id="predictive-scaling">Evaluate a forecast before letting it change capacity</h2>
-      <p>Compare forecasts with actual demand across busy periods, quiet periods and known exceptions. Record how often the forecast falls short, how much unused capacity it would create and how early it needs to act. Compare it with a simple schedule; a more complicated system should earn its place.</p>
+      <p>In the <a href="#scaling-comparison">checkout simulation</a>, an eight-minute startup and a 09:00 peak give both the schedule and the forecast enough time. The forecast leaves 24 spare pod minutes across the hour, compared with 88 for the schedule. Move that peak ten minutes earlier and the forecast falls short for nine minutes. The schedule falls short for three.</p>
+      <p>Before using a forecast, run it alongside your current settings without letting it change the replica count. Compare what it predicted with what you needed, including days when traffic arrived early or never rose.</p>
+      <h3>How to compare the three methods on your own cluster</h3>
+      <p>Use a separate test environment and the same application version, node sizes and starting capacity for every run. Base the forecast on earlier days. Keep the day you want to test out of that history.</p>
+      <ol>
+        <li>Repeat the same request pattern with live scaling alone, then with the schedule and finally with the forecast. Keep the live scaling rule in every run.</li>
+        <li>Record when extra pods were requested, when they became ready and when the first slow or failed request appeared. Compare error counts and the response time below which 95% of requests finished.</li>
+        <li>Count spare pods each minute and check the hours billed for the nodes. Removing spare pods only reduces node costs if the cluster can also release capacity.</li>
+      </ol>
       <p>AWS <a href="https://docs.aws.amazon.com/autoscaling/ec2/userguide/predictive-scaling-policy-overview.html">EC2 predictive scaling</a> supports a forecast-only mode. It targets Auto Scaling groups, so it is not a drop-in Kubernetes pod autoscaler. Do not attach an additional node-count controller to a group already managed by Cluster Autoscaler without designing how ownership will work.</p>
       <p>For a Kubernetes forecasting integration, check the supported versions, metric source and behaviour when a prediction is late or missing. Keep a tested baseline, a capacity ceiling and live demand scaling. Decide in advance when poor forecasts should disable prediction and return the workload to its previous settings.</p>
 

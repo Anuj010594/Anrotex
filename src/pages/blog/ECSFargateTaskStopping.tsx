@@ -1,3 +1,4 @@
+import "./troubleshooting.css";
 import InsightArticle from "@/components/InsightArticle";
 import SEO from "@/components/SEO";
 import TrackedLink from "@/components/TrackedLink";
@@ -6,14 +7,14 @@ import startupExample from "@/content/examples/ecs_startup.py?raw";
 
 const path = "/blog/ecs-fargate-task-keeps-stopping";
 const title = "ECS Fargate task keeps stopping? Find the cause and fix it";
-const description = "Find why your ECS Fargate task stops. Read exit codes and logs, reproduce a startup failure, and check the fix before releasing again.";
+const description = "Find why an ECS Fargate task stopped. Look up exit codes 0, 1 and 137, check the failed task’s logs and reproduce a startup error before you redeploy.";
 const toc = [
+  { id: "other-causes", label: "Look up the exit code or error" },
   { id: "first-checks", label: "Start with the stopped task" },
   { id: "read-task-details", label: "Read the failure details" },
   { id: "follow-the-log", label: "Connect the error to the log" },
   { id: "try-the-failure", label: "Reproduce a startup failure" },
   { id: "fix-and-check", label: "Fix the setting and check it" },
-  { id: "other-causes", label: "Check other causes" },
   { id: "verify-recovery", label: "Verify the ECS release" },
   { id: "get-help", label: "Get help with your deployment" },
 ];
@@ -45,20 +46,64 @@ const inlineCodeClass = "!bg-transparent !p-0 !text-inherit";
 
 export default function ECSFargateTaskStopping() {
   return <>
-    <SEO title="ECS Fargate Task Keeps Stopping? Causes & Fixes | Anrotex" description={description} path={path} type="article" structuredData={[
-      articleSchema({ headline: title, description, path, datePublished: "2026-11-25", dateModified: "2026-11-28", reviewed: false }),
+    <SEO title="ECS “Essential container in task exited” explained | Anrotex" description={description} path={path} type="article" structuredData={[
+      articleSchema({ headline: title, description, path, datePublished: "2026-11-25", dateModified: "2026-12-14", reviewed: false }),
       breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Insights", path: "/blog" }, { name: "ECS Fargate troubleshooting", path }]),
     ]} />
     <InsightArticle eyebrow="ECS Fargate troubleshooting" title={title}
-      description="Your container runs on your laptop. On AWS, it starts, stops and gets replaced. Follow the stopped-task details to the application error, then check that your fix holds."
-      published="25 November 2026" updated="28 November 2026" readTime="9 minute read" reviewed={false} toc={toc}
+      description="When ECS says “Essential container in task exited”, first check which container stopped and when. Match its exit code to the log from that same task."
+      introActions={<nav aria-label="ECS troubleshooting shortcuts" className="error-links">
+        <a href="#other-causes">Look up an exit code or error</a>
+        <a href="#read-task-details">Find the stopped task</a>
+        <a href="#try-the-failure">Reproduce a startup failure</a>
+      </nav>}
+      published="25 November 2026" updated="14 December 2026" readTime="10 minute read" reviewed={false} toc={toc}
       ctaTitle="Get your deployment working reliably." ctaDescription="Tell us which ECS service is failing and what changed. We can help investigate the cause and agree the work needed."
       ctaHref="/contact?focus=devops" ctaLabel="Discuss an ECS problem">
 
-      <div className="rounded-3xl border border-brand-navy/15 bg-brand-mint/40 p-6 md:p-8">
-        <p className="!mt-0"><strong>“Essential container in task exited” tells you what stopped. The exit code and application log help explain why.</strong></p>
-        <p>Start with the failed task, its named container and the log from the same attempt. A replacement task has a different ID and may already be hiding the failure you need to inspect.</p>
-      </div>
+      <h2 id="other-causes">What does the ECS exit code mean?</h2>
+      <p>Open the stopped task before looking at its replacement. If several containers stopped, check the first failure and the service events at that time. Other containers may have stopped as a result.</p>
+      <table className="ecs-diagnosis">
+        <caption className="sr-only">ECS Fargate symptoms, common causes, checks and fixes</caption>
+        <thead><tr><th scope="col">What you see</th><th scope="col">What to check</th><th scope="col">How to fix it</th></tr></thead>
+        <tbody>
+          <tr>
+            <th scope="row">Exit code 0</th>
+            <td>The command finished successfully. Did a setup script end before it started the web server?</td>
+            <td>For a service, start the server in the foreground. A one-off task may have finished as intended.</td>
+          </tr>
+          <tr>
+            <th scope="row">Exit code 1</th>
+            <td>Read the <a href="#follow-the-log">first application error</a>. A setting may be missing or a dependency unavailable.</td>
+            <td>Correct the setting or restore the dependency. <a href="#fix-and-check">Repeat the startup check</a> in staging.</td>
+          </tr>
+          <tr>
+            <th scope="row">Exit code 137</th>
+            <td>Check for a memory limit breach or a forced stop during shutdown. Compare the timestamps with service events.</td>
+            <td>For a memory issue, test a smaller workload or more memory. For a timeout, check how long the process takes to exit.</td>
+          </tr>
+          <tr>
+            <th scope="row">CannotPull<wbr />Container<wbr />Error</th>
+            <td>Check the image name, tag or digest. Can the task reach the registry and read the image?</td>
+            <td>Correct the image reference or restore the required registry access. Verify the new task pulls the intended image.</td>
+          </tr>
+          <tr>
+            <th scope="row">Resource<wbr />Initialization<wbr />Error</th>
+            <td>Read the full reason. Which secret, log group or network connection failed before startup?</td>
+            <td>Correct that resource reference, network route or execution role permission. Check that the application now starts.</td>
+          </tr>
+          <tr>
+            <th scope="row">Failed health checks</th>
+            <td>Compare the port, path and expected response with the server. Check when it starts listening.</td>
+            <td>Align the check with the running service. Verify both the container and load balancer checks where configured.</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>If the container never started, ECS may only report a <a href="https://docs.aws.amazon.com/AmazonECS/latest/developerguide/stopped-task-error-codes.html">stopped task error</a>. Use the exact message to choose the next check.</p>
+      <p><strong>Code 137 alone does not prove a memory shortage.</strong> Match it to the <a href="https://docs.aws.amazon.com/AmazonECS/latest/developerguide/out-of-memory.html">out-of-memory reason</a>, available memory measurements and shutdown events before changing capacity. A process can also be forcibly stopped when it does not finish within the configured <a href="https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_definition_parameters.html#container_definition_timeout">stop timeout</a>.</p>
+      <p>For failed health checks, test the exact configured check. A <a href="https://docs.aws.amazon.com/AmazonECS/latest/developerguide/healthcheck.html">container health check</a> runs inside the container, while a load balancer checks the application over the network. They can fail for different reasons.</p>
+
+      <p>If image pulls, logs or secrets fail after a network change, trace the routes in our <TrackedLink to="/blog/ecs-fargate-nat-gateway-vpc-endpoints" eventName="Article Click" eventSource="ecs-troubleshooting-network">Fargate NAT gateway and private endpoint guide</TrackedLink>.</p>
 
       <h2 id="first-checks">Start with the task that stopped</h2>
       <p>A task is the group of containers ECS runs together. If a container marked as essential stops, ECS stops the other containers in that task too. A service then tries to maintain its requested number of tasks, which can create a repeating start-and-stop pattern. AWS explains the <a href="https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_definition_parameters.html#container_definition_environment">essential container setting</a> in its task definition reference.</p>
@@ -68,7 +113,7 @@ export default function ECSFargateTaskStopping() {
       <h2 id="read-task-details">Read the failure details without changing the service</h2>
       <p>With the AWS CLI installed, use an authorised profile that can read the relevant ECS details. Replace the profile, region, cluster and service below. Check that the account ID returned by the first command is the account you intended to inspect.</p>
       <pre className={codeClass} aria-label="List stopped ECS service tasks" tabIndex={0}><code className={inlineCodeClass}>{listTasks}</code></pre>
-      <p>Choose the ARN—the task’s full identifier—from the failed attempt you are investigating. The list is not a promise that the first result is the newest failure. Paste the chosen ARN below.</p>
+      <p>Copy the ARN (the task’s full identifier) from the failed attempt you want to investigate. Check the time because the first result may be an older task.</p>
       <pre className={codeClass} aria-label="Read an ECS task stopped reason and container exit codes" tabIndex={0}><code className={inlineCodeClass}>{describeTask}</code></pre>
       <p>These commands read account and task information. If <code>tasks</code> is empty, check <code>failures</code>, the account, region, cluster and task ARN. The task record may also have expired. The <a href="https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_DescribeTasks.html">DescribeTasks response</a> includes both task results and lookup failures.</p>
       <ul>
@@ -126,25 +171,6 @@ hello`}</code></pre>
 ]`}</code></pre>
       <p>Keep the other container settings and existing environment entries. Register a new task definition revision and test it in staging before changing production. An existing running container does not pick up a newly registered revision automatically. Use your approved secret store for passwords and tokens, and keep their values out of logs and screenshots.</p>
       <p>For a web application on ECS, also check that its server listens on the configured container port and an interface reachable by the load balancer, usually <code>0.0.0.0</code>. The local exercise above intentionally binds to your computer’s loopback address.</p>
-
-      <h2 id="other-causes">When the evidence points to another cause</h2>
-      <p>The same short error message can accompany different failures. Use the exit code together with the stopped reason, logs and service events.</p>
-      <div className="overflow-x-auto" role="region" aria-label="ECS stopped task diagnosis table" tabIndex={0}>
-        <table>
-          <thead><tr><th scope="col">What you see</th><th scope="col">What to investigate</th><th scope="col">What would support the fix</th></tr></thead>
-          <tbody>
-            <tr><td>Exit code 0</td><td>The command completed successfully. A setup script may have finished without starting the long-running web process. Completion can be normal for a one-off job.</td><td>The intended service process remains running and answers requests.</td></tr>
-            <tr><td>Exit code 1</td><td>An application error. Read the first useful error around startup: missing configuration, a failed dependency or an invalid command.</td><td>The identified error is resolved and the same startup path succeeds.</td></tr>
-            <tr><td>Exit code 137</td><td>The process was killed. Look for an out-of-memory reason and memory metrics, or a forced stop after the shutdown timeout.</td><td>Evidence identifies why it was killed; the application passes a representative test after the change.</td></tr>
-            <tr><td>CannotPullContainerError or ResourceInitializationError</td><td>Image retrieval or startup preparation. Follow the specific reason for registry access, networking, secrets or logging setup.</td><td>The task reaches application startup and produces the expected logs.</td></tr>
-            <tr><td>Service events report failed health checks</td><td>Check the load balancer path, port, response, network access and startup timing. A container can be running while the service is unreachable.</td><td>Both the application check and the load balancer target check pass.</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p><strong>Code 137 alone does not prove a memory shortage.</strong> Match it to the <a href="https://docs.aws.amazon.com/AmazonECS/latest/developerguide/out-of-memory.html">out-of-memory reason</a>, available memory measurements and shutdown events before changing capacity. A process can also be forcibly stopped when it does not finish within the configured <a href="https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_definition_parameters.html#container_definition_timeout">stop timeout</a>.</p>
-      <p>For failed health checks, test the exact configured check. A <a href="https://docs.aws.amazon.com/AmazonECS/latest/developerguide/healthcheck.html">container health check</a> runs inside the container, while a load balancer checks the application over the network. They can fail for different reasons.</p>
-
-      <p>If image pulls, logs or secrets fail after a network change, trace the routes in our <TrackedLink to="/blog/ecs-fargate-nat-gateway-vpc-endpoints" eventName="Article Click" eventSource="ecs-troubleshooting-network">Fargate NAT gateway and private endpoint guide</TrackedLink>.</p>
 
       <h2 id="verify-recovery">Check that the ECS release stays healthy</h2>
       <p>Once the cause is understood, review the proposed change and deploy it to the agreed test environment. Keep the last compatible working revision available while validating the new one.</p>

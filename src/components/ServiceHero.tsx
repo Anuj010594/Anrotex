@@ -21,10 +21,10 @@ const pages = {
   cicd: {
     alt: "A release moves through a testing gate to deployment, with a separate return path underneath.",
     label: "CI/CD automation", image: "cicd", number: "02",
-    title: "A release should not take your whole afternoon.",
-    description: "Build a clear route from commit to deployment, with checks before release and a recovery plan when something fails.",
+    title: "CI/CD pipelines for AWS.",
+    description: "We set up a pipeline that builds your app, runs your tests and deploys to AWS staging. Your team learns how to restore the last working version.",
     action: "Discuss your pipeline", focus: "cicd", scope: "cicd-setup", scopeLabel: "See the US$1,500 setup",
-    note: "GitHub Actions, GitLab CI/CD and Jenkins. Your tools, improved.",
+    note: "We work with GitHub Actions, GitLab CI/CD and existing Jenkins installations.",
     stages: [
       ["Build & test", "Automate the agreed checks and produce a versioned artifact your team can identify."],
       ["Promote & deploy", "Move the same artifact through the agreed environments, with clear access and approval steps."],
