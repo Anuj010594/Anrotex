@@ -1,6 +1,7 @@
 export const STARTING_PROJECTS = [
   {
     name: "AWS Infrastructure Review",
+    shortScope: "One existing workload in one AWS account.",
     focus: "aws-review",
     price: "US$500",
     days: 5,
@@ -27,6 +28,7 @@ export const STARTING_PROJECTS = [
   },
   {
     name: "CI/CD Pipeline Setup",
+    shortScope: "Deploy one app from one repository to existing AWS staging.",
     focus: "cicd-setup",
     price: "US$1,500",
     days: 10,
@@ -40,8 +42,8 @@ export const STARTING_PROJECTS = [
     },
     scope: "One application, one repository and one CI platform, deploying to one existing AWS staging target.",
     deliverables: [
-      "Build, existing-test and staging deployment workflow with agreed permissions",
-      "Deployment health checks, notifications and a compatible-artifact rollback test",
+      "A pipeline that builds your app, runs your existing tests and deploys to staging with the permissions you approve",
+      "Health checks, notifications and a test that restores a previous compatible release",
       "Operating instructions and a 60-minute handover",
     ],
     inputs: "A working application build, existing tests, deployment requirements, an existing AWS staging environment, and usable runners for GitHub Actions, GitLab CI/CD or an existing Jenkins installation.",
@@ -53,6 +55,7 @@ export const STARTING_PROJECTS = [
   },
   {
     name: "Terraform AWS Foundation",
+    shortScope: "New ECS Fargate infrastructure for one stateless HTTP app.",
     focus: "terraform-foundation",
     price: "US$3,000",
     days: 15,

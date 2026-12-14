@@ -13,6 +13,19 @@
 .service-scope-link { display:inline-flex; gap:12px; align-items:center; font-size:14px; padding-block:12px; border-bottom:1px solid #8c755a; }
 .service-scope-link:hover { color:#78472e; }
 .service-opening-note { max-width:44ch; margin-top:20px; font-size:12px; line-height:20px; color:#655d51; }
+.services-page .service-opening-copy { padding-block:32px 44px; }
+.services-page .service-eyebrow { margin-bottom:16px; }
+.services-page .service-opening h1 { max-width:18ch; font-size:clamp(42px,4.45vw,68px); letter-spacing:-.055em; }
+.services-page .service-introduction { margin-top:16px; max-width:none; font-size:16px; line-height:1.5; }
+.project-comparison { margin-top:22px; border-top:1px solid #a38b6e99; }
+.project-comparison a { display:grid; grid-template-columns:minmax(0,1fr) auto 16px; column-gap:16px; align-items:center; padding:14px 0; border-bottom:1px solid #a38b6e99; color:#514b42; font-size:14px; line-height:1.4; }
+.project-comparison strong { display:block; margin-bottom:3px; color:#211d18; font-size:17px; font-weight:600; letter-spacing:-.025em; }
+.project-comparison a span:nth-child(2) { text-align:right; font-variant-numeric:tabular-nums; }
+.project-comparison svg,.project-comparison a:is(:hover,:focus-visible) strong { color:#804327; }
+.project-comparison a:is(:hover,:focus-visible) span:first-child strong { text-decoration:underline; text-underline-offset:3px; }
+.project-timing { margin-top:14px; font-size:13px; line-height:1.5; color:#514b42; }
+.project-timing a { color:#34281e; text-decoration:underline; text-underline-offset:3px; }
+.services-page .service-opening-actions { margin-top:20px; flex-direction:row; align-items:center; gap:12px 22px; }
 .service-object { position:absolute; z-index:0; width:65%; right:-9%; top:50%; transform:translateY(-50%); pointer-events:none; }
 .service-object img { width:100%; height:auto; mix-blend-mode:multiply; mask-image:linear-gradient(to right,transparent,#000 9%,#000 94%,transparent),linear-gradient(to bottom,transparent,#000 14%,#000 86%,transparent); mask-composite:intersect; }
 .service-object-caption { display:block; text-align:center; margin-top:-12px; font-family:ui-monospace,monospace; font-size:10px; line-height:18px; letter-spacing:.06em; color:#74634e; }
@@ -99,7 +112,13 @@ button.service-diagram-label:focus-visible { outline:2px solid #805033; outline-
 .service-studio-page .project-showcase .release-map { background:#e9d9bf66; border-color:#a38b6e; }
 .service-studio-page .service-offer-image { width:100%; height:auto; aspect-ratio:3/2; object-fit:contain; margin-top:24px; mix-blend-mode:multiply; mask-image:linear-gradient(to right,transparent,#000 10%,#000 90%,transparent),linear-gradient(to bottom,transparent,#000 14%,#000 85%,transparent); mask-composite:intersect; }
 @media (min-width:1500px) { .service-opening { min-height:640px; } }
+@media (min-width:768px) {
+  .services-page .service-opening-copy { width:45%; }
+  .services-page .service-opening h1 { font-size:clamp(38px,4.1vw,66px); }
+}
 @media (max-width:1050px) and (min-width:768px) {
+  .project-comparison a { column-gap:10px; font-size:13px; }
+  .project-comparison strong { font-size:15px; }
   .service-opening { min-height:570px; }
   .service-opening-copy { width:52%; }
   .service-opening h1 { font-size:58px; }
@@ -113,6 +132,15 @@ button.service-diagram-label:focus-visible { outline:2px solid #805033; outline-
   .service-studio-page .service-offer { gap:40px; }
 }
 @media (max-width:767px) {
+  .services-page .service-opening-copy { padding:22px 0 0; }
+  .services-page .service-eyebrow { margin-bottom:10px; }
+  .services-page .service-opening h1 { font-size:clamp(34px,8.8vw,48px); line-height:1.05; }
+  .services-page .service-introduction { margin-top:12px; font-size:15px; }
+  .project-comparison { margin-top:16px; }
+  .project-comparison a { column-gap:10px; font-size:12px; padding:12px 0; }
+  .project-comparison strong { font-size:15px; }
+  .services-page .service-opening-actions { gap:8px 16px; }
+  .services-page .service-scope-link { font-size:13px; gap:6px; }
   .service-studio-inner { width:calc(100% - 40px); }
   .service-studio-hero { padding-top:108px; }
   .service-breadcrumb { font-size:11px; gap:8px; }
@@ -148,5 +176,12 @@ button.service-diagram-label:focus-visible { outline:2px solid #805033; outline-
   .service-studio-page > section:last-child:not(.contact-section) { padding-block:64px; }
   .service-studio-page > section:last-child:not(.contact-section) h2 { font-size:38px; }
   .service-studio-page .service-offer-image { max-width:420px; margin-top:16px; }
+}
+@media (max-width:359px) {
+  .services-page .service-opening h1 { font-size:30px; }
+  .project-comparison a { grid-template-columns:minmax(0,1fr) auto; }
+  .project-comparison svg { display:none; }
+  .project-comparison strong { font-size:14px; }
+  .project-comparison a span:first-child strong { text-decoration:underline; text-underline-offset:3px; }
 }
 @media (prefers-reduced-motion:reduce) { .service-stage-description p { animation:none; } .service-stage-options button { transition:none; } }

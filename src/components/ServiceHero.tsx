@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { type ReactNode, useState } from "react";
 import { Helmet } from "react-helmet";
 import { Link } from "react-router-dom";
 import { ArrowDownIcon, ArrowUpRightIcon } from "@phosphor-icons/react";
@@ -85,14 +85,14 @@ const pages = {
   },
   services: {
     label: "Cloud & DevOps engineering", image: "agency", number: "00",
-    title: "Good products need solid foundations.",
-    description: "AWS, deployment pipelines and infrastructure your team can maintain. Start with one piece of work and speak directly with the engineer doing it.",
+    title: "Compare AWS, CI/CD and Terraform services",
+    description: "Fixed prices for small product teams and agencies.",
     action: "Help me choose", focus: "devops", scope: "starting-projects", scopeLabel: "Compare scope & pricing",
-    note: "For small product teams and development agencies.",
+    note: "",
     stages: [
-      ["Review your AWS workload", "Find cost, access and reliability issues. A defined review of one workload costs US$500."],
-      ["Set up a release pipeline", "Build, test and deploy one application to existing AWS staging. Fixed scope: US$1,500."],
-      ["Build an AWS foundation", "Terraform for one ECS Fargate application, with staging and production configuration. Fixed scope: US$3,000."],
+      ["Review your AWS workload", "See which resources drive your bill, what you could change and how to check that the change is safe."],
+      ["Set up a release pipeline", "Build and test each release, deploy to AWS staging and check that you can restore the previous version."],
+      ["Build an AWS foundation", "Use Terraform to set up staging and production for your app. Your team gets the code and instructions to run it."],
     ],
   },
   preview: {
@@ -146,7 +146,7 @@ const diagrams = {
   },
 } satisfies Record<string, { caption: string; points: [string, number, number, number, number][] }>;
 
-export default function ServiceHero({ service }: { service: keyof typeof pages }) {
+export default function ServiceHero({ service, children }: { service: keyof typeof pages; children?: ReactNode }) {
   const page = pages[service];
   const [stage, setStage] = useState(0);
   const stageId = `service-${service}-stage`;
@@ -173,11 +173,12 @@ export default function ServiceHero({ service }: { service: keyof typeof pages }
               <p className="service-eyebrow">{page.label}</p>
               <h1>{page.title}</h1>
               <p className="service-introduction">{page.description}</p>
+              {children}
               <div className="service-opening-actions">
                 <TrackedLink to={`/contact?focus=${page.focus}`} eventSource={enquirySource} className="studio-button">{page.action}<span><ArrowUpRightIcon size={20} aria-hidden="true" /></span></TrackedLink>
                 <a href={`#${page.scope}`} className="service-scope-link">{page.scopeLabel}<ArrowDownIcon size={17} aria-hidden="true" /></a>
               </div>
-              <p className="service-opening-note">{page.note}</p>
+              {page.note && <p className="service-opening-note">{page.note}</p>}
             </div>
             <figure className="service-object">
               <div className="service-diagram">

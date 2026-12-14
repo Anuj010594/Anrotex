@@ -289,6 +289,13 @@ main:focus { outline:none; }
 .insight-hero h1 { font-size:72px; line-height:1.04; font-weight:400; letter-spacing:-.055em; max-width:1100px; }
 .insight-hero h1+p { font-size:18px; line-height:28px; max-width:65ch; }
 .insight-hero .text-sm { font-size:14px; line-height:22px; font-weight:400; }
+.insight-hero[data-has-actions] h1 { margin-top:36px; }
+@media (max-width:480px) {
+  .insight-hero[data-has-actions] { padding-top:100px; }
+  .insight-hero[data-has-actions] h1 { font-size:clamp(30px,9vw,38px); margin-top:24px; }
+  .insight-hero[data-has-actions] h1+p { margin-top:18px; }
+  .insight-hero[data-has-actions] .studio-button { font-size:13px; gap:12px; padding-left:14px; }
+}
 .insight-body { padding-top:64px; }
 .article-content { font-size:18px; line-height:30px; color:#454545; }
 .article-content h2 { font-size:36px; line-height:40px; font-weight:500; letter-spacing:-.035em; }

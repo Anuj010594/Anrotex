@@ -7,6 +7,8 @@ import worker from "../worker/index.js";
 
 const sitemap = await readFile("dist/sitemap.xml", "utf8");
 const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => new URL(match[1]));
+const sitemapDates = new Map([...sitemap.matchAll(/<loc>([^<]+)<\/loc>\s*<lastmod>([^<]+)<\/lastmod>/g)]
+  .map(([, href, date]) => [href, date]));
 assert(urls.length > 0, "The sitemap must contain public pages");
 const titles = new Set();
 const descriptions = new Set();
@@ -130,6 +132,13 @@ for (const url of urls) {
     schemaTypes.add(schema["@type"]);
     if (schema["@id"] === `${url.href}#webpage`) assert.equal(schema.url, url.href, `Wrong structured page URL: ${url.pathname}`);
     if (schema["@type"] === "BlogPosting") {
+      if (["/blog/reduce-aws-costs", "/blog/fixed-price-aws-cost-audit"].includes(url.pathname)) {
+        const modified = sitemapDates.get(url.href);
+        assert(modified, "Missing AWS article modification date");
+        assert.equal(schema.dateModified, modified, "Article and sitemap modification dates must agree");
+        const visibleDate = new Date(modified).toLocaleDateString("en-GB", { dateStyle: "long", timeZone: "UTC" });
+        assert(html.replaceAll("<!-- -->", "").includes("Updated " + visibleDate), "Display the same article date as the sitemap");
+      }
       assert.equal(schema.image, image, `Mismatched article image: ${url.pathname}`);
       const reviewer = schema.mainEntityOfPage.reviewedBy;
       assert.equal(schema.mainEntityOfPage["@type"], "WebPage", `Reviewer must describe the page: ${url.pathname}`);
@@ -237,12 +246,16 @@ assert.deepEqual(JSON.parse(await readFile("dist/release.json", "utf8")), {
   branch: process.env.VERCEL_GIT_COMMIT_REF ?? "",
 }, "Production release identity must match the build");
 assert(services.includes('id="starting-projects"'), "Missing starting-projects destination");
+const comparison = services.match(/<nav class="project-comparison"[^>]*>(.*?)<\/nav>/s)?.[1];
+assert(comparison && services.indexOf(comparison) < services.indexOf('<figure'), "Show the project comparison before the illustration");
 for (const [focus, projectType, price] of [
   ["aws-review", "AWS Infrastructure Review", "US$500"],
   ["cicd-setup", "CI/CD Pipeline Setup", "US$1,500"],
   ["terraform-foundation", "Terraform AWS Foundation", "US$3,000"],
 ]) {
   assert(services.includes(`id="${focus}"`) && services.includes(price), `Missing public offer: ${projectType}`);
+  const offer = comparison.split(`href="#${focus}"`)[1]?.split("</a>")[0];
+  assert(offer?.includes(projectType) && offer.includes(price) && offer.includes("business days"), `Missing comparison link, price or timing: ${projectType}`);
   assert(services.includes(`href="/contact?focus=${focus}"`), `Missing project enquiry: ${projectType}`);
   assert.match((await render(`/contact?focus=${focus}`)).html, new RegExp(`<option[^>]*selected=""[^>]*>${projectType}</option>`));
 }
@@ -251,11 +264,21 @@ const awsGuide = await readFile("dist/blog/reduce-aws-costs/index.html", "utf8")
 assert(awsGuide.includes('href="/services#aws-review"'), "Missing worksheet-to-review route");
 assert(awsGuide.includes('href="/downloads/aws-cost-review-worksheet.xlsx"'), "Keep the free worksheet available");
 assert.doesNotMatch(awsGuide, /illustrative|not a client result|publication boundaries|internal use/i);
-const awsArticle = [...awsGuide.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>(.*?)<\/script>/gs)]
-  .map(([, json]) => JSON.parse(json)).find((schema) => schema["@type"] === "BlogPosting");
-const awsSitemapDate = sitemap.match(/<loc>https:\/\/www\.anrotex\.com\/blog\/reduce-aws-costs<\/loc>\s*<lastmod>([^<]+)<\/lastmod>/)?.[1];
-assert(awsSitemapDate, "The AWS guide must have a sitemap update date");
-assert.equal(awsArticle?.dateModified, awsSitemapDate, "The AWS article and sitemap must agree on the update date");
+const guideIntro = awsGuide.match(/<header\b[^>]*>(.*?)<\/header>/s)?.[1];
+assert(guideIntro?.includes('href="/downloads-policy"'), "Show download terms in the guide opening");
+const beforeReview = guideIntro.split('href="/aws-cost-optimization"')[0];
+for (const [file, source] of [
+  ["aws-cost-review-worksheet.xlsx", "aws-guide-worksheet"],
+  ["aws-ec2-cost-review-example.xlsx", "aws-guide-worksheet-example"],
+]) {
+  const link = [...beforeReview.matchAll(/<a\b[^>]*>/g)].find(([tag]) => tag.includes(`href="/downloads/${file}"`))?.[0];
+  assert(link?.includes("download=") && link.includes(`data-contact-source="${source}"`), `Missing tracked workbook in guide opening: ${file}`);
+}
+const buyingGuide = await readFile("dist/blog/fixed-price-aws-cost-audit/index.html", "utf8");
+const buyerIntro = buyingGuide.match(/<header\b[^>]*>(.*?)<\/header>/s)?.[1]?.split('href="/contact?focus=aws-review"')[0];
+for (const detail of ["US$500", "20 agreed resources", "5 business days", 'href="/aws-review-preview"']) {
+  assert(buyerIntro?.includes(detail), `Missing detail before the AWS enquiry: ${detail}`);
+}
 const blog = await readFile("dist/blog/index.html", "utf8");
 const clusterService = await readFile("dist/kubernetes-scaling/index.html", "utf8");
 for (const [slug, focus, serviceHtml] of [

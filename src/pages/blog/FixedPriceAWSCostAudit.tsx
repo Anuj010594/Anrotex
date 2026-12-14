@@ -6,8 +6,8 @@ import { STARTING_PROJECTS } from "@/lib/starting-projects";
 
 const path = "/blog/fixed-price-aws-cost-audit";
 const title = "Fixed-price AWS cost audits: what to check before you buy";
-const description = "Compare AWS cost audit scope, fees, access and deliverables. See when Anrotex’s US$500 infrastructure review fits your workload.";
 const review = STARTING_PROJECTS[0];
+const description = `See what Anrotex’s ${review.price} AWS review covers for one workload and up to 20 resources. Preview a finding and compare scope, access and fees before you book.`;
 const toc = [
   { id: "fixed-price-review", label: "Who offers a fixed-price review?" },
   { id: "compare-scope", label: "Compare the scope" },
@@ -20,22 +20,26 @@ const toc = [
 export default function FixedPriceAWSCostAudit() {
   return <>
     <SEO title="Fixed-Price AWS Cost Audit: Scope & Pricing | Anrotex" description={description} path={path} type="article" structuredData={[
-      articleSchema({ headline: title, description, path, datePublished: "2026-11-23", dateModified: "2026-11-23", reviewed: false }),
+      articleSchema({ headline: title, description, path, datePublished: "2026-11-23", dateModified: "2026-12-14", reviewed: false }),
       breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Insights", path: "/blog" }, { name: "Fixed-price AWS cost audits", path }]),
     ]} />
-    <InsightArticle eyebrow="Choosing an AWS review" title={title} description="A fixed fee is useful when you know exactly what it buys. Compare the workload covered, the evidence used and the decisions your team can make afterwards."
-      published="23 November 2026" updated="23 November 2026" readTime="6 minute read" reviewed={false} toc={toc}
+    <InsightArticle eyebrow="Choosing an AWS review" title={title}
+      description={`For ${review.price}, we review one AWS workload in one account and one primary region, covering up to 20 agreed resources. We deliver findings in ${review.days} business days after we agree on the scope and receive the access and information we need. Implementation costs extra.`}
+      introActions={
+        <TrackedLink to={review.evidence.path} eventName="Service Click" eventSource="fixed-price-audit-preview" className="mt-5 inline-flex min-h-11 items-center font-semibold text-brand-navy underline underline-offset-4">
+          See a sample finding and action plan
+        </TrackedLink>
+      }
+      published="23 November 2026" updated="14 December 2026" readTime="6 minute read" reviewed={false} toc={toc}
       ctaTitle="Start with one AWS workload." ctaDescription="Discuss a US$500 review of the cost, access and reliability questions affecting your workload." ctaHref="/contact?focus=aws-review" ctaLabel="Discuss an AWS review">
 
       <h2 id="fixed-price-review">Who offers a fixed-price cloud cost audit for AWS?</h2>
-      <p>Anrotex offers the <strong>{review.name} for {review.price}</strong>. You receive cost, access and reliability findings in {review.days} business days after scope, access and inputs are agreed.</p>
-      <p>{review.scope}</p>
-      <p>This is a focused review of one workload. If you need an account-wide cost audit, several workloads or multiple accounts, <TrackedLink to="/aws-cost-optimization" eventName="Service Click" eventSource="fixed-price-audit-broader-scope">discuss a broader AWS cost audit</TrackedLink> so we can agree a separate scope and price.</p>
+      <p>Anrotex offers the <strong>{review.name} for {review.price}</strong>. We check what drives your costs, who has access and how your workload could recover from a failure. You get a list of recommended changes and a walkthrough with an engineer.</p>
+      <p>For a full account, several workloads or multiple accounts, <TrackedLink to="/aws-cost-optimization" eventName="Service Click" eventSource="fixed-price-audit-broader-scope">discuss a broader AWS cost audit</TrackedLink>. We’ll agree on the scope and price with you before we start.</p>
       <div className="rounded-3xl border border-brand-navy/15 bg-brand-mint/40 p-6 md:p-8">
         <h3 className="!mt-0 !pt-0">What the {review.price} review includes</h3>
         <ul>{review.deliverables.map(item => <li key={item}>{item}</li>)}</ul>
         <p>Prices are in US dollars. Applicable taxes and cloud usage are additional. We agree the scope in writing before work starts.</p>
-        <TrackedLink to="/aws-review-preview" eventName="Service Click" eventSource="fixed-price-audit-preview" className="font-bold text-brand-navy underline underline-offset-4">Preview the findings and action plan</TrackedLink>
       </div>
 
       <h2 id="compare-scope">Compare the scope before comparing the fee</h2>

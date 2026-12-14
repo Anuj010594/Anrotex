@@ -1,4 +1,5 @@
 import { ArrowRightIcon as ArrowRight, DownloadSimpleIcon as Download } from "@phosphor-icons/react";
+import { Link } from "react-router-dom";
 import InsightArticle from "@/components/InsightArticle";
 import SEO from "@/components/SEO";
 import TrackedLink from "@/components/TrackedLink";
@@ -8,6 +9,34 @@ import { STARTING_PROJECTS } from "@/lib/starting-projects";
 
 const sharingImage = `${SITE_URL}/images/og/aws-cost-guide.png`;
 const [awsReview] = STARTING_PROJECTS;
+const description = "Compare two EC2 sizes in a free AWS cost worksheet. See how three instances could cost US$186.15 less per month and what to test before resizing.";
+
+function WorksheetDownloads() {
+  return (
+    <div className="mt-6 flex flex-wrap items-center gap-x-7 gap-y-2">
+      <TrackedLink
+        to="/downloads/aws-cost-review-worksheet.xlsx"
+        reloadDocument
+        download="anrotex-aws-cost-review-worksheet.xlsx"
+        eventSource="aws-guide-worksheet"
+        className="studio-button"
+      >
+        Download free worksheet (.xlsx)
+        <span><Download size={19} aria-hidden="true" /></span>
+      </TrackedLink>
+      <TrackedLink
+        to="/downloads/aws-ec2-cost-review-example.xlsx"
+        reloadDocument
+        download="anrotex-ec2-cost-review-example.xlsx"
+        eventSource="aws-guide-worksheet-example"
+        className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-brand-navy underline underline-offset-4"
+      >
+        Download the filled EC2 example (.xlsx)
+        <Download className="shrink-0" size={17} aria-hidden="true" />
+      </TrackedLink>
+    </div>
+  );
+}
 
 const toc = [
   { id: "why-bill-increased", label: "Find why your AWS bill increased" },
@@ -38,7 +67,7 @@ export default function AwsCostReductionBlog() {
     <>
       <SEO
         title="Reduce AWS Costs: Checklist & Free Worksheet | Anrotex"
-        description="Find why your AWS bill increased, check EC2, storage and network costs, and plan safer savings with a practical checklist and free cost-review worksheet."
+        description={description}
         path="/blog/reduce-aws-costs"
         type="article"
         image={sharingImage}
@@ -49,11 +78,10 @@ export default function AwsCostReductionBlog() {
           articleSchema({
             image: sharingImage,
             headline: "How to reduce AWS costs: a practical checklist",
-            description:
-              "Trace an AWS bill increase, choose which costs to investigate, and plan changes with an EC2 example and a free cost-review worksheet.",
+            description,
             path: "/blog/reduce-aws-costs",
             datePublished: "2026-06-16",
-            dateModified: "2026-12-03",
+            dateModified: "2026-12-14",
           }),
           breadcrumbSchema([
             { name: "Home", path: "/" },
@@ -66,29 +94,43 @@ export default function AwsCostReductionBlog() {
       <InsightArticle
         eyebrow="AWS cost optimization"
         title="How to reduce AWS costs: a practical checklist"
-        description="Find which charges are driving your AWS bill, choose the changes worth testing, and measure the result. Start with unused resources, then review capacity, storage, network costs and commitments."
+        description="In this example, resizing three EC2 instances cuts the monthly compute estimate from US$372.30 to US$186.15. Use the free worksheet to compare costs and plan a peak traffic test."
+        introActions={
+          <>
+            <WorksheetDownloads />
+            <p className="mt-3 text-sm text-brand-teal">
+              No email required.{" "}
+              <Link to="/downloads-policy" className="underline underline-offset-4">Download terms and safe use</Link>
+            </p>
+          </>
+        }
         published="16 June 2026"
-        updated="3 December 2026"
+        updated="14 December 2026"
         readTime="16 minute read"
         toc={toc}
-        ctaTitle="Find the waste in your AWS estate."
-        ctaDescription="Get a focused review of the highest-value cost opportunities, their operational risk, and the order in which to address them."
+        ctaTitle="Want help with your AWS bill?"
+        ctaDescription="We can help you trace the charges, estimate what a change could save and decide what to test first."
         ctaHref="/aws-cost-optimization"
         ctaLabel="Explore the AWS cost review"
       >
         <div className="rounded-xl border border-brand-navy/10 bg-brand-stone/55 p-6 md:p-8">
           <p className="!mt-0 text-xl font-semibold leading-relaxed text-brand-navy">
-            Start with the charge that grew. Find the workload behind it, check
-            what it needs to run reliably, then test one change at a time.
-            A smaller instance can help, but storage, network charges and
-            existing commitments may still keep the bill high.
+            What would a smaller EC2 instance save you?
+          </p>
+          <p>
+            At Linux On-Demand rates in US East (Ohio) on 3 December 2026, running
+            three instances for 730 hours each costs US$372.30 at US$0.17 per hour
+            or US$186.15 at US$0.085. This compares compute alone and assumes no
+            Savings Plans or Reserved Instances. Check storage, network charges,
+            peak load and recovery capacity before making a change.
           </p>
           <nav aria-label="Start your AWS cost review" className="mt-5 flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold">
+            <a href="#rightsizing-example">See the calculation and tests</a>
             <a href="#why-bill-increased">Find a bill increase</a>
-            <a href="#rightsizing-example">Compare two EC2 sizes</a>
             <a href="#network-costs">Check network charges</a>
-            <TrackedLink to="#worksheet" eventSource="aws-guide-worksheet-intro">Get the free worksheet</TrackedLink>
+            <TrackedLink to="#worksheet" eventSource="aws-guide-worksheet-intro">How to use the worksheet</TrackedLink>
           </nav>
+          <p>Still paying after stopping EC2? <TrackedLink to="/blog/stopped-ec2-instance-charges" eventName="Article Click" eventSource="aws-guide-stopped-ec2">See how storage and an IP address can still cost US$19.60 a month</TrackedLink>.</p>
         </div>
 
         <h2 id="why-bill-increased">Why did your AWS bill increase?</h2>
@@ -138,23 +180,8 @@ export default function AwsCostReductionBlog() {
             <li><strong>Plan:</strong> scope, costs, commitments, effort and checks before rollout.</li>
             <li><strong>Results:</strong> costs before and after, cost per workload unit, and the next action.</li>
           </ul>
-          <TrackedLink
-            to="/downloads/aws-cost-review-worksheet.xlsx"
-            reloadDocument
-            download="anrotex-aws-cost-review-worksheet.xlsx"
-            eventSource="aws-guide-worksheet"
-            className="mt-6 inline-flex items-center gap-3 rounded-full bg-brand-navy px-6 py-3.5 text-sm font-bold text-brand-off-white transition hover:bg-brand-teal focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-navy"
-          >
-            <Download className="h-4 w-4 shrink-0" aria-hidden="true" />
-            Download the worksheet (.xlsx)
-          </TrackedLink>
-          <p>
-            Want to see how to fill it in?{" "}
-            <TrackedLink to="/downloads/aws-ec2-cost-review-example.xlsx" reloadDocument download="anrotex-ec2-cost-review-example.xlsx" eventSource="aws-guide-worksheet-example">
-              Download the completed EC2 plan (.xlsx)
-            </TrackedLink>. It includes the rates, calculation and checks from the example below. The Results sheet is ready for your measurements after rollout.
-          </p>
-          <p className="!mb-0 text-sm">Editable Excel workbooks. No email required. Save one copy per workload and proposed change.</p>
+          <WorksheetDownloads />
+          <p>The completed example includes the EC2 rates, calculation and checks. Use the Results sheet to record your measurements after rollout.</p>
           <DownloadNotice />
         </section>
 
@@ -274,7 +301,6 @@ export default function AwsCostReductionBlog() {
 
         <div className="mt-8 rounded-2xl border border-brand-navy/10 bg-brand-stone/55 p-6">
           <h3 className="!mt-0">Stopping a resource does not stop every charge</h3>
-          <p>Still paying after switching an instance off? Follow the <TrackedLink to="/blog/stopped-ec2-instance-charges" eventName="Article Click" eventSource="aws-guide-stopped-ec2">stopped EC2 charges guide</TrackedLink> to trace storage, retained addresses and commitments, with a worked monthly cost example.</p>
           <p>
             A stopped EC2 instance no longer incurs instance usage charges, but
             retained EBS volumes and Elastic IP addresses can still cost money.

@@ -6,7 +6,7 @@ import Footer from "@/components/Footer";
 import ServiceHero from "@/components/ServiceHero";
 import SEO from "@/components/SEO";
 import TrackedLink from "@/components/TrackedLink";
-import { ArrowRightIcon as ArrowRight, CheckCircleIcon as CheckCircle2 } from "@phosphor-icons/react";
+import { ArrowDownIcon, ArrowRightIcon as ArrowRight, CheckCircleIcon as CheckCircle2 } from "@phosphor-icons/react";
 import { breadcrumbSchema, projectCatalogSchema } from "@/lib/seo";
 import { STARTING_PROJECTS } from "@/lib/starting-projects";
 import { useLocation } from "react-router-dom";
@@ -60,17 +60,31 @@ export default function ServicesPage() {
     <>
       <SEO
         title="DevOps & Cloud Engineering Services | Anrotex"
-        description="AWS, CI/CD and Terraform services for small product teams and agencies. Compare project scope, pricing and deliverables, then speak with an engineer."
+        description="Compare an AWS review for US$500, CI/CD setup for US$1,500 and a Terraform AWS foundation for US$3,000. See delivery times and what each project includes."
         path="/services"
         structuredData={[breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Services", path: "/services" }]), projectCatalogSchema]}
       />
       <Navbar />
       <main id="main-content" tabIndex={-1} className="services-page service-studio-page min-h-screen" data-section-target={hash || undefined}>
-        <ServiceHero service="services" />
+        <ServiceHero service="services">
+          <nav className="project-comparison" aria-label="Project prices and delivery times">
+            {STARTING_PROJECTS.map(project => (
+              <a key={project.focus} href={`#${project.focus}`}>
+                <span><strong>{project.name}</strong>{project.shortScope}</span>
+                <span><strong>{project.price}</strong>{project.days} business days</span>
+                <ArrowDownIcon size={16} aria-hidden="true" />
+              </a>
+            ))}
+          </nav>
+          <p className="project-timing">
+            Timelines start once we agree on the scope and have the access and information we need.{" "}
+            <a href="#aws-migration">AWS migrations</a> are priced separately.
+          </p>
+        </ServiceHero>
         <section id="starting-projects" aria-labelledby="starting-projects-heading" className="scroll-mt-24 bg-brand-off-white px-6 pb-20 md:pb-28">
           <div className="container">
-            <h2 id="starting-projects-heading" className="text-3xl font-bold tracking-tight text-brand-navy md:text-4xl">Start with one project.</h2>
-            <p className="mt-4 max-w-3xl leading-relaxed text-brand-teal">Choose a focused piece of work with a clear price, scope and handover. Each option is a separate engagement. We confirm fit and agree the scope in writing before work starts.</p>
+            <h2 id="starting-projects-heading" className="text-3xl font-bold tracking-tight text-brand-navy md:text-4xl">What each project includes</h2>
+            <p className="mt-4 max-w-3xl leading-relaxed text-brand-teal">See what we deliver, what we need from you and how we check the work. We agree on the scope in writing before you commit.</p>
             <div className="service-offer-list">
               {STARTING_PROJECTS.map((project) => {
                 const image = `/images/studio/service-${project.focus === "aws-review" ? "aws" : project.focus === "cicd-setup" ? "cicd" : "terraform"}-small`;

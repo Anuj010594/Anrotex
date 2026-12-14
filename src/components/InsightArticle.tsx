@@ -15,6 +15,7 @@ type InsightArticleProps = {
   eyebrow: string;
   title: string;
   description: string;
+  introActions?: ReactNode;
   published: string;
   updated: string;
   readTime: string;
@@ -31,6 +32,7 @@ const InsightArticle = ({
   eyebrow,
   title,
   description,
+  introActions,
   published,
   updated,
   readTime,
@@ -45,7 +47,7 @@ const InsightArticle = ({
   <>
     <Navbar />
 
-    <header className="insight-hero relative overflow-hidden bg-brand-off-white px-6 pb-16 pt-36 md:pb-20 md:pt-44">
+    <header className="insight-hero relative overflow-hidden bg-brand-off-white px-6 pb-16 pt-36 md:pb-20 md:pt-44" data-has-actions={introActions ? "true" : undefined}>
       <div className="article-grid" aria-hidden="true" />
       <div className="container relative">
         <nav
@@ -63,15 +65,16 @@ const InsightArticle = ({
           <span className="text-brand-navy">{eyebrow}</span>
         </nav>
 
-        <p className="mt-10 text-xs font-bold uppercase tracking-[0.2em] text-brand-teal">
+        {!introActions && <p className="mt-10 text-xs font-bold uppercase tracking-[0.2em] text-brand-teal">
           {eyebrow}
-        </p>
+        </p>}
         <h1 className="mt-4 max-w-5xl text-4xl font-bold leading-[1.02] tracking-[-0.05em] text-brand-navy md:text-6xl lg:text-7xl">
           {title}
         </h1>
         <p className="mt-7 max-w-3xl text-lg leading-relaxed text-brand-teal md:text-xl">
           {description}
         </p>
+        {introActions}
         <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-semibold text-brand-navy">
           <span>
             By{" "}
