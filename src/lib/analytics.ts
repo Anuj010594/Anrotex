@@ -1,4 +1,4 @@
-import { PROJECT_TYPES } from "./project-types";
+import { PROJECT_TYPES, cloudValue } from "./project-types";
 
 type AnalyticsValue = string | number | boolean | null;
 
@@ -69,6 +69,8 @@ export function analyticsUrl(value: string) {
       const value = url.searchParams.get(key);
       if (value && /^[a-zA-Z0-9_.~-]{1,100}$/.test(value)) clean.searchParams.set(key, value);
     }
+    const cloud = cloudValue(url.searchParams.get("cloud"));
+    if (cloud) clean.searchParams.set("cloud", cloud);
     // Google identifies UK AI Search clicks with this specific value.
     if (url.searchParams.get("googsrc") === "ai-uk") clean.searchParams.set("googsrc", "ai-uk");
     return clean.href;
@@ -184,6 +186,8 @@ export function trackEvent(
       safeData.destination = data.destination.startsWith("/") ? url.pathname + url.search : destination;
     }
   }
+  const cloud = cloudValue(data?.cloud);
+  if (cloud) safeData.cloud = cloud;
   if (typeof data?.focus === "string" && (data.focus === "Not specified" || PROJECT_TYPES.some((type) => type === data.focus))) safeData.focus = data.focus;
   window.va("event", { name, data: safeData });
 
@@ -193,6 +197,7 @@ export function trackEvent(
   if (typeof safeData.source === "string") parameters.event_source = safeData.source;
   if (typeof safeData.destination === "string") parameters.link_url = analyticsUrl(safeData.destination);
   if (name.startsWith("Lead Form")) parameters.form_name = "enquiry";
+  if (cloud) parameters.cloud_provider = cloud;
   if (safeData.focus) {
     parameters.service_interest = safeData.focus;
   }

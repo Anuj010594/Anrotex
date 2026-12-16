@@ -121,6 +121,21 @@ it("reports success only after delivery accepts a fresh verified attempt", async
   }));
 });
 
+it.each([["azure", "Microsoft Azure"], ["gcp", "Google Cloud"]])("includes %s in the enquiry email", async (cloud, label) => {
+  vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response(JSON.stringify({
+    success: true, action: "lead_form", hostname: "www.anrotex.com",
+  }))));
+  const sendMail = vi.fn().mockResolvedValue({});
+  vi.mocked(nodemailer.createTransport).mockReturnValue({ sendMail } as never);
+  const { default: handler } = await import("../../api/send.js");
+  const req = request("cloud-token");
+  Object.assign(req.body, { cloud, projectType: "Cloud migration" });
+  const res = response();
+  await handler(req, res);
+  expect(res.status).toHaveBeenCalledWith(200);
+  expect(sendMail).toHaveBeenCalledWith(expect.objectContaining({ text: expect.stringContaining("Cloud: " + label) }));
+});
+
 it.each(["AWS Infrastructure Review", "CI/CD Pipeline Setup", "Terraform AWS Foundation", "Agency cloud delivery"])("delivers the selected %s project in the enquiry email", async (projectType) => {
   vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response(JSON.stringify({
     success: true, action: "lead_form", hostname: "www.anrotex.com",

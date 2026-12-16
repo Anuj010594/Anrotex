@@ -185,3 +185,12 @@ button.service-diagram-label:focus-visible { outline:2px solid #805033; outline-
   .project-comparison a span:first-child strong { text-decoration:underline; text-underline-offset:3px; }
 }
 @media (prefers-reduced-motion:reduce) { .service-stage-description p { animation:none; } .service-stage-options button { transition:none; } }
+
+.cloud-choice { display:flex; flex-wrap:wrap; gap:.25rem 1.25rem; margin-top:1rem }
+.cloud-choice a,.provider-context a { color:#6b371c; text-decoration:underline; text-underline-offset:4px; font-weight:600 }
+.cloud-choice a { padding:.65rem 0; font-size:.95rem }
+#aws-projects + .project-comparison { margin-top:.65rem }
+.provider-context > div { display:grid; grid-template-columns: 2fr 3fr; gap:3rem; padding-block:clamp(2rem,5vw,5rem); border-bottom:1px solid #a38b6e66 }
+.provider-context h2 { font-size:clamp(1.65rem,2.4vw,2.5rem); line-height:1.15; letter-spacing:-.04em; font-weight:600; max-width:22ch }
+.provider-context p { line-height:1.75; color:#514b42; max-width:67ch }
+@media(max-width:767px) { .provider-context > div { grid-template-columns:1fr; gap:1rem } }

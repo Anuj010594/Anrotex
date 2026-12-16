@@ -5,6 +5,8 @@ import { ANALYTICS_PREFERENCES_EVENT, GA4_CONFIGURED } from "@/lib/analytics";
 
 const serviceLinks = [
   { label: "DevOps consulting", href: "/devops-consulting" },
+  { label: "Microsoft Azure", href: "/azure-consulting" },
+  { label: "Google Cloud", href: "/google-cloud-consulting" },
   { label: "AWS cost optimization", href: "/aws-cost-optimization" },
   { label: "Kubernetes scaling", href: "/kubernetes-scaling" },
   { label: "CI/CD automation", href: "/ci-cd-automation" },

@@ -25,12 +25,12 @@ export default function StoppedEC2Costs() {
   return <>
     <SEO title="Stopped EC2 Instance Charges: What Still Costs | Anrotex" description={description} path={path} type="article"
       image={image} imageAlt="Cloud resources and an AWS cost-review checklist by Anrotex." imageWidth={1730} imageHeight={909} structuredData={[
-        articleSchema({ headline: title, description, path, image, datePublished: "2026-12-06", dateModified: "2026-12-06", reviewed: false }),
+        articleSchema({ headline: title, description, path, image, datePublished: "2026-12-06", dateModified: "2026-12-16", reviewed: false }),
         breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Insights", path: "/blog" }, { name: "Stopped EC2 charges", path }]),
       ]} />
     <InsightArticle eyebrow="AWS costs" title={title}
       description="You stopped the instance, but the AWS bill kept growing. Follow the remaining charges before deciding what to remove."
-      published="6 December 2026" updated="6 December 2026" readTime="8 minute read" reviewed={false} toc={toc}
+      published="6 December 2026" updated="16 December 2026" readTime="8 minute read" reviewed={false} toc={toc}
       ctaTitle="Find out which AWS charges you can remove."
       ctaDescription="Tell us which workload you have stopped and which charges remain. We can agree a review of its costs, dependencies and recovery needs."
       ctaHref="/contact?focus=aws-review" ctaLabel="Discuss an AWS review">
@@ -131,6 +131,7 @@ export default function StoppedEC2Costs() {
         <TrackedLink to="/contact?focus=aws-review" eventName="CTA Click" eventSource="stopped-ec2-review-enquiry" className="inline-flex rounded-full bg-brand-navy px-6 py-3 font-bold !text-brand-off-white !no-underline">Discuss your AWS costs</TrackedLink>
       </aside>
 
+      <p>Also running Azure? A VM can still incur compute charges after shutdown. <TrackedLink to="/blog/azure-vm-stopped-vs-deallocated" eventName="Article Click" eventSource="ec2-azure">Compare stopped and deallocated Azure VMs.</TrackedLink></p>
       <h2 id="questions">Common questions about stopped EC2 charges</h2>
       <h3>Does a stopped EC2 instance cost money?</h3>
       <p>There is no instance usage charge while it is stopped, but retained resources and existing commitments can still be billed. Check the individual charge types rather than treating the stopped state as a zero-cost environment.</p>

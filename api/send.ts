@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import nodemailer from "nodemailer";
 import { z } from "zod";
+import { cloudNames } from "../src/lib/project-types.js";
 import { leadSubmissionSchema } from "../src/lib/lead-security.js";
 
 type RateLimitEntry = {
@@ -300,6 +301,7 @@ export default async function handler(req: any, res: any) {
         `Name: ${lead.name}`,
         `Email: ${lead.email}`,
         `Company: ${lead.company || "Not provided"}`,
+        `Cloud: ${lead.cloud ? cloudNames[lead.cloud] : "Not specified"}`,
         `Area of focus: ${lead.projectType || "Not specified"}`,
         `Source: ${lead.source}`,
         "",

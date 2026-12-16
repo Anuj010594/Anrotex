@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { PROJECT_TYPES } from "./project-types.js";
+import { CLOUDS, PROJECT_TYPES, awsOnly } from "./project-types.js";
 
 const hasUnsupportedSingleLineCharacter = (value: string) =>
   Array.from(value).some((character) => {
@@ -36,6 +36,7 @@ export const leadSubmissionSchema = z
         message: "Company name contains unsupported characters",
       })
       .default(""),
+    cloud: z.enum(CLOUDS).optional(),
     projectType: z.enum(PROJECT_TYPES).or(z.literal("")).default(""),
     message: z
       .string()
@@ -50,6 +51,7 @@ export const leadSubmissionSchema = z
     startedAt: z.number().int().positive(),
     turnstileToken: z.string().trim().max(2048).default(""),
   })
-  .strict();
+  .strict()
+  .refine(lead => !lead.cloud || lead.cloud === "aws" || !awsOnly(lead.projectType), { path: ["projectType"], message: "Choose a project for this cloud" });
 
 export type LeadSubmission = z.infer<typeof leadSubmissionSchema>;

@@ -14,6 +14,16 @@ const validLead = {
 };
 
 describe("leadSubmissionSchema", () => {
+  it("rejects unknown clouds and mismatched AWS offers", () => {
+    for (const cloud of ["azure", "gcp", "multiple", "unsure"]) {
+      for (const projectType of ["CI/CD Pipeline Setup", "AWS Infrastructure Review", "Terraform AWS Foundation"]) {
+        expect(leadSubmissionSchema.safeParse({ ...validLead, cloud, projectType }).success).toBe(false);
+      }
+      expect(leadSubmissionSchema.safeParse({ ...validLead, cloud, projectType: "Reduce cloud costs" }).success).toBe(true);
+    }
+    expect(leadSubmissionSchema.safeParse({ ...validLead, cloud: "untrusted", projectType: "" }).success).toBe(false);
+  });
+
   it("accepts a valid lead", () => {
     expect(leadSubmissionSchema.safeParse(validLead).success).toBe(true);
     for (const projectType of ["DevOps consulting", "Scale Kubernetes reliably", "AWS Infrastructure Review", "CI/CD Pipeline Setup", "Terraform AWS Foundation", "AWS application migration"]) {

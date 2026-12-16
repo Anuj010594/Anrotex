@@ -1,0 +1,37 @@
+.cloud-consulting { padding-block: 8rem 4rem; color:#211e1a }
+.cloud-consulting nav { display:flex; gap: .75rem; flex-wrap:wrap; font-size:.875rem; color:#605747 }
+.cloud-intro,.cloud-scope { display:grid; grid-template-columns:1fr 1fr; gap:6%; padding:clamp(3rem,6vw,6rem) 0; align-items:center }
+.cloud-consulting h1,.cloud-consulting h2 { font-size:clamp(2.65rem,4.65vw,5rem); line-height:1.04; letter-spacing:-.055em; font-weight:600; text-wrap:balance }
+.cloud-consulting h2 { font-size:clamp(2rem,3.2vw,3.5rem); max-width:18ch }
+.cloud-consulting h3 { font-size:1.5rem; line-height:1.18; letter-spacing:-.035em; font-weight:600 }
+.cloud-intro > div p,.cloud-scope p { font-size:clamp(1.05rem,1.25vw,1.25rem); line-height:1.6; margin:1.25rem 0; max-width:54ch; color:#52493e }
+.cloud-intro > div p { margin-block:1.75rem; max-width:45ch }
+.cloud-scope { align-items:start; border-top:1px solid #a7978080 }
+.cloud-scope p:first-child { margin-top:0 }
+.cloud-scope a:not(.studio-button),.cloud-consulting nav a { text-decoration:underline; text-underline-offset:4px; color:#68391e }
+.cloud-scope article + article { margin-top:2rem; padding-top:2rem; border-top:1px solid #a7978070 }
+.cloud-console { background:#24211d; color:#fff3df; border:1px solid #50483d; padding:clamp(1rem,3vw,3rem); border-radius:1.25rem; box-shadow:0 20px 40px #53341020 }
+.cloud-console figcaption { font-weight:600; display:flex; gap:.6rem; align-items:baseline; flex-wrap:wrap; justify-content:space-between }
+.cloud-console figcaption span { color:#eacfb2; font-weight:400; font-size:.875rem }
+.cloud-routes { display:grid; align-items:center; grid-template-columns:auto minmax(0,1fr) 40%; margin:2rem 0; font-size:clamp(.78rem,1.2vw,1rem) }
+.cloud-source,.cloud-targets div { border:1px solid #8e7764; padding:.8rem; border-radius:6px }
+.cloud-targets { display:grid; grid-template-rows:1fr 1fr; gap:1.5rem }
+.cloud-targets div { display:flex; flex-direction:column; justify-content:center }
+.cloud-targets strong { display:block; font-size:1.4rem; color:#ffc492; font-variant-numeric:tabular-nums }
+.cloud-routes svg { width:100%; height:100%; min-height:0; fill:none; stroke:#866750; stroke-width:2 }
+.cloud-signal { stroke:#ffc492; stroke-dasharray:10 15 }
+@media (prefers-reduced-motion:no-preference) { .cloud-signal { animation:cloud-flow 2s linear 2 } }
+@keyframes cloud-flow { to { stroke-dashoffset:-100 } }
+.cloud-test { display:flex; gap:.5rem }
+.cloud-test button { border:1px solid #a8957e; border-radius:6px; padding:.7rem .45rem; font-size:.9rem; flex:1; min-height:46px }
+.cloud-test button[aria-pressed="true"] { color:#251c13; background:#ffc492 }
+.cloud-console p { margin-top:1.25rem; line-height:1.55; min-height:4.65em }
+@media(max-width:850px) {
+ .cloud-consulting { padding-block:6rem 1rem }
+ .cloud-intro,.cloud-scope { grid-template-columns:minmax(0,1fr); gap:1.75rem; padding-block:2.5rem }
+ .cloud-consulting h1 { font-size:clamp(2.2rem,8.7vw,3.8rem) }
+ .cloud-consulting .studio-button { font-size:.9rem; padding-left:.9rem; max-width:100% }
+ .cloud-source,.cloud-targets div { padding:.55rem }
+ .cloud-routes { grid-template-columns:auto minmax(0,1fr) 44% }
+ .cloud-console p { min-height:6.2em }
+}

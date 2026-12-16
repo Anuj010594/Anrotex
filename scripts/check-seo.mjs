@@ -23,6 +23,9 @@ const readAsset = async (path) => {
 const guideImages = new Map([
   ["/blog/reduce-aws-costs", "/images/og/aws-cost-guide.png"],
   ["/blog/stopped-ec2-instance-charges", "/images/og/aws-cost-guide.png"],
+  ["/azure-consulting", "/images/og/azure-consulting.png"],
+  ["/google-cloud-consulting", "/images/og/gcp-consulting.png"],
+  ["/blog/azure-vm-stopped-vs-deallocated", "/images/og/azure-vm-billing.png"],
   ["/blog/cicd-best-practices", "/images/og/cicd-guide.png"],
   ["/blog/aws-lambda-rollback-github-actions", "/images/og/cicd-guide.png"],
   ["/blog/kubernetes-scaling-best-practices", "/images/og/kubernetes-scaling-guide.png"],
@@ -253,6 +256,16 @@ assert.deepEqual(JSON.parse(await readFile("dist/release.json", "utf8")), {
   branch: process.env.VERCEL_GIT_COMMIT_REF ?? "",
 }, "Production release identity must match the build");
 assert(services.includes('id="starting-projects"'), "Missing starting-projects destination");
+for (const [slug, cloud] of [["azure-consulting", "azure"], ["google-cloud-consulting", "gcp"]]) {
+  const page = await readFile("dist/" + slug + "/index.html", "utf8");
+  assert(page.includes('"@type":"Service"') && page.includes('href="/contact?cloud=' + cloud + '"'));
+  assert(!page.includes("US$1,500") && !page.includes("US$500"), "Prevent AWS prices on provider pages");
+  assert(services.indexOf('href="/' + slug + '"') >= 0 && services.indexOf('href="/' + slug + '"') < services.indexOf('class="project-comparison"'));
+}
+const azureVM = await readFile("dist/blog/azure-vm-stopped-vs-deallocated/index.html", "utf8");
+for (const phrase of ["US$44.60", "US$8.60", "US$16.60", "PowerState/deallocated", 'href="/azure-consulting"', 'href="/contact?cloud=azure&amp;focus=cost-review"']) {
+  assert(azureVM.includes(phrase), "Missing Azure billing detail " + phrase);
+}
 const comparison = services.match(/<nav class="project-comparison"[^>]*>(.*?)<\/nav>/s)?.[1];
 assert(comparison && services.indexOf(comparison) < services.indexOf('<figure'), "Show the project comparison before the illustration");
 for (const [focus, projectType, price] of [

@@ -15,7 +15,7 @@ export default function Services() {
         <div className="studio-section-head" data-reveal>
           <p className="section-kicker">What we do</p>
           <div><h2>More room to build.<br /><span>Less holding you back.</span></h2>
-            <p>Bring us the infrastructure work that needs attention. We work with your engineers, agree a clear scope and see it through.</p>
+            <p>We plan migrations, review costs and build release pipelines for AWS, Microsoft Azure and Google Cloud. Your team keeps the code and the steps to run it.</p>
           </div>
         </div>
         <div className="capability-grid">

@@ -8,7 +8,7 @@ export default function ContactPage() {
     <>
       <SEO
         title="Talk to a Cloud & DevOps Engineer | Anrotex"
-        description="Talk with Anrotex about cloud costs, CI/CD, Kubernetes, reliability, observability, or infrastructure modernization. Reply within one business day."
+        description="Discuss your AWS, Microsoft Azure or Google Cloud project with Anrotex. Get help with costs, CI/CD, Kubernetes or migration. Reply within one business day."
         path="/contact"
         pageType="ContactPage"
       />

@@ -60,13 +60,19 @@ export default function ServicesPage() {
     <>
       <SEO
         title="DevOps & Cloud Engineering Services | Anrotex"
-        description="Compare an AWS review for US$500, CI/CD setup for US$1,500 and a Terraform AWS foundation for US$3,000. See delivery times and what each project includes."
+        description="Compare AWS project prices and explore Azure and Google Cloud consulting. Get help with migrations, cloud costs, Terraform, CI/CD and Kubernetes."
         path="/services"
         structuredData={[breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Services", path: "/services" }]), projectCatalogSchema]}
       />
       <Navbar />
       <main id="main-content" tabIndex={-1} className="services-page service-studio-page min-h-screen" data-section-target={hash || undefined}>
         <ServiceHero service="services">
+          <nav className="cloud-choice" aria-label="Cloud services">
+            <a href="#aws-projects">AWS projects</a>
+            <TrackedLink to="/azure-consulting" eventName="Service Click" eventSource="services-azure">Microsoft Azure</TrackedLink>
+            <TrackedLink to="/google-cloud-consulting" eventName="Service Click" eventSource="services-gcp">Google Cloud</TrackedLink>
+          </nav>
+          <h2 id="aws-projects" className="scroll-mt-28 mt-6 text-xl font-semibold">Fixed-price AWS projects</h2>
           <nav className="project-comparison" aria-label="Project prices and delivery times">
             {STARTING_PROJECTS.map(project => (
               <a key={project.focus} href={`#${project.focus}`}>
@@ -78,12 +84,12 @@ export default function ServicesPage() {
           </nav>
           <p className="project-timing">
             Timelines start once we agree on the scope and have the access and information we need.{" "}
-            <a href="#aws-migration">AWS migrations</a> are priced separately.
+            <a href="#aws-migration">AWS migrations</a> and projects on Azure or Google Cloud are priced separately.
           </p>
         </ServiceHero>
         <section id="starting-projects" aria-labelledby="starting-projects-heading" className="scroll-mt-24 bg-brand-off-white px-6 pb-20 md:pb-28">
           <div className="container">
-            <h2 id="starting-projects-heading" className="text-3xl font-bold tracking-tight text-brand-navy md:text-4xl">What each project includes</h2>
+            <h2 id="starting-projects-heading" className="text-3xl font-bold tracking-tight text-brand-navy md:text-4xl">What each AWS project includes</h2>
             <p className="mt-4 max-w-3xl leading-relaxed text-brand-teal">See what we deliver, what we need from you and how we check the work. We agree on the scope in writing before you commit.</p>
             <div className="service-offer-list">
               {STARTING_PROJECTS.map((project) => {

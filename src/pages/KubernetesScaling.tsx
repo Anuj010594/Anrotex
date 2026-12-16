@@ -6,7 +6,7 @@ import SEO from "@/components/SEO";
 import TrackedLink from "@/components/TrackedLink";
 import { breadcrumbSchema, serviceSchema } from "@/lib/seo";
 
-const description = "Kubernetes consulting for HPA, resource requests, node capacity and reliability. Get a scoped cluster review, prioritized findings and a validation plan.";
+const description = "Kubernetes consulting for Amazon EKS, Azure AKS and Google Kubernetes Engine. Check scaling delays, resource requests and costs with a scoped cluster review.";
 const reviewAreas = [
   ["Workload requests and limits", "Compare configured CPU and memory with usage, throttling, restarts and peak demand. Identify changes that need workload testing before rollout."],
   ["Autoscaling and metrics", "Review HPA targets, metric availability, replica bounds and stabilization. Check how VPA recommendations or updates interact with workload scaling where VPA is installed."],
@@ -38,6 +38,12 @@ export default function KubernetesScaling() {
       <Navbar />
       <main id="main-content" tabIndex={-1} className="service-studio-page text-brand-navy">
         <ServiceHero service="kubernetes" />
+        <section className="provider-context">
+          <div className="service-studio-inner">
+            <h2>Why are pods still waiting for a node?</h2>
+            <p>Start with the scheduling event and compare the pod’s resource requests with available capacity. For Azure Kubernetes Service (AKS) on <TrackedLink to="/azure-consulting" eventName="Service Click" eventSource="kubernetes-azure">Microsoft Azure</TrackedLink>, check node pool limits and regional VM quota. For Google Kubernetes Engine (GKE) on <TrackedLink to="/google-cloud-consulting" eventName="Service Click" eventSource="kubernetes-google-cloud">Google Cloud</TrackedLink>, check where the pool can grow and whether the subnet has enough addresses. For AKS and GKE cost optimization, compare requests with peak use before reducing capacity.</p>
+          </div>
+        </section>
         <section className="border-y border-brand-navy/10 bg-brand-stone/50 px-6 py-16"><div className="mx-auto grid max-w-6xl gap-8 md:grid-cols-2 md:gap-16"><div><h2 className="text-3xl font-bold tracking-tight">When a cluster review helps</h2><p className="mt-4 leading-relaxed text-brand-teal">For engineering teams running production workloads whose scaling behavior, reliability or infrastructure spend needs investigation.</p></div><ul className="space-y-4">{["HPA adds replicas, but new pods stay pending or unready.", "Latency or errors increase during traffic bursts or deployments.", "Nodes remain expensive while workloads use little of the reserved capacity.", "Autoscaling changes are hard to explain or keep reversing."].map(item => <li key={item} className="flex gap-3 leading-relaxed"><Check className="mt-1 h-5 w-5 shrink-0 text-brand-teal" aria-hidden="true" />{item}</li>)}</ul></div></section>
         <section id="review-scope" className="scroll-mt-24 px-6 py-20 md:py-24"><div className="mx-auto max-w-6xl"><h2 className="text-3xl font-bold tracking-tight md:text-4xl">What we review</h2><p className="mt-5 max-w-3xl leading-relaxed text-brand-teal">The scope follows your symptoms and the controllers you operate. We agree the environments and representative workloads before collecting evidence.</p><div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">{reviewAreas.map(([title, text]) => <article key={title} className="rounded-3xl border border-brand-navy/10 p-6"><h3 className="text-xl font-bold">{title}</h3><p className="mt-3 leading-relaxed text-brand-teal">{text}</p></article>)}</div></div></section>
         <section className="bg-brand-mint/40 px-6 py-20"><div className="mx-auto max-w-6xl"><h2 className="text-3xl font-bold tracking-tight md:text-4xl">What your team receives</h2><div className="mt-10 grid gap-8 md:grid-cols-3">{outputs.map(([title, text]) => <article key={title} className="border-t border-brand-navy/20 pt-6"><h3 className="text-xl font-bold">{title}</h3><p className="mt-3 leading-relaxed text-brand-teal">{text}</p></article>)}</div></div></section>

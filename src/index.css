@@ -1083,3 +1083,8 @@ body::before { inset:0; background:url('/images/studio/sculpture-paper.webp') ce
  .enquiry-proof { margin-top:24px; padding-left:16px; }
  .enquiry-project-shortcuts button { font-size:12px; }
 }
+
+.flow-introduction a,.technology-strip a { white-space:nowrap; text-decoration:underline; text-underline-offset:.2em; text-decoration-thickness:1px; text-decoration-color:#77533894 }
+.flow-introduction a:hover,.technology-strip a:hover { color:#793819; text-decoration-color:currentColor }
+.technology-strip { flex-wrap:wrap }
+.enquiry-group .enquiry-cloud { margin-bottom:1rem }

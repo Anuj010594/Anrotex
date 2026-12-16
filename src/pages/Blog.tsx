@@ -8,6 +8,17 @@ import { breadcrumbSchema } from "@/lib/seo";
 
 const posts = [
   {
+    topic: "Azure costs",
+    problem: "Find out if a stopped virtual machine is still using paid capacity.",
+    title: "Why am I still paying for a stopped Azure VM?",
+    description: "Check the power state and compare 30 days of compute, disk and public IP charges for a stopped and a deallocated VM.",
+    link: "/blog/azure-vm-stopped-vs-deallocated",
+    sections: [
+      { id: "power-state", label: "Check the power state" },
+      { id: "cost-example", label: "Compare 30 days of charges" },
+    ],
+  },
+  {
     topic: "EC2 costs",
     problem: "Find why charges continue after an instance stops.",
     title: "Stopped EC2 Instances Still Costing Money?",
@@ -150,8 +161,8 @@ export default function Blog() {
   return (
     <>
       <SEO
-        title="DevOps, Kubernetes & AWS Insights | Anrotex"
-        description="Practical engineering guides on AWS cost optimization, CI/CD automation, Kubernetes scaling, cloud reliability, and modern DevOps practices."
+        title="Cloud Costs, DevOps & Kubernetes Guides | Anrotex"
+        description="Work through AWS and Azure billing examples, troubleshoot a deployment and test Kubernetes scaling with practical guides from Anrotex engineers."
         path="/blog"
         pageType="CollectionPage"
         structuredData={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Insights", path: "/blog" }])}

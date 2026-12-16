@@ -5,6 +5,9 @@ import { pathToFileURL } from "node:url";
 const routes = [
   ["/", "Index"],
   ["/services", "ServicesPage"],
+  ["/azure-consulting", "AzureConsulting"],
+  ["/google-cloud-consulting", "GoogleCloudConsulting"],
+  ["/blog/azure-vm-stopped-vs-deallocated", "blog/AzureVMCharges"],
   ["/about", "About"],
   ["/aws-review-preview", "AWSReviewPreview"],
   ["/privacy-policy", "PrivacyPolicy"],

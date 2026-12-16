@@ -2,6 +2,7 @@ import { ArrowUpRightIcon, ArrowRightIcon } from "@phosphor-icons/react";
 import TrackedLink from "./TrackedLink";
 
 const articles = [
+  { topic: "Azure costs", title: "Why is a stopped Azure VM still costing money?", description: "Compare two ways to stop a VM and see what changes on the next bill.", href: "/blog/azure-vm-stopped-vs-deallocated", type: "azure" },
   { topic: "AWS networking", title: "What will your Fargate network cost?", description: "Use the calculator to compare NAT gateways, VPC endpoints and a design that keeps both.", href: "/blog/ecs-fargate-nat-gateway-vpc-endpoints#cost-calculator", type: "network" },
   { topic: "Release engineering", title: "A plan for when a Lambda release fails.", description: "Follow the release code, recovery checks and tests you can run yourself.", href: "/blog/aws-lambda-rollback-github-actions", type: "release" },
   { topic: "Cloud costs", title: "Find what changed in your AWS bill.", description: "A practical checklist and worksheet to turn the bill into an action plan.", href: "/blog/reduce-aws-costs", type: "cost" },

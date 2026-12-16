@@ -8,7 +8,7 @@ import TrackedLink from "@/components/TrackedLink";
 import { breadcrumbSchema, serviceSchema } from "@/lib/seo";
 import { STARTING_PROJECTS } from "@/lib/starting-projects";
 
-const description = "DevOps support for development agencies delivering client projects. Get help with AWS, release pipelines and Terraform, with agreed scope, testing and handover.";
+const description = "DevOps support for development agencies on AWS, Azure and Google Cloud. Get tested infrastructure, release pipelines and handover for client projects.";
 const projects = [
   { offer: STARTING_PROJECTS[0], path: "/aws-cost-optimization", need: "Your client needs a clearer view of their AWS environment." },
   { offer: STARTING_PROJECTS[1], path: "/ci-cd-automation", need: "The application is ready, but releases still need manual work." },
@@ -32,6 +32,12 @@ export default function SolutionsPage() {
       <Navbar />
       <main id="main-content" tabIndex={-1} className="service-studio-page text-brand-navy">
         <ServiceHero service="agency" />
+        <section className="provider-context">
+          <div className="service-studio-inner">
+            <h2>Hand over the cloud setup with the application</h2>
+            <p>For a client using AWS, <TrackedLink to="/azure-consulting" eventName="Service Click" eventSource="agency-azure">Microsoft Azure</TrackedLink> or <TrackedLink to="/google-cloud-consulting" eventName="Service Click" eventSource="agency-google-cloud">Google Cloud</TrackedLink>, we agree who owns the account and who approves releases. We test a deployment and recovery with your lead, then hand over the code, access list and release steps in the client’s own tools.</p>
+          </div>
+        </section>
         <section className="px-6 pb-20">
           <div className="container grid gap-10 lg:grid-cols-2">
             <div>
@@ -51,7 +57,7 @@ export default function SolutionsPage() {
         </section>
         <section aria-labelledby="agency-projects" className="border-y border-brand-navy/10 bg-brand-stone/40 px-6 py-20">
           <div className="container">
-            <h2 id="agency-projects" className="text-3xl font-bold tracking-tight md:text-4xl">Start with a defined piece of work.</h2>
+            <h2 id="agency-projects" className="text-3xl font-bold tracking-tight md:text-4xl">Fixed-price AWS projects.</h2>
             <p className="mt-5 max-w-3xl leading-relaxed text-brand-teal">These starting projects have a clear scope and price. If your client needs something wider, we agree a separate proposal before making changes.</p>
             <div className="mt-9 grid gap-6 lg:grid-cols-3">
               {projects.map(({ offer, path, need }) => <article key={path} className="flex flex-col rounded-3xl border border-brand-navy/15 bg-brand-off-white p-6 md:p-8">

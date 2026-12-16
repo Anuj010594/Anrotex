@@ -13,7 +13,7 @@ const Index = () => (
   <>
     <SEO
       title="DevOps Consulting & Cloud Cost Optimization | Anrotex"
-      description="DevOps consulting for small product teams and development agencies. Improve CI/CD, AWS costs and cloud reliability with hands-on engineering and clear handover."
+      description="DevOps consulting for product teams and agencies on AWS, Microsoft Azure and Google Cloud. Get help with cloud costs, migrations, Terraform and CI/CD."
       path="/"
       imageAlt="Anrotex: DevOps consulting, cloud cost optimization, and platform engineering"
     />

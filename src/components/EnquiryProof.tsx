@@ -8,10 +8,22 @@ const aliases = new Map([
   ["Improve deployment speed", "CI/CD Pipeline Setup"],
 ]);
 
-export default function EnquiryProof({ projectType, standalone }: { projectType: string; standalone: boolean }) {
+export default function EnquiryProof({ projectType, standalone, cloud }: { projectType: string; standalone: boolean; cloud: string }) {
   const selected = aliases.get(projectType) ?? projectType;
   const project = STARTING_PROJECTS.find(project => project.name === selected);
-  const evidence = project?.evidence ?? (projectType === "Scale Kubernetes reliably" ? {
+  const evidence = cloud === "azure" ? {
+    title: "Check a stopped Azure VM bill.",
+    description: "See when compute charges stop and what you still pay for storage and networking.",
+    path: "/blog/azure-vm-stopped-vs-deallocated", label: "Read the Azure example",
+  } : cloud === "gcp" ? {
+    title: "How would you recover a failed release?",
+    description: "See how an error check can send traffic back to a working Cloud Run revision.",
+    path: "/google-cloud-consulting", label: "Explore the Google Cloud example",
+  } : cloud === "multiple" || cloud === "unsure" ? {
+    title: "Compare the options.",
+    description: "Explore the cloud platforms we support and what to expect from a project.",
+    path: "/services", label: "Explore our services",
+  } : project?.evidence ?? (projectType === "Scale Kubernetes reliably" ? {
     title: "See the checks behind a scaling change.",
     description: "Our Kubernetes guide works through scheduled scaling, capacity limits and checks before changing a workload.",
     label: "Read the scaling example",

@@ -5,7 +5,7 @@ import EnquiryProof from "@/components/EnquiryProof";
 import TurnstileWidget from "@/components/TurnstileWidget";
 import { trackEvent } from "@/lib/analytics";
 import { TURNSTILE_SITE_KEY } from "@/lib/turnstile";
-import { PROJECT_FOCUS, PROJECT_TYPES } from "@/lib/project-types";
+import { CLOUDS, cloudNames, cloudValue, awsOnly, enquirySelection, PROJECT_TYPES, type Cloud } from "@/lib/project-types";
 import { STARTING_PROJECTS } from "@/lib/starting-projects";
 
 const awsCopy = {
@@ -50,8 +50,8 @@ const serviceCopy = new Map([
 
 const quickProjects = [
   { label: "AWS review", value: "AWS Infrastructure Review" },
-  { label: "Release pipeline", value: "CI/CD Pipeline Setup" },
-  { label: "Terraform setup", value: "Terraform AWS Foundation" },
+  { label: "AWS pipeline", value: "CI/CD Pipeline Setup" },
+  { label: "AWS Terraform", value: "Terraform AWS Foundation" },
   { label: "AWS migration", value: "AWS application migration" },
 ];
 
@@ -62,26 +62,44 @@ const Contact = ({ standalone = false }: { standalone?: boolean }) => {
   const [started, setStarted] = useState(false);
   const [turnstileToken, setTurnstileToken] = useState("");
   const [turnstileKey, setTurnstileKey] = useState(0);
-  const [projectType, setProjectType] = useState("");
+  const [projectType, setProjectType] = useState<string | null>(null);
   const submitting = useRef(false);
   const feedbackRef = useRef<HTMLDivElement>(null);
   const successRef = useRef<HTMLHeadingElement>(null);
   const startedAt = useRef(Date.now());
   const [searchParams] = useSearchParams();
   const location = useLocation();
-  const focus = searchParams.get("focus");
-  const defaultProjectType = PROJECT_FOCUS.get(focus ?? "") ?? "";
+  const { cloud: initialCloud, project: defaultProjectType } = enquirySelection(searchParams);
+  const [cloud, setCloud] = useState<Cloud | "">("");
+  const customCloud = cloud && cloud !== "aws";
+  const provider = cloud === "azure" || cloud === "gcp" ? cloudNames[cloud] : "";
+  const availableProjects = PROJECT_TYPES.filter(type => !customCloud || !awsOnly(type));
   const projectTypeRef = useRef<HTMLSelectElement>(null);
-  const copy = serviceCopy.get(projectType);
+  const copy = projectType === "Reduce cloud costs" && cloud !== "aws" ? {
+    title: provider ? "Discuss your " + provider + " costs." : "Discuss your cloud costs.",
+    description: "Tell us what changed on your bill. We’ll agree what to review and confirm the price before we start.",
+    prompt: "Which services account for the increase, and when did you first notice it? Please leave out account details and credentials.",
+  } : serviceCopy.get(projectType);
   const selectedProject = STARTING_PROJECTS.find((project) => project.name === projectType);
   const Heading = standalone ? "h1" : "h2";
   const Subheading = standalone ? "h2" : "h3";
 
   // The static contact HTML has no query string; apply service copy after hydration.
   useEffect(() => {
-    if (projectTypeRef.current) projectTypeRef.current.value = defaultProjectType;
     setProjectType(defaultProjectType);
-  }, [defaultProjectType]);
+    setCloud(initialCloud);
+  }, [defaultProjectType, initialCloud]);
+
+  function chooseCloud(value: string) {
+    const next = cloudValue(value) ?? "";
+    setCloud(next);
+    if (next !== "aws" && projectType && awsOnly(projectType)) setProjectType("");
+  }
+
+  function chooseProject(value: string) {
+    setProjectType(value);
+    if (awsOnly(value)) setCloud("aws");
+  }
 
   useEffect(() => {
     if (submitted) successRef.current?.focus();
@@ -97,6 +115,7 @@ const Contact = ({ standalone = false }: { standalone?: boolean }) => {
     setStarted(true);
     trackEvent("Lead Form Started", {
       page: location.pathname,
+      cloud,
       focus: projectTypeRef.current?.value || "Not specified",
     });
   };
@@ -117,6 +136,7 @@ const Contact = ({ standalone = false }: { standalone?: boolean }) => {
       email: String(formData.get("email") || ""),
       company: String(formData.get("company") || ""),
       projectType,
+      cloud: cloud || undefined,
       message: String(formData.get("message") || ""),
       source: `${location.pathname}${location.search}`,
       website: String(formData.get("website") || ""),
@@ -147,6 +167,7 @@ const Contact = ({ standalone = false }: { standalone?: boolean }) => {
         setSubmitted(true);
         trackEvent("Lead Form Submitted", {
           page: location.pathname,
+          cloud,
           focus: projectType || "Not specified",
         });
         form.reset();
@@ -164,6 +185,7 @@ const Contact = ({ standalone = false }: { standalone?: boolean }) => {
       setError(failureMessage);
       trackEvent("Lead Form Error", {
         page: location.pathname,
+        cloud,
         focus: projectType || "Not specified",
       });
     }
@@ -176,7 +198,7 @@ const Contact = ({ standalone = false }: { standalone?: boolean }) => {
       <div className="site-container enquiry-layout">
         <div className="enquiry-introduction">
           <p className="section-kicker">Start a conversation</p>
-          <Heading>{copy?.title ?? "Talk with a DevOps and cloud engineer."}</Heading>
+          <Heading>{copy?.title ?? (provider ? "Discuss your " + provider + " project." : "Talk with a DevOps and cloud engineer.")}</Heading>
           <p className="enquiry-lead">{copy?.description ?? "Tell us what you are building, what is getting in the way and where you need an extra pair of hands."}</p>
           {selectedProject && (
             <div className="enquiry-scope">
@@ -188,7 +210,7 @@ const Contact = ({ standalone = false }: { standalone?: boolean }) => {
             </div>
           )}
           {projectType === "AWS application migration" && <p className="enquiry-migration-note">Migration has its own agreed scope, fee and timeline. Database work, the switch to AWS and ongoing support are not included in the fixed-price starting projects.</p>}
-          <EnquiryProof projectType={projectType} standalone={standalone} />
+          <EnquiryProof projectType={projectType ?? ""} standalone={standalone} cloud={cloud} />
         </div>
 
         <div className="enquiry-sheet">
@@ -204,13 +226,23 @@ const Contact = ({ standalone = false }: { standalone?: boolean }) => {
               <div className="enquiry-form-heading"><Subheading>Your project brief</Subheading><p>Name, email and message are required.</p></div>
               <fieldset className="enquiry-group">
                 <legend><span>01</span>What can we help with?</legend>
+                <label htmlFor="enquiry-cloud">Cloud provider <span className="enquiry-optional">Optional</span></label>
+                <select id="enquiry-cloud" name="cloud" className="enquiry-input enquiry-cloud" value={cloud} onChange={event => chooseCloud(event.target.value)}>
+                  <option value="">Choose a cloud</option>
+                  {CLOUDS.map(key => <option key={key} value={key}>{cloudNames[key]}</option>)}
+                </select>
                 <div className="enquiry-project-shortcuts" role="group" aria-label="Choose a starting project">
-                  {quickProjects.map((project) => <button key={project.value} type="button" aria-pressed={projectType === project.value} onClick={() => { if (projectTypeRef.current) projectTypeRef.current.value = project.value; setProjectType(project.value); }}>{project.label}<ArrowUpRightIcon size={15} aria-hidden="true" /></button>)}
+                  {(customCloud ? [
+                    { label: "Cost review", value: "Reduce cloud costs" },
+                    { label: "Release pipeline", value: "Improve deployment speed" },
+                    { label: "Terraform setup", value: "Terraform infrastructure" },
+                    { label: "Migration", value: "Cloud migration" },
+                  ] : quickProjects).map((project) => <button key={project.value} type="button" aria-pressed={projectType === project.value} onClick={() => chooseProject(project.value)}>{project.label}<ArrowUpRightIcon size={15} aria-hidden="true" /></button>)}
                 </div>
                 <label htmlFor="enquiry-project">Project or priority <span className="enquiry-optional">Optional</span></label>
-                <select id="enquiry-project" ref={projectTypeRef} name="projectType" defaultValue={defaultProjectType} onChange={(event) => setProjectType(event.target.value)} className={fieldClass}>
+                <select id="enquiry-project" ref={projectTypeRef} name="projectType" value={projectType ?? defaultProjectType} onChange={(event) => chooseProject(event.target.value)} className={fieldClass}>
                   <option value="" disabled>Choose a project or priority</option>
-                  {PROJECT_TYPES.map((type) => <option key={type}>{type}</option>)}
+                  {availableProjects.map((type) => <option key={type} value={type}>{type}</option>)}
                 </select>
                 <div className="enquiry-message-field">
                   <label htmlFor="enquiry-message">Tell us about the work</label>

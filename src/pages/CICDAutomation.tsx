@@ -11,8 +11,7 @@ import { STARTING_PROJECTS } from "@/lib/starting-projects";
 
 const [, pipelineSetup] = STARTING_PROJECTS;
 
-const description =
-  `CI/CD setup for one app, with build checks, AWS staging deployment and rollback testing. ${pipelineSetup.price} fixed scope, with documentation and handover.`;
+const description = "CI/CD pipeline setup for AWS, Azure and Google Cloud. Automate builds, tests and recovery. See the US$1,500 AWS staging project and handover.";
 
 const deliverables = [
   ["Pipeline assessment", "A map of build times, manual steps, release failures, and access risks, with a prioritized improvement plan."],
@@ -65,6 +64,12 @@ export default function CICDAutomation() {
       <Navbar />
       <main id="main-content" tabIndex={-1} className="service-studio-page text-brand-navy">
         <ServiceHero service="cicd" />
+        <section className="provider-context">
+          <div className="service-studio-inner">
+            <h2>Azure DevOps consulting and Google Cloud pipelines</h2>
+            <p>For <TrackedLink to="/azure-consulting" eventName="Service Click" eventSource="cicd-azure">Microsoft Azure</TrackedLink>, we can use Azure Pipelines to test an App Service staging slot before it goes live. For <TrackedLink to="/google-cloud-consulting" eventName="Service Click" eventSource="cicd-google-cloud">Google Cloud</TrackedLink>, we can connect Cloud Build to Cloud Run and test how to return traffic to the previous revision. We quote these projects separately from the AWS setup below.</p>
+          </div>
+        </section>
 
         <section id="cicd-setup" aria-labelledby="pipeline-setup-heading" className="scroll-mt-24">
           <div className="max-w-6xl pipeline-offer">

@@ -21,9 +21,9 @@ const pages = {
   cicd: {
     alt: "A release moves through a testing gate to deployment, with a separate return path underneath.",
     label: "CI/CD automation", image: "cicd", number: "02",
-    title: "CI/CD pipelines for AWS.",
-    description: "We set up a pipeline that builds your app, runs your tests and deploys to AWS staging. Your team learns how to restore the last working version.",
-    action: "Discuss your pipeline", focus: "cicd", scope: "cicd-setup", scopeLabel: "See the US$1,500 setup",
+    title: "CI/CD pipelines for AWS, Azure and Google Cloud",
+    description: "We automate builds, tests and deployments for your application. Your team learns how to spot a failed release and recover.",
+    action: "Discuss your pipeline", focus: "cicd", scope: "cicd-setup", scopeLabel: "See the US$1,500 AWS setup",
     note: "We work with GitHub Actions, GitLab CI/CD and existing Jenkins installations.",
     stages: [
       ["Build & test", "Automate the agreed checks and produce a versioned artifact your team can identify."],
@@ -74,7 +74,7 @@ const pages = {
     alt: "Two connected assemblies represent an application team working alongside cloud engineers.",
     label: "DevOps support for agencies", image: "agency", number: "06",
     title: "Your client project. Our cloud engineers.",
-    description: "Keep your developers focused on the application. We take on the agreed AWS, release or Terraform work alongside your delivery lead.",
+    description: "Keep your developers focused on the application. We work alongside your delivery lead on AWS, Microsoft Azure or Google Cloud.",
     action: "Discuss a client project", focus: "agency", scope: "agency-projects", scopeLabel: "Compare starting projects",
     note: "Your client relationship stays with you.",
     stages: [
@@ -85,8 +85,8 @@ const pages = {
   },
   services: {
     label: "Cloud & DevOps engineering", image: "agency", number: "00",
-    title: "Compare AWS, CI/CD and Terraform services",
-    description: "Fixed prices for small product teams and agencies.",
+    title: "Cloud and DevOps services for AWS, Azure and Google Cloud",
+    description: "Choose your cloud to see how we can help with a release, migration or cost review.",
     action: "Help me choose", focus: "devops", scope: "starting-projects", scopeLabel: "Compare scope & pricing",
     note: "",
     stages: [
@@ -111,6 +111,8 @@ const pages = {
 
 const directory = [
   ["aws", "AWS", "/aws-cost-optimization"],
+  ["azure", "Azure", "/azure-consulting"],
+  ["gcp", "Google Cloud", "/google-cloud-consulting"],
   ["cicd", "CI/CD", "/ci-cd-automation"],
   ["terraform", "Terraform", "/terraform-aws"],
   ["kubernetes", "Kubernetes", "/kubernetes-scaling"],

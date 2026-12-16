@@ -10,6 +10,9 @@ import { installContactTracking } from "./lib/contact-tracking";
 
 const Index = lazy(() => import("./pages/Index"));
 const ServicesPage = lazy(() => import("./pages/ServicesPage"));
+const AzureConsulting = lazy(() => import("./pages/AzureConsulting"));
+const GoogleCloudConsulting = lazy(() => import("./pages/GoogleCloudConsulting"));
+const AzureVMCharges = lazy(() => import("./pages/blog/AzureVMCharges"));
 const About = lazy(() => import("./pages/About"));
 const AWSReviewPreview = lazy(() => import("./pages/AWSReviewPreview"));
 const CaseStudiesPage = lazy(() => import("./pages/CaseStudiesPage"));
@@ -95,6 +98,9 @@ function App() {
           <Routes>
             <Route path="/" element={<Index />} />
             <Route path="/services" element={<ServicesPage />} />
+            <Route path="/azure-consulting" element={<AzureConsulting />} />
+            <Route path="/google-cloud-consulting" element={<GoogleCloudConsulting />} />
+            <Route path="/blog/azure-vm-stopped-vs-deallocated" element={<AzureVMCharges />} />
             <Route path="/about" element={<About />} />
             <Route path="/aws-review-preview" element={<AWSReviewPreview />} />
             <Route path="/privacy-policy" element={<PrivacyPolicy />} />

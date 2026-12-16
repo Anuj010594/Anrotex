@@ -29,11 +29,28 @@ beforeEach(() => {
 afterEach(() => { vi.unstubAllGlobals(); vi.unstubAllEnvs(); });
 const events = () => (window.dataLayer ?? []).map(command => Array.from(command as ArrayLike<unknown>)).filter(([type]) => type === "event");
 
+it("only attaches known cloud providers to enquiries and GA4 events", async () => {
+  const { setAnalyticsConsent, trackEvent, analyticsUrl } = await import("./analytics");
+  const { trackContactLink } = await import("./contact-tracking");
+  setAnalyticsConsent("granted");
+  trackContactLink("/contact?cloud=azure&focus=cost-review", window.location.href, "azure-review");
+  expect(events()[0][2]).toMatchObject({ cloud_provider: "azure", service_interest: "Reduce cloud costs" });
+  trackEvent("Lead Form Started", { cloud: "gcp" });
+  trackEvent("Lead Form Submitted", { cloud: "gcp" });
+  expect(events().slice(1).map(([, name, data]) => [name, data])).toEqual([
+    ["form_start", { cloud_provider: "gcp", form_name: "enquiry" }],
+    ["generate_lead", { cloud_provider: "gcp", form_name: "enquiry" }],
+  ]);
+  expect(analyticsUrl("/contact?cloud=private")).not.toContain("private");
+  trackEvent("Lead Form Started", { cloud: "private" });
+  expect(JSON.stringify(events())).not.toContain("private");
+});
+
 it("identifies form, email and telephone interest without treating other links as enquiries", async () => {
   const { contactIntent } = await import("./contact-tracking");
   const current = "https://www.anrotex.com/services";
   for (const href of ["/contact?focus=aws-migration", "https://www.anrotex.com/contact/?focus=aws-migration"]) {
-    expect(contactIntent(href, current)).toEqual({ name: "Enquiry Link Click", focus: "AWS application migration" });
+    expect(contactIntent(href, current)).toEqual({ name: "Enquiry Link Click", focus: "AWS application migration", cloud: "aws" });
   }
   expect(contactIntent("#contact", current)?.name).toBe("Enquiry Link Click");
   expect(contactIntent("mailto:sales@anrotex.com", current)?.name).toBe("Email Click");
@@ -53,7 +70,7 @@ it("retains legacy events and records a separate contact intent without personal
   trackContactLink("mailto:sales@anrotex.com", window.location.href, "enquiry-email");
   trackContactLink("tel:+917972702722", window.location.href, "footer-contact");
   expect(events().map(([, name]) => name)).toEqual(["enquiry_link_click", "cta_click", "email_click", "phone_click"]);
-  expect(events()[0][2]).toEqual({ event_source: "services-migration", service_interest: "AWS application migration" });
+  expect(events()[0][2]).toEqual({ event_source: "services-migration", cloud_provider: "aws", service_interest: "AWS application migration" });
   expect(events()[2][2]).toEqual({ event_source: "enquiry-email" });
   expect(events()[3][2]).toEqual({ event_source: "footer-contact" });
   expect(JSON.stringify(events())).not.toMatch(/private|mailto|tel:|sales@|79727|generate_lead/);
@@ -111,8 +128,8 @@ it("keeps migration interest distinct from a confirmed submission", async () => 
   const { trackContactLink } = await import("./contact-tracking");
   setAnalyticsConsent("granted");
   trackContactLink("/contact?focus=aws-migration", window.location.href, "homepage-migration");
-  trackEvent("Lead Form Started", { focus: "AWS application migration" });
-  trackEvent("Lead Form Error", { focus: "AWS application migration" });
+  trackEvent("Lead Form Started", { focus: "AWS application migration", cloud: "aws" });
+  trackEvent("Lead Form Error", { focus: "AWS application migration", cloud: "aws" });
   expect(events().some(([, name]) => name === "generate_lead")).toBe(false);
   trackEvent("Lead Form Submitted", { focus: "AWS application migration", email: "private@example.com" });
   expect(events().at(-1)).toEqual(["event", "generate_lead", { form_name: "enquiry", service_interest: "AWS application migration" }]);

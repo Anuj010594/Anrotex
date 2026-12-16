@@ -7,7 +7,7 @@ import SEO from "@/components/SEO";
 import TrackedLink from "@/components/TrackedLink";
 import { breadcrumbSchema, serviceSchema } from "@/lib/seo";
 
-const description = "DevOps consulting for CI/CD, Terraform, Kubernetes and cloud reliability. Get a prioritized assessment, scoped implementation and practical team handover.";
+const description = "DevOps consulting for AWS, Microsoft Azure and Google Cloud. Improve releases, infrastructure and reliability with tested changes your team can maintain.";
 const deliverables = [
   ["Assessment and priorities", "A review of your release process, infrastructure configuration and operational pain points, with findings ranked by impact, effort and risk."],
   ["Infrastructure as Code", "Scoped Terraform changes in your repositories, with a review of state management, environment differences and the process for approving infrastructure changes."],
@@ -40,6 +40,12 @@ export default function DevOpsConsulting() {
       <Navbar />
       <main id="main-content" tabIndex={-1} className="service-studio-page text-brand-navy">
         <ServiceHero service="devops" />
+        <section className="provider-context">
+          <div className="service-studio-inner">
+            <h2>Which cloud does your application use?</h2>
+            <p>On <TrackedLink to="/services#starting-projects" eventName="Service Click" eventSource="devops-aws">AWS</TrackedLink> we can set up an ECS release. On <TrackedLink to="/azure-consulting" eventName="Service Click" eventSource="devops-azure">Microsoft Azure</TrackedLink> we can test a change in an App Service staging slot. On <TrackedLink to="/google-cloud-consulting" eventName="Service Click" eventSource="devops-google-cloud">Google Cloud</TrackedLink> we can send a small share of traffic to a new Cloud Run revision. In each case, we agree what would stop the release and show your team how to recover.</p>
+          </div>
+        </section>
         <section className="border-y border-brand-navy/10 bg-brand-stone/50 px-6 py-16">
           <div className="mx-auto grid max-w-6xl gap-8 md:grid-cols-2 md:gap-16">
             <div><h2 className="text-3xl font-bold tracking-tight">When outside DevOps help is useful</h2><p className="mt-4 leading-relaxed text-brand-teal">For startups, growing product teams and established engineering organizations with a specific delivery or infrastructure problem. We work alongside the people who will own the system afterwards.</p></div>

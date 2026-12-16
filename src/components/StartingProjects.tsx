@@ -8,7 +8,7 @@ export default function StartingProjects() {
       <div className="site-container">
         <div className="section-heading">
           <div><p className="section-kicker">A clear place to start</p><h2 id="starting-projects-heading" className="heading-2">What does your team need?</h2></div>
-          <p className="body-3">Three focused projects. Compare the work, price and next step.</p>
+          <p className="body-3">Compare three fixed-price AWS projects. We quote Azure and Google Cloud work separately.</p>
         </div>
         <div className="offer-comparison">
           {STARTING_PROJECTS.map(project => (

@@ -1,5 +1,5 @@
 import { trackEvent } from "./analytics";
-import { PROJECT_FOCUS } from "./project-types";
+import { enquirySelection } from "./project-types";
 
 // Contact interest is separate from an API-confirmed enquiry. Never forward a
 // mailto/tel destination, query contents or link text to either provider.
@@ -13,13 +13,14 @@ export function contactIntent(href: string, currentUrl: string) {
     const internal = target.origin === current.origin || target.origin === "https://www.anrotex.com" || target.origin === "https://anrotex.com";
     if (!internal) return;
     if (target.pathname.replace(/\/$/, "") !== "/contact" && target.hash !== "#contact") return;
-    return { name: "Enquiry Link Click", focus: PROJECT_FOCUS.get(target.searchParams.get("focus") ?? "") };
+    const { project, cloud } = enquirySelection(target.searchParams);
+    return { name: "Enquiry Link Click", focus: project || undefined, cloud: cloud || undefined };
   } catch { /* Invalid links are not contact interest. */ }
 }
 
 export function trackContactLink(href: string, currentUrl: string, source: string) {
   const intent = contactIntent(href, currentUrl);
-  if (intent) trackEvent(intent.name, { source, ...(intent.focus ? { focus: intent.focus } : {}) });
+  if (intent) trackEvent(intent.name, { source, ...(intent.cloud ? { cloud: intent.cloud } : {}), ...(intent.focus ? { focus: intent.focus } : {}) });
 }
 
 export function installContactTracking() {
