@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://www.anrotex.com/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-18</lastmod>
   </url>
   <url>
     <loc>https://www.anrotex.com/services</loc>
@@ -50,7 +50,7 @@
   </url>
   <url>
     <loc>https://www.anrotex.com/blog</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-18</lastmod>
   </url>
   <url>
     <loc>https://www.anrotex.com/blog/reduce-aws-costs</loc>
@@ -126,10 +126,14 @@
   </url>
   <url>
     <loc>https://www.anrotex.com/google-cloud-consulting</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-18</lastmod>
   </url>
   <url>
     <loc>https://www.anrotex.com/blog/azure-vm-stopped-vs-deallocated</loc>
     <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
+    <loc>https://www.anrotex.com/blog/cloud-run-minimum-instances-cost</loc>
+    <lastmod>2026-12-18</lastmod>
   </url>
 </urlset>

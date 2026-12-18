@@ -7,6 +7,7 @@ const routes = [
   ["/services", "ServicesPage"],
   ["/azure-consulting", "AzureConsulting"],
   ["/google-cloud-consulting", "GoogleCloudConsulting"],
+  ["/blog/cloud-run-minimum-instances-cost", "blog/CloudRunMinimumInstances"],
   ["/blog/azure-vm-stopped-vs-deallocated", "blog/AzureVMCharges"],
   ["/about", "About"],
   ["/aws-review-preview", "AWSReviewPreview"],

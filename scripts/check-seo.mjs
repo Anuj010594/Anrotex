@@ -25,6 +25,7 @@ const guideImages = new Map([
   ["/blog/stopped-ec2-instance-charges", "/images/og/aws-cost-guide.png"],
   ["/azure-consulting", "/images/og/azure-consulting.png"],
   ["/google-cloud-consulting", "/images/og/gcp-consulting.png"],
+  ["/blog/cloud-run-minimum-instances-cost", "/images/og/cloud-run-minimum-instances.png"],
   ["/blog/azure-vm-stopped-vs-deallocated", "/images/og/azure-vm-billing.png"],
   ["/blog/cicd-best-practices", "/images/og/cicd-guide.png"],
   ["/blog/aws-lambda-rollback-github-actions", "/images/og/cicd-guide.png"],
@@ -314,6 +315,15 @@ for (const [slug, focus, serviceHtml] of [
   assert(!html.includes('"reviewedBy"'), `New guide has no confirmed personal review credit: ${path}`);
 }
 const homepage = await readFile("dist/index.html", "utf8");
+const cloudRunPath = "/blog/cloud-run-minimum-instances-cost";
+const cloudRun = await readFile("dist" + cloudRunPath + "/index.html", "utf8");
+for (const detail of ['id="calculator"', 'id="timing"', 'id="run-premium"', "US$9.72", "US$9.45", "US$11.31", "US$1.86",
+  'href="/contact?cloud=gcp&amp;focus=cost-review"', 'href="/google-cloud-consulting"']) {
+  assert(cloudRun.includes(detail), "Missing Cloud Run detail " + detail);
+}
+for (const page of [homepage, blog, await readFile("dist/google-cloud-consulting/index.html", "utf8")]) {
+  assert(page.includes('href="' + cloudRunPath + '#calculator"'), "Missing Cloud Run calculator link");
+}
 const portfolio = await readFile("dist/portfolio/cloud-operations/index.html", "utf8");
 const lambdaGuide = await readFile("dist/blog/aws-lambda-rollback-github-actions/index.html", "utf8");
 for (const [name, html] of [["Homepage", homepage], ["Services", services], ["CI/CD", cicd]]) {

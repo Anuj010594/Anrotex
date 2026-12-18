@@ -8,6 +8,17 @@ import { breadcrumbSchema } from "@/lib/seo";
 
 const posts = [
   {
+    topic: "Google Cloud costs",
+    problem: "Decide whether a faster first response is worth the cost.",
+    title: "What does one warm Cloud Run instance cost?",
+    description: "Calculate the cost of zero or one minimum instance over 30 days, then check whether a cold start is causing the delay.",
+    link: "/blog/cloud-run-minimum-instances-cost",
+    sections: [
+      { id: "calculator", label: "Use the Cloud Run pricing calculator" },
+      { id: "timing", label: "Measure the first response" },
+    ],
+  },
+  {
     topic: "Azure costs",
     problem: "Find out if a stopped virtual machine is still using paid capacity.",
     title: "Why am I still paying for a stopped Azure VM?",
@@ -162,7 +173,7 @@ export default function Blog() {
     <>
       <SEO
         title="Cloud Costs, DevOps & Kubernetes Guides | Anrotex"
-        description="Work through AWS and Azure billing examples, troubleshoot a deployment and test Kubernetes scaling with practical guides from Anrotex engineers."
+        description="Work through AWS, Azure and Google Cloud billing examples, troubleshoot a deployment and test Kubernetes scaling with practical guides from Anrotex engineers."
         path="/blog"
         pageType="CollectionPage"
         structuredData={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Insights", path: "/blog" }])}

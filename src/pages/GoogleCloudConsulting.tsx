@@ -10,7 +10,7 @@ export default function GoogleCloudConsulting() {
     services={[
       ["Cloud Run or GKE?", "For a stateless web API with long quiet periods, we’d start by testing Cloud Run. If your workload needs Kubernetes scheduling or custom controllers, we’d compare Google Kubernetes Engine (GKE). We check startup time, peak demand and operating cost.", "/kubernetes-scaling", "Review GKE scaling"],
       ["DevOps and CI/CD pipelines", "We connect Cloud Build or your existing pipeline to a test environment. Each release uses an identifiable image. Your team gets approval checks and a tested way to return traffic to the last working version.", "/ci-cd-automation", "Explore pipeline setup"],
-      ["GCP cost optimization", "We trace billing by project and service. For Cloud Run we separate idle time from active requests. For GKE we compare what pods request with what they use. You get a cost breakdown and changes to test in order."],
+      ["GCP cost optimization", "We trace billing by project and service. For Cloud Run we separate idle time from active requests. For GKE we compare what pods request with what they use. You get a cost breakdown and changes to test in order.", "/blog/cloud-run-minimum-instances-cost#calculator", "Calculate the cost of a warm Cloud Run instance"],
       ["Google Cloud migration services", "We map data, service accounts and dependencies, then rehearse a move with a copy of the application. We estimate how long both environments must run and agree when to switch traffic or stop the move."],
       ["Terraform for Google Cloud", "We define projects, networking and service permissions in Terraform. Your team reviews the planned changes and keeps the code, state access and instructions for rebuilding an environment."],
     ]}

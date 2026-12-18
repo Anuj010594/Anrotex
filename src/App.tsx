@@ -12,6 +12,7 @@ const Index = lazy(() => import("./pages/Index"));
 const ServicesPage = lazy(() => import("./pages/ServicesPage"));
 const AzureConsulting = lazy(() => import("./pages/AzureConsulting"));
 const GoogleCloudConsulting = lazy(() => import("./pages/GoogleCloudConsulting"));
+const CloudRunMinimumInstances = lazy(() => import("./pages/blog/CloudRunMinimumInstances"));
 const AzureVMCharges = lazy(() => import("./pages/blog/AzureVMCharges"));
 const About = lazy(() => import("./pages/About"));
 const AWSReviewPreview = lazy(() => import("./pages/AWSReviewPreview"));
@@ -100,6 +101,7 @@ function App() {
             <Route path="/services" element={<ServicesPage />} />
             <Route path="/azure-consulting" element={<AzureConsulting />} />
             <Route path="/google-cloud-consulting" element={<GoogleCloudConsulting />} />
+            <Route path="/blog/cloud-run-minimum-instances-cost" element={<CloudRunMinimumInstances />} />
             <Route path="/blog/azure-vm-stopped-vs-deallocated" element={<AzureVMCharges />} />
             <Route path="/about" element={<About />} />
             <Route path="/aws-review-preview" element={<AWSReviewPreview />} />

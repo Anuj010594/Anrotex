@@ -35,6 +35,7 @@
     { "source": "/services", "destination": "/services/index.html" },
     { "source": "/azure-consulting", "destination": "/azure-consulting/index.html" },
     { "source": "/google-cloud-consulting", "destination": "/google-cloud-consulting/index.html" },
+    { "source": "/blog/cloud-run-minimum-instances-cost", "destination": "/blog/cloud-run-minimum-instances-cost/index.html" },
     { "source": "/blog/azure-vm-stopped-vs-deallocated", "destination": "/blog/azure-vm-stopped-vs-deallocated/index.html" },
     { "source": "/about", "destination": "/about/index.html" },
     { "source": "/aws-review-preview", "destination": "/aws-review-preview/index.html" },
