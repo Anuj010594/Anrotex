@@ -154,14 +154,14 @@ export default function AwsCostOptimization() {
   return (
     <>
       <SEO
-        title="AWS Cost Optimization Audit | Anrotex"
-        description="Find AWS cost savings with a read-only audit of compute, storage, and network usage. Get estimated savings and a practical 30/60/90-day implementation plan."
+        title="AWS Cost Optimization Services & Reviews | Anrotex"
+        description="Compare a US$500 AWS infrastructure review for one workload with an account-wide cost audit. See what we check, what you receive and how to get started."
         path="/aws-cost-optimization"
         structuredData={[
           serviceSchema({
             name: "AWS Cost Optimization Audit",
             description:
-              "A fixed-scope AWS cost audit for engineering teams that need verified savings opportunities and a practical implementation roadmap without sacrificing reliability.",
+              "Review one AWS workload for US$500 or request a separate quote for an account-wide audit of compute, storage, network costs and commitments.",
             path: "/aws-cost-optimization",
             serviceType: "AWS cost optimization audit",
           }),
@@ -178,6 +178,24 @@ export default function AwsCostOptimization() {
         <ServiceHero service="aws" />
 
         <div className="service-studio-inner service-resource-links"><TrackedLink to="/blog/reduce-aws-costs#why-bill-increased" eventName="Article Click" eventSource="aws-audit-hero">Find why your AWS bill grew</TrackedLink><TrackedLink to="/blog/reduce-aws-costs#worksheet" eventName="Article Click" eventSource="aws-audit-worksheet">Get the free cost-review worksheet</TrackedLink><TrackedLink to="/blog/ecs-fargate-nat-gateway-vpc-endpoints#cost-calculator" eventName="Article Click" eventSource="aws-audit-network-calculator">Calculate NAT gateway and VPC endpoint costs</TrackedLink></div>
+        <section aria-labelledby="choose-aws-review" className="border-y border-brand-navy/10 bg-brand-stone px-6 py-14">
+          <div className="container">
+            <h2 id="choose-aws-review" className="text-3xl font-bold">Which AWS review fits your team?</h2>
+            <div className="mt-8 grid gap-8 md:grid-cols-2">
+              <article>
+                <h3 className="text-xl font-bold">US$500 infrastructure review for one workload</h3>
+                <p className="mt-3 leading-relaxed text-brand-teal">Choose the {awsReview.price} infrastructure review for up to 20 agreed resources in one account and region. It covers cost, access and reliability, with findings and a walkthrough in {awsReview.days} business days after the agreed inputs are ready.</p>
+                <TrackedLink to="/aws-review-preview" eventName="Service Click" eventSource="aws-review-choice-preview" className="mt-4 inline-block font-bold underline underline-offset-4">See what the review delivers</TrackedLink>
+              </article>
+              <article>
+                <h3 className="text-xl font-bold">Account-wide AWS cost audit</h3>
+                <p className="mt-3 leading-relaxed text-brand-teal">If several applications share a bill, we trace costs across teams and accounts. You get a breakdown of shared charges, a review of commitments and a 30, 60 and 90-day plan. We quote the fee and delivery date separately before work begins.</p>
+                <TrackedLink to="/contact?focus=aws-audit" eventSource="aws-broader-audit-choice" className="mt-4 inline-block font-bold underline underline-offset-4">Discuss a broader AWS cost audit</TrackedLink>
+              </article>
+            </div>
+            <p className="mt-7 text-sm leading-relaxed text-brand-teal">Both reviews provide recommendations. Your team can make the changes, or we can agree a separate implementation project.</p>
+          </div>
+        </section>
         <section id={awsReview.focus} aria-labelledby="aws-review-heading" className="service-scope-section scroll-mt-28 bg-brand-mint px-6 py-16 md:py-20">
           <div className="container grid gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
             <div>
@@ -210,24 +228,6 @@ export default function AwsCostOptimization() {
           <p className="container mt-6 text-sm leading-relaxed text-brand-navy">Prices are in US dollars. Applicable taxes and cloud usage are additional. We confirm fit and agree the scope in writing before work starts.</p>
         </section>
 
-        <section aria-labelledby="choose-aws-review" className="border-y border-brand-navy/10 bg-brand-stone px-6 py-14">
-          <div className="container">
-            <h2 id="choose-aws-review" className="text-3xl font-bold">Which AWS review fits your team?</h2>
-            <div className="mt-8 grid gap-8 md:grid-cols-2">
-              <article>
-                <h3 className="text-xl font-bold">One workload needs a clear action plan</h3>
-                <p className="mt-3 leading-relaxed text-brand-teal">Choose the {awsReview.price} infrastructure review for up to 20 agreed resources in one account and region. It covers cost, access and reliability, with findings and a walkthrough in {awsReview.days} business days after the agreed inputs are ready.</p>
-                <TrackedLink to="/aws-review-preview" eventName="Service Click" eventSource="aws-review-choice-preview" className="mt-4 inline-block font-bold underline underline-offset-4">See what the review delivers</TrackedLink>
-              </article>
-              <article>
-                <h3 className="text-xl font-bold">Your cost questions span more workloads or accounts</h3>
-                <p className="mt-3 leading-relaxed text-brand-teal">Choose a broader cost audit when you need to compare spending across teams, investigate shared costs or assess commitments across a larger environment. We agree the accounts, decisions, delivery date and fixed price before starting.</p>
-                <TrackedLink to="/contact?focus=aws-audit" eventSource="aws-broader-audit-choice" className="mt-4 inline-block font-bold underline underline-offset-4">Discuss a broader AWS cost audit</TrackedLink>
-              </article>
-            </div>
-            <p className="mt-7 text-sm leading-relaxed text-brand-teal">Both reviews provide recommendations. Your team can make the changes, or we can agree a separate implementation project.</p>
-          </div>
-        </section>
 
         <section id="sample-finding" className="scroll-mt-28 bg-brand-stone px-6 py-24 md:py-32">
           <div className="container grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
@@ -419,7 +419,7 @@ export default function AwsCostOptimization() {
             <div className="mt-14 grid gap-6 lg:grid-cols-2">
               <div className="rounded-2xl bg-brand-stone/55 p-7">
                 <h3 className="text-2xl font-bold">What to prepare</h3>
-                <p className="mt-5 leading-relaxed text-brand-teal">Already stopped an instance but still seeing charges? Use our <TrackedLink to="/blog/stopped-ec2-instance-charges" eventName="Article Click" eventSource="aws-audit-stopped-ec2" className="font-semibold underline underline-offset-4">EC2 storage and address checks</TrackedLink> to identify what remains on the bill.</p>
+                <p className="mt-5 leading-relaxed text-brand-teal">Already stopped an instance but still seeing charges? Use our <TrackedLink to="/blog/stopped-ec2-instance-charges#ec2-calculator" eventName="Article Click" eventSource="aws-audit-stopped-ec2" className="font-semibold underline underline-offset-4">stopped EC2 cost calculator</TrackedLink> to identify what remains on the bill.</p>
                 <ul className="mt-5 list-disc space-y-3 pl-5 leading-relaxed text-brand-teal">
                   <li>The in-scope accounts, regions, services, and workload owners.</li>
                   <li>Billing history, ideally three complete months, plus existing Savings Plans and reservations.</li>

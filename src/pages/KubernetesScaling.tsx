@@ -31,7 +31,7 @@ const faqs = [
 export default function KubernetesScaling() {
   return (
     <>
-      <SEO title="Kubernetes Consulting & Scaling Services | Anrotex" description={description} path="/kubernetes-scaling" structuredData={[
+      <SEO title="Kubernetes Consulting & Autoscaling Services | Anrotex" description={description} path="/kubernetes-scaling" structuredData={[
         serviceSchema({ name: "Kubernetes Consulting and Scaling Services", description, path: "/kubernetes-scaling", serviceType: "Kubernetes consulting and optimization" }),
         breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Services", path: "/services" }, { name: "Kubernetes Scaling", path: "/kubernetes-scaling" }]),
       ]} />
@@ -45,6 +45,28 @@ export default function KubernetesScaling() {
           </div>
         </section>
         <section className="border-y border-brand-navy/10 bg-brand-stone/50 px-6 py-16"><div className="mx-auto grid max-w-6xl gap-8 md:grid-cols-2 md:gap-16"><div><h2 className="text-3xl font-bold tracking-tight">When a cluster review helps</h2><p className="mt-4 leading-relaxed text-brand-teal">For engineering teams running production workloads whose scaling behavior, reliability or infrastructure spend needs investigation.</p></div><ul className="space-y-4">{["HPA adds replicas, but new pods stay pending or unready.", "Latency or errors increase during traffic bursts or deployments.", "Nodes remain expensive while workloads use little of the reserved capacity.", "Autoscaling changes are hard to explain or keep reversing."].map(item => <li key={item} className="flex gap-3 leading-relaxed"><Check className="mt-1 h-5 w-5 shrink-0 text-brand-teal" aria-hidden="true" />{item}</li>)}</ul></div></section>
+        <section id="scaling-delay" aria-labelledby="delay-heading" className="scroll-mt-28 px-6 py-16">
+          <div className="mx-auto max-w-6xl">
+            <h2 id="delay-heading" className="max-w-3xl text-3xl font-bold tracking-tight md:text-4xl">Why did four extra pods take three minutes to serve traffic?</h2>
+            <p className="mt-5 max-w-3xl leading-relaxed">Suppose your checkout service needs six pods for a sale. Two are running when the horizontal pod autoscaler requests four more. Here’s how we’d trace the delay in a load test.</p>
+            <ol className="my-8 grid gap-6 md:grid-cols-3">
+              {[
+                ["09:00", "Four pods are pending", "The scheduler reports insufficient CPU. Each pod requests one CPU, but no eligible node has a full CPU left to allocate. Check requests and node limits before raising the replica count."],
+                ["09:02", "A new node accepts the pods", "The node has room for all four pods. Compare the time each pod was created with the time it was scheduled. Here, waiting for capacity took two minutes."],
+                ["09:03", "All six pods are ready", "The image pull, startup and readiness checks took another minute. Compare the scheduled and ready timestamps to separate this minute from the wait for a node."],
+              ].map(([time, title, detail]) => <li key={time} className="border-t border-brand-navy/30 pt-4">
+                <time className="text-sm font-bold tabular-nums">{time}</time>
+                <h3 className="my-3 text-xl font-bold">{title}</h3>
+                <p className="leading-relaxed">{detail}</p>
+              </li>)}
+            </ol>
+            <p className="max-w-3xl leading-relaxed">For a predictable peak, we’d test adding node capacity before the sale. Replay the same traffic and compare time to six ready pods, 95th percentile response time, errors and extra node minutes. Keep the change only if it meets your response time and cost limits.</p>
+            <div className="mt-6 flex flex-wrap gap-6 font-semibold underline underline-offset-4">
+              <TrackedLink to="/blog/scheduled-predictive-kubernetes-autoscaling#scaling-comparison" eventName="Article Click" eventSource="cluster-delay-simulation">Try an early traffic peak</TrackedLink>
+              <TrackedLink to="/contact?focus=kubernetes" eventSource="cluster-delay-review">Discuss a cluster review</TrackedLink>
+            </div>
+          </div>
+        </section>
         <section id="review-scope" className="scroll-mt-24 px-6 py-20 md:py-24"><div className="mx-auto max-w-6xl"><h2 className="text-3xl font-bold tracking-tight md:text-4xl">What we review</h2><p className="mt-5 max-w-3xl leading-relaxed text-brand-teal">The scope follows your symptoms and the controllers you operate. We agree the environments and representative workloads before collecting evidence.</p><div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">{reviewAreas.map(([title, text]) => <article key={title} className="rounded-3xl border border-brand-navy/10 p-6"><h3 className="text-xl font-bold">{title}</h3><p className="mt-3 leading-relaxed text-brand-teal">{text}</p></article>)}</div></div></section>
         <section className="bg-brand-mint/40 px-6 py-20"><div className="mx-auto max-w-6xl"><h2 className="text-3xl font-bold tracking-tight md:text-4xl">What your team receives</h2><div className="mt-10 grid gap-8 md:grid-cols-3">{outputs.map(([title, text]) => <article key={title} className="border-t border-brand-navy/20 pt-6"><h3 className="text-xl font-bold">{title}</h3><p className="mt-3 leading-relaxed text-brand-teal">{text}</p></article>)}</div></div></section>
         <section className="px-6 py-20"><div className="mx-auto grid max-w-6xl gap-10 md:grid-cols-2"><div><h2 className="text-3xl font-bold tracking-tight">What to share before a review</h2><p className="mt-5 leading-relaxed text-brand-teal">Share the cloud provider, Kubernetes version, approximate workload count and one recurring symptom. Useful discovery material includes redacted manifests, a recent incident timeline, scaling graphs and workload cost reports.</p><p className="mt-4 leading-relaxed text-brand-teal">We agree read-only access where needed for the review. Keep credentials, tokens and kubeconfig files out of the contact form.</p></div><div className="rounded-3xl bg-brand-stone/50 p-7"><h2 className="text-2xl font-bold">Implementation and ongoing support</h2><p className="mt-4 leading-relaxed text-brand-teal">The review provides findings and a plan. Production changes, load generation, node drains, upgrades and migrations require an agreed implementation scope and recovery procedure.</p><p className="mt-4 leading-relaxed text-brand-teal">For implementation, validate representative workloads in a test environment, agree service health thresholds, and roll out changes in controlled steps. Continuous monitoring and incident response are scoped separately.</p></div></div></section>

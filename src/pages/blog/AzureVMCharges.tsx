@@ -37,10 +37,10 @@ export default function AzureVMCharges() {
     <SEO title="Azure VM Stopped vs Deallocated Costs | Anrotex" path={path} description={description} type="article"
       image={image} imageAlt="30 days of Azure VM charges at example rates. Stopped costs US$44.60 and deallocated costs US$8.60."
       structuredData={[
-        articleSchema({ headline: title, path, description, image, datePublished: "2026-12-16", dateModified: "2026-12-16", reviewed: false }),
+        articleSchema({ headline: title, path, description, image, datePublished: "2026-12-16", dateModified: "2026-12-22", reviewed: false }),
         breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Insights", path: "/blog" }, { name: "Azure VM charges", path }]),
       ]} />
-    <InsightArticle title={title} eyebrow="Azure costs" published="16 December 2026" updated="16 December 2026" readTime="5 minute read" reviewed={false} toc={toc}
+    <InsightArticle title={title} eyebrow="Azure costs" published="16 December 2026" updated="22 December 2026" readTime="5 minute read" reviewed={false} toc={toc}
       description="You shut down a test machine on Friday. On Monday the bill shows 48 hours of compute. One word in the Azure portal can explain the whole weekend."
       ctaTitle="Still seeing charges?" ctaDescription="We can trace the cost to a resource and check what your team still needs." ctaHref="/contact?cloud=azure&focus=cost-review" ctaLabel="Discuss an Azure cost review">
       <p><strong>Stopped</strong> means the operating system is off, but Azure still holds the machine’s capacity for you. You keep paying for compute. <strong>Stopped (deallocated)</strong> means Azure has released that capacity. The VM’s compute meter stops, while managed disks and some network resources can still cost money.</p>
@@ -88,7 +88,7 @@ export default function AzureVMCharges() {
       <h2 id="restart">Can you safely deallocate overnight?</h2>
       <p>Ask who uses the machine after hours. Check scheduled jobs, overnight tests and monitoring first. Verify that important files live on persistent storage. <a href="https://learn.microsoft.com/en-us/azure/virtual-machines/managed-disks-overview#temporary-disk">Temporary disk data can be lost</a>. Confirm how clients will reconnect if an address changes.</p>
       <p>Try the schedule on a nonproduction VM first. Allow time for Azure to find capacity again, then check the application, scheduled jobs and network connections after startup. Compare a full week of charges with the previous week before extending the schedule.</p>
-      <p>For help with a specific bill, <TrackedLink to="/azure-consulting" eventSource="azure-bill-service" eventName="Service Click">see what an Azure cost review covers</TrackedLink>. If your team runs both clouds, compare the <TrackedLink to="/blog/stopped-ec2-instance-charges" eventName="Article Click" eventSource="azure-bill-aws">charges that remain after stopping an EC2 instance</TrackedLink>.</p>
+      <p>For help with a specific bill, <TrackedLink to="/azure-consulting#cost-review" eventSource="azure-bill-service" eventName="Service Click">see what an Azure cost review covers</TrackedLink>. If your team runs both clouds, compare the <TrackedLink to="/blog/stopped-ec2-instance-charges" eventName="Article Click" eventSource="azure-bill-aws">charges that remain after stopping an EC2 instance</TrackedLink>.</p>
     </InsightArticle>
   </>;
 }

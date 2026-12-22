@@ -8,9 +8,9 @@ const pages = {
   aws: {
     alt: "Three connected metal modules of different sizes represent a comparison of AWS capacity.",
     label: "AWS cost optimization", image: "aws", number: "01",
-    title: "Make sense of your AWS bill.",
-    description: "Find the resources driving your costs, the changes worth making and the checks needed before you make them.",
-    action: "Discuss your AWS costs", focus: "aws-audit", scope: "aws-review", scopeLabel: "See the US$500 review",
+    title: "AWS cost optimization and infrastructure reviews",
+    description: "Review one workload for US$500 or ask us to trace costs across your AWS accounts. We’ll show you what drives the bill and how to test each change.",
+    action: "Discuss a wider audit", focus: "aws-audit", scope: "aws-review", scopeLabel: "See the US$500 review",
     note: "Read-only discovery. Scope and price agreed before work starts.",
     stages: [
       ["Understand the spend", "Compare billing and resource use with the workload your application actually serves."],
@@ -47,8 +47,8 @@ const pages = {
   kubernetes: {
     alt: "A cluster of connected modules has space for another node to add capacity.",
     label: "Kubernetes consulting", image: "kubernetes", number: "04",
-    title: "More pods should mean more capacity.",
-    description: "When scaling adds replicas but the application still struggles, trace the problem from workload demand to healthy, running capacity.",
+    title: "Kubernetes consulting and autoscaling services",
+    description: "If requests slow down while new pods start, we trace the delay and test changes on Amazon EKS, Azure AKS or Google Kubernetes Engine.",
     action: "Discuss a cluster review", focus: "kubernetes", scope: "review-scope", scopeLabel: "See what we review",
     note: "Workloads, access and review scope agreed upfront.",
     stages: [
@@ -173,7 +173,7 @@ export default function ServiceHero({ service, children }: { service: keyof type
           <div className="service-opening">
             <div className="service-opening-copy">
               <p className="service-eyebrow">{page.label}</p>
-              <h1>{page.title}</h1>
+              <h1 className={service === "aws" || service === "kubernetes" ? "service-long-title" : undefined}>{page.title}</h1>
               <p className="service-introduction">{page.description}</p>
               {children}
               <div className="service-opening-actions">

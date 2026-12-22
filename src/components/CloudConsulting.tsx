@@ -14,7 +14,7 @@ type CloudPage = {
   path: string;
   description: string;
   introduction: string;
-  services: [string, string, string?, string?][];
+  services: [string, string, string?, string?, "cost-review"?][];
   example: string;
   source: string;
   sourceLabel: string;
@@ -73,7 +73,14 @@ export default function CloudConsulting(props: CloudPage) {
       </section>
       <section className="cloud-scope">
         <h2>How we can help</h2>
-        <div>{services.map(([heading, text, href, link]) => <article key={heading}><h3>{heading}</h3><p>{text}</p>{href && <TrackedLink to={href} eventSource={cloud + "-scope"} eventName={href.startsWith("/blog") ? "Article Click" : "Service Click"}>{link}</TrackedLink>}</article>)}</div>
+        <div>{services.map(([heading, text, href, link, focus]) => (
+          <article key={heading} id={focus} className="scroll-mt-28">
+            <h3>{heading}</h3>
+            <p>{text}</p>
+            {href && <TrackedLink to={href} eventSource={cloud + "-scope"} eventName={href.startsWith("/blog") ? "Article Click" : "Service Click"}>{link}</TrackedLink>}
+            {focus && <p><TrackedLink to={destination + "&focus=" + focus} eventSource={cloud + "-cost-review"}>Discuss your {label} cost review</TrackedLink></p>}
+          </article>
+        ))}</div>
       </section>
       <section className="cloud-scope">
         <h2>What goes into a quote?</h2>

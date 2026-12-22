@@ -31,18 +31,18 @@ const toc = [
 export default function ScheduledPredictiveAutoscaling() {
   return <>
     <SEO title="Scheduled & Predictive Kubernetes Autoscaling | Anrotex" description={description} path={path} type="article" structuredData={[
-      articleSchema({ headline: title, description, path, datePublished: "2026-11-23", dateModified: "2026-12-14", reviewed: false }),
+      articleSchema({ headline: title, description, path, datePublished: "2026-11-23", dateModified: "2026-12-22", reviewed: false }),
       breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Insights", path: "/blog" }, { name: "Scheduled and predictive scaling", path }]),
     ]} />
     <InsightArticle eyebrow="Preparing for peak traffic" title={title} description="Should you start more pods at a fixed time or predict demand from past traffic? See how each approach handles an early peak, a sudden spike and a quiet morning."
       introActions={<a href="#scaling-comparison" className="mt-5 inline-flex min-h-11 items-center font-semibold underline underline-offset-4">Compare three ways to scale Kubernetes</a>}
-      published="23 November 2026" updated="14 December 2026" readTime="14 minute read" reviewed={false} toc={toc}
+      published="23 November 2026" updated="22 December 2026" readTime="14 minute read" reviewed={false} toc={toc}
       ctaTitle="Prepare your cluster for its next peak." ctaDescription="Review scaling delays, controller settings and capacity limits with a plan your team can test." ctaHref="/contact?focus=kubernetes" ctaLabel="Discuss Kubernetes scaling">
 
       <ScalingReplay />
 
       <h2 id="choose-a-method">Choose the method that matches the traffic</h2>
-      <p>A pod can only serve requests once it has a node to run on, has downloaded its image and has passed its readiness check. Measure that whole delay before choosing when to add capacity.</p>
+      <p>A pod can only serve requests once it has a node to run on, has downloaded its image and has passed its readiness check. See how to <TrackedLink to="/kubernetes-scaling#scaling-delay" eventName="Service Click" eventSource="scaling-delay-example">measure the delay from scheduling to readiness</TrackedLink> before choosing when to add capacity.</p>
       <div className="overflow-x-auto" role="region" aria-label="Scaling method comparison" tabIndex={0}>
         <table>
           <thead><tr><th scope="col">Method</th><th scope="col">Useful when</th><th scope="col">Main trade-off</th></tr></thead>
@@ -158,7 +158,7 @@ kubectl --context="$TEST_CONTEXT" -n scaling-test get hpa checkout-schedule --wa
       </ul>
       <p>A <a href="https://kubernetes.io/docs/concepts/workloads/pods/disruptions/">PodDisruptionBudget</a> limits certain voluntary disruptions, but it does not protect against every failure or control a workload’s replica scale-down. Review application shutdown, workload scaling and node disruption separately.</p>
       <p>If the trial misses the agreed response-time or error limits, stop the new schedule or forecast and restore the previous scaling configuration. Confirm healthy capacity before removing extra nodes. Record the result so the next change starts from evidence.</p>
-      <p>For the underlying resource and HPA settings, read the <TrackedLink to="/blog/kubernetes-scaling-best-practices" eventName="Article Click" eventSource="scheduled-scaling-foundations">Kubernetes scaling guide</TrackedLink>. For help applying this to an existing cluster, <TrackedLink to="/kubernetes-scaling" eventName="Service Click" eventSource="scheduled-scaling-service">see our Kubernetes review</TrackedLink> or <TrackedLink to="/contact?focus=kubernetes" eventSource="scheduled-scaling-enquiry">tell us about your next traffic peak</TrackedLink>.</p>
+      <p>For the underlying resource and HPA settings, read the <TrackedLink to="/blog/kubernetes-scaling-best-practices" eventName="Article Click" eventSource="scheduled-scaling-foundations">Kubernetes scaling guide</TrackedLink>. For help applying this to an existing cluster, <TrackedLink to="/kubernetes-scaling#review-scope" eventName="Service Click" eventSource="scheduled-scaling-service">see our Kubernetes review</TrackedLink> or <TrackedLink to="/contact?focus=kubernetes" eventSource="scheduled-scaling-enquiry">tell us about your next traffic peak</TrackedLink>.</p>
     </InsightArticle>
   </>;
 }

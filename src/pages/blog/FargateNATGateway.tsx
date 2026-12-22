@@ -1,21 +1,24 @@
 import { ArrowDownIcon as ArrowDown, ArrowRightIcon as ArrowRight } from "@phosphor-icons/react";
+import GuideExample from "@/components/GuideExample";
 import InsightArticle from "@/components/InsightArticle";
 import SEO from "@/components/SEO";
 import TrackedLink from "@/components/TrackedLink";
 import FargateNetworkCalculator from "@/components/FargateNetworkCalculator";
-import { articleSchema, breadcrumbSchema } from "@/lib/seo";
+import { articleSchema, breadcrumbSchema, SITE_URL } from "@/lib/seo";
 import costExample from "@/content/examples/fargate_network_costs.py?raw";
 import endpointExample from "@/content/examples/fargate-endpoints/main.tf?raw";
 import endpointTests from "@/content/examples/fargate-endpoints/endpoints.tftest.hcl?raw";
 
+const image = `${SITE_URL}/images/og/fargate-network-costs.png`;
+const imageAlt = "Monthly Fargate networking costs for AWS traffic alone and for an application that also calls a public API.";
 const path = "/blog/ecs-fargate-nat-gateway-vpc-endpoints";
 const title = "Does your ECS Fargate app need a NAT gateway?";
-const description = "Compare ECS Fargate NAT gateway and VPC endpoint costs with a calculator, network diagrams and tested examples. Check when private endpoints lower your bill.";
+const description = "Compare AWS NAT Gateway and VPC endpoint costs for ECS Fargate. Enter your traffic and Availability Zones to find monthly costs and the break-even point.";
 const toc = [
+  { id: "cost-calculator", label: "Calculate your networking costs" },
   { id: "map-connections", label: "Map the connections" },
   { id: "network-designs", label: "Compare the network designs" },
   { id: "cost-comparison", label: "Compare monthly costs" },
-  { id: "cost-calculator", label: "Calculate your networking costs" },
   { id: "run-calculation", label: "Run the cost example" },
   { id: "terraform-example", label: "Check the Terraform example" },
   { id: "check-connectivity", label: "Test the connections" },
@@ -50,21 +53,23 @@ function NetworkDiagram({ endpoints }: { endpoints: boolean }) {
 
 export default function FargateNATGateway() {
   return <>
-    <SEO title="ECS Fargate: NAT Gateway vs VPC Endpoints | Anrotex" description={description} path={path} type="article" structuredData={[
-      articleSchema({ headline: title, description, path, datePublished: "2026-11-28", dateModified: "2026-12-08", reviewed: false }),
+    <SEO title="NAT Gateway vs VPC Endpoints Cost Calculator | Anrotex" description={description} path={path} type="article" image={image} imageAlt={imageAlt} structuredData={[
+      articleSchema({ headline: title, description, path, image, datePublished: "2026-11-28", dateModified: "2026-12-22", reviewed: false }),
       breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Insights", path: "/blog" }, { name: "Fargate networking costs", path }]),
     ]} />
     <InsightArticle eyebrow="ECS Fargate networking" title={title}
-      description="Your containers need images, logs, secrets and sometimes an external API. Follow those connections before deciding whether a NAT gateway or private endpoints make sense."
-      published="28 November 2026" updated="8 December 2026" readTime="14 minute read" reviewed={false} toc={toc}
+      description="A private endpoint can replace some routes to AWS. If your app also calls a public API, keeping the NAT gateway can change which option costs less."
+      introActions={<a href="#cost-calculator" className="mt-5 inline-flex min-h-11 items-center font-semibold underline underline-offset-4">Compare monthly networking costs</a>}
+      published="28 November 2026" updated="22 December 2026" readTime="14 minute read" reviewed={false} toc={toc}
       ctaTitle="Review your AWS costs and connections." ctaDescription="Our US$500 infrastructure review covers one workload, one account and region, and up to 20 agreed resources. Changes are scoped separately."
       ctaHref="/contact?focus=aws-review" ctaLabel="Discuss an AWS review">
+
+      <FargateNetworkCalculator />
 
       <div className="rounded-3xl border border-brand-navy/15 bg-brand-mint/40 p-6 md:p-8">
         <p className="!mt-0"><strong>A Fargate task does not always need a NAT gateway. It needs a working route to every service it uses.</strong></p>
         <p>Private endpoints can cover supported AWS services. If your IPv4-only application also calls a public payment, email or other external API, those endpoints alone are not enough. Keep an appropriate outbound route.</p>
         <p>In the example below, replacing NAT with four interface endpoints lowers the monthly networking subtotal from <strong>US$77.50 to US$59.40</strong>. Keeping NAT and adding those endpoints raises the external-API design from <strong>US$78.40 to US$133.30</strong>. The connections you need determine which comparison applies.</p>
-        <p><a href="#cost-calculator">Calculate the costs for your application</a> by changing the traffic, number of AZs and endpoint services.</p>
       </div>
 
       <h2 id="map-connections">Start with the application’s connections</h2>
@@ -118,7 +123,8 @@ export default function FargateNATGateway() {
       <p>If NAT must remain, moving eligible traffic from US$0.045 to US$0.01 per GB saves US$0.035 per GB in processing. Four endpoints across two AZs add US$58.40 per month. That needs about <strong>1,669 GB per month</strong> of eligible traffic to cover the added endpoint hours: <code>58.40 ÷ 0.035</code>. This threshold excludes transfer differences and assumes the same pricing tier.</p>
       <p>A smaller endpoint set has a different threshold. For example, routing image layers through the S3 gateway can avoid NAT processing without adding interface endpoint hours for that S3 traffic. Choose endpoints for their access requirements as well as their cost. Keep a required private connection even when it is not the cheapest option.</p>
 
-      <FargateNetworkCalculator />
+      <GuideExample image={image} imageAlt={imageAlt} section={path + "#cost-calculator"}
+        summary="In Ohio, with two zones, 730 hours and 100 GB of eligible AWS traffic, replacing two NAT gateways with four interface endpoints lowers the monthly network estimate from US$77.50 to US$59.40. If a public API adds 20 GB and you keep both gateways, adding the endpoints raises the estimate from US$78.40 to US$133.30. Both designs use an S3 gateway endpoint." />
 
       <h2 id="run-calculation">Run the cost calculation on your computer</h2>
       <p>Save this as <code>fargate_network_costs.py</code> and run it with Python 3. It makes no network requests and needs no AWS credentials. Read the <a href="/downloads-policy">code usage and safe-use terms</a> before using the examples.</p>
@@ -170,7 +176,7 @@ terraform test`}</code></pre>
         <li><strong>Unclear dependencies:</strong> map connections and test them before changing routes. Record expected charges and compare billed usage after the change.</li>
       </ul>
       <p>Use our <TrackedLink to="/blog/reduce-aws-costs#worksheet" eventName="Article Click" eventSource="fargate-network-worksheet">AWS cost-review worksheet</TrackedLink> to record the traffic, proposed change, owner and checks. For new ECS infrastructure, see the <TrackedLink to="/terraform-aws" eventName="Service Click" eventSource="fargate-network-foundation">Terraform AWS Foundation</TrackedLink>.</p>
-      <p>For an existing workload, our <TrackedLink to="/services#aws-review" eventName="Service Click" eventSource="fargate-network-review">US$500 AWS Infrastructure Review</TrackedLink> covers one account and region, and up to 20 agreed resources. It provides findings and a practical action plan; implementation is scoped separately. <TrackedLink to="/aws-review-preview" eventName="Service Click" eventSource="fargate-network-preview">Preview the findings and action plan.</TrackedLink></p>
+      <p>For an existing workload, our <TrackedLink to="/aws-cost-optimization#aws-review" eventName="Service Click" eventSource="fargate-network-review">US$500 AWS Infrastructure Review</TrackedLink> covers one account and region, and up to 20 agreed resources. It provides findings and a practical action plan; implementation is scoped separately. <TrackedLink to="/aws-review-preview" eventName="Service Click" eventSource="fargate-network-preview">Preview the findings and action plan.</TrackedLink></p>
       <p><TrackedLink to="/contact?focus=aws-review" eventSource="fargate-network-enquiry" className="inline-flex rounded-full bg-brand-navy px-6 py-3 font-bold !text-brand-off-white !no-underline">Discuss your AWS networking costs</TrackedLink></p>
     </InsightArticle>
   </>;

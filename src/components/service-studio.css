@@ -6,6 +6,10 @@
 .service-opening-copy { position:relative; z-index:1; width:49%; padding:52px 0 60px; }
 .service-eyebrow { margin-bottom:24px; font-size:13px; line-height:20px; color:#6b4932; }
 .service-opening h1 { max-width:11.5ch; font-size:clamp(48px,5.6vw,80px); font-weight:600; line-height:1.02; letter-spacing:-.065em; text-wrap:balance; color:#171613; }
+.service-opening h1.service-long-title { max-width:16ch; font-size:clamp(36px,4.35vw,68px); letter-spacing:-.055em; line-height:1.06; }
+@media (max-width:767px) {
+  .service-opening h1.service-long-title { font-size:clamp(31px,8.5vw,49px); }
+}
 .service-introduction { margin-top:28px; max-width:42ch; font-size:18px; line-height:29px; color:#514b42; }
 .service-opening-actions { display:flex; flex-wrap:wrap; gap:22px 28px; align-items:center; margin-top:30px; }
 .service-opening-actions .studio-button { background:#27231e; border:1px solid #665443; padding-left:18px; font-size:14px; min-height:50px; }

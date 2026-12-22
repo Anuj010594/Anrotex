@@ -33,11 +33,11 @@ const posts = [
     topic: "EC2 costs",
     problem: "Find why charges continue after an instance stops.",
     title: "Stopped EC2 Instances Still Costing Money?",
-    description: "Trace EBS, snapshot, Elastic IP and commitment charges, work through a monthly cost example and check what is safe to remove.",
+    description: "Calculate EBS, snapshot and public IPv4 charges, then match each charge to the resource on your bill.",
     link: "/blog/stopped-ec2-instance-charges",
     sections: [
       { id: "find-the-charge", label: "Find the remaining charge" },
-      { id: "cost-example", label: "Work through the cost example" },
+      { id: "ec2-calculator", label: "Calculate stopped EC2 costs" },
     ],
   },
   {

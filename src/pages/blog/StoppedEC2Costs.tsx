@@ -1,16 +1,20 @@
+import GuideExample from "@/components/GuideExample";
 import InsightArticle from "@/components/InsightArticle";
 import SEO from "@/components/SEO";
+import StoppedEC2Calculator from "@/components/StoppedEC2Calculator";
 import TrackedLink from "@/components/TrackedLink";
 import { articleSchema, breadcrumbSchema, SITE_URL } from "@/lib/seo";
 import { STARTING_PROJECTS } from "@/lib/starting-projects";
 import calculation from "@/content/examples/ec2-stopped-costs.py?raw";
 
+const image = `${SITE_URL}/images/og/stopped-ec2-charges.png`;
+const imageAlt = "A 200 GB gp3 volume costs US$16.00 and a retained Elastic IP costs US$3.60 over 30 days, for a total of US$19.60.";
 const path = "/blog/stopped-ec2-instance-charges";
 const title = "Stopped EC2 instances still costing money? Check these charges.";
-const description = "Reduce your EC2 bill by tracing EBS, snapshot, Elastic IP and commitment charges after stopping an instance. Includes a cost example and cleanup checks.";
-const image = `${SITE_URL}/images/og/aws-cost-guide.png`;
+const description = "Calculate stopped EC2 instance charges for EBS volumes, snapshots and Elastic IPs. Match AWS billing codes to resources and check what you can safely remove.";
 const [review] = STARTING_PROJECTS;
 const toc = [
+  { id: "ec2-calculator", label: "Calculate remaining charges" },
   { id: "what-keeps-billing", label: "Which charges continue?" },
   { id: "find-the-charge", label: "Find the charge in AWS" },
   { id: "cost-example", label: "A stopped-instance cost example" },
@@ -24,13 +28,14 @@ const codeClass = "mt-6 overflow-x-auto rounded-2xl bg-brand-navy p-5 text-sm le
 export default function StoppedEC2Costs() {
   return <>
     <SEO title="Stopped EC2 Instance Charges: What Still Costs | Anrotex" description={description} path={path} type="article"
-      image={image} imageAlt="Cloud resources and an AWS cost-review checklist by Anrotex." imageWidth={1730} imageHeight={909} structuredData={[
-        articleSchema({ headline: title, description, path, image, datePublished: "2026-12-06", dateModified: "2026-12-16", reviewed: false }),
+      image={image} imageAlt={imageAlt} structuredData={[
+        articleSchema({ headline: title, description, path, image, datePublished: "2026-12-06", dateModified: "2026-12-22", reviewed: false }),
         breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Insights", path: "/blog" }, { name: "Stopped EC2 charges", path }]),
       ]} />
     <InsightArticle eyebrow="AWS costs" title={title}
       description="You stopped the instance, but the AWS bill kept growing. Follow the remaining charges before deciding what to remove."
-      published="6 December 2026" updated="16 December 2026" readTime="8 minute read" reviewed={false} toc={toc}
+      introActions={<a href="#ec2-calculator" className="mt-5 inline-flex min-h-11 items-center font-semibold underline underline-offset-4">Calculate your stopped EC2 costs</a>}
+      published="6 December 2026" updated="22 December 2026" readTime="8 minute read" reviewed={false} toc={toc}
       ctaTitle="Find out which AWS charges you can remove."
       ctaDescription="Tell us which workload you have stopped and which charges remain. We can agree a review of its costs, dependencies and recovery needs."
       ctaHref="/contact?focus=aws-review" ctaLabel="Discuss an AWS review">
@@ -38,6 +43,8 @@ export default function StoppedEC2Costs() {
       <p><strong>A stopped EC2 instance stops incurring instance usage charges. It does not remove its disks, backups or every resource around it.</strong> EBS volumes and retained Elastic IP addresses can continue to cost money. Existing commitments also need a separate check.</p>
       <p>This is easy to miss when you shut down a development environment or retire an old application. The instance says <code>stopped</code>, but the bill describes several different resources.</p>
       <p>To reduce your EC2 bill, start with the charge that is still growing. For a wider review of how to reduce AWS costs, use our <TrackedLink to="/blog/reduce-aws-costs" eventName="Article Click" eventSource="stopped-ec2-cost-guide">AWS cost optimization checklist</TrackedLink>.</p>
+
+      <StoppedEC2Calculator />
 
       <h2 id="what-keeps-billing">Which charges continue after you stop an EC2 instance?</h2>
       <figure className="my-8 rounded-2xl border border-brand-navy/20 p-5 md:p-7">
@@ -72,6 +79,26 @@ export default function StoppedEC2Costs() {
         <li><strong>Match the charge to a resource.</strong> Compare the billing line with the EC2, EBS or VPC inventory in that account and region.</li>
       </ol>
       <p>These filters are described in the <a href="https://docs.aws.amazon.com/cost-management/latest/userguide/ce-filtering.html">Cost Explorer reference</a>. Usage-type names may include a region prefix. Avoid adding unlike usage units together: GB-months and instance hours do not describe the same thing.</p>
+      <h3>Match the usage type to the resource</h3>
+      <p>Look for the part after the region prefix. A usage type tells you what AWS billed. Check the resource ID and dates before attributing it to a stopped instance.</p>
+      <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="AWS billing codes and console locations">
+        <table className="w-full text-left text-sm">
+          <thead><tr><th scope="col">Usage type</th><th scope="col">Charge</th><th scope="col">Where to check</th></tr></thead>
+          <tbody>
+            {[
+              ["EBS:VolumeUsage.gp3", "Provisioned gp3 disk space", "EC2 → Volumes. Match the volume ID to the instance’s Storage tab."],
+              ["EBS:VolumeUsage.gp2", "Provisioned gp2 disk space", "EC2 → Volumes. Check the size and attachment."],
+              ["EBS:VolumeUsage.io2", "Provisioned io2 disk space", "EC2 → Volumes. Check provisioned IOPS separately."],
+              ["EBS:SnapshotUsage", "Standard snapshot storage", "EC2 → Snapshots. Check the source volume and retention policy."],
+              ["PublicIPv4:IdleAddress", "Unused public IPv4 address", "EC2 → Elastic IP addresses. Check whether the address is still allocated."],
+              ["PublicIPv4:InUseAddress", "Public IPv4 address in use", "VPC → IP Address Manager → Public IP insights. Identify the associated resource."],
+            ].map(([usage, charge, location]) => <tr key={usage}>
+              <th scope="row" className="!p-2 [overflow-wrap:anywhere]">{usage}</th><td className="!p-2">{charge}</td><td className="!p-2">{location}</td>
+            </tr>)}
+          </tbody>
+        </table>
+      </div>
+      <p>See AWS’s lists of <a href="https://docs.aws.amazon.com/ebs/latest/userguide/ebs-billing-usage-reports.html">EBS usage types</a> and <a href="https://docs.aws.amazon.com/vpc/latest/userguide/vpc-billing-usage-reports.html">VPC usage types</a> for other billing codes.</p>
       <p>Keep a record of the resource, owner, current charge and proposed action in the <TrackedLink to="/blog/reduce-aws-costs#worksheet" eventName="Article Click" eventSource="stopped-ec2-worksheet">free AWS cost-review worksheet</TrackedLink>. That makes it easier to check whether the later bill changed for the reason you expected.</p>
 
       <h2 id="cost-example">A stopped instance can still leave US$19.60 in monthly charges</h2>
@@ -95,6 +122,9 @@ export default function StoppedEC2Costs() {
         <pre className={codeClass} tabIndex={0} aria-label="Python calculation for retained EC2 resources"><code className="!bg-transparent !p-0 !text-inherit">{calculation}</code></pre>
         <p>Our run returned US$16.00 for storage, US$3.60 for the address and US$19.60 in total. Compare the estimate with your actual billing lines. See the <TrackedLink to="/downloads-policy" eventName="Article Click" eventSource="stopped-ec2-code-terms">sample code terms</TrackedLink> before adapting it.</p>
       </details>
+
+      <GuideExample image={image} imageAlt={imageAlt} section={path + "#cost-example"}
+        summary="Stopping an EC2 instance can leave storage and address charges on your bill. At US$0.08 per GB-month and US$0.005 per address-hour, a 200 GB gp3 volume and one retained Elastic IP cost US$19.60 over 30 days. Check who needs each resource before you remove it." />
 
       <h2 id="check-resources">Check what you still need before removing it</h2>
       <h3>EBS volumes and snapshots</h3>

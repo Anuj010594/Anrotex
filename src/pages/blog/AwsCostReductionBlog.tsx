@@ -1,5 +1,6 @@
 import { ArrowRightIcon as ArrowRight, DownloadSimpleIcon as Download } from "@phosphor-icons/react";
 import { Link } from "react-router-dom";
+import GuideExample from "@/components/GuideExample";
 import InsightArticle from "@/components/InsightArticle";
 import SEO from "@/components/SEO";
 import TrackedLink from "@/components/TrackedLink";
@@ -7,7 +8,8 @@ import DownloadNotice from "@/components/DownloadNotice";
 import { articleSchema, breadcrumbSchema, SITE_URL } from "@/lib/seo";
 import { STARTING_PROJECTS } from "@/lib/starting-projects";
 
-const sharingImage = `${SITE_URL}/images/og/aws-cost-guide.png`;
+const image = `${SITE_URL}/images/og/aws-cost-worksheet.png`;
+const imageAlt = "Three EC2 instances cost an estimated US$372.30 per month at the current size and US$186.15 at the smaller size. Test peak traffic and failover before switching.";
 const [awsReview] = STARTING_PROJECTS;
 const description = "Compare two EC2 sizes in a free AWS cost worksheet. See how three instances could cost US$186.15 less per month and what to test before resizing.";
 
@@ -70,18 +72,15 @@ export default function AwsCostReductionBlog() {
         description={description}
         path="/blog/reduce-aws-costs"
         type="article"
-        image={sharingImage}
-        imageAlt="Cloud resources and an AWS cost-review checklist by Anrotex."
-        imageWidth={1730}
-        imageHeight={909}
+        image={image} imageAlt={imageAlt}
         structuredData={[
           articleSchema({
-            image: sharingImage,
+            image,
             headline: "How to reduce AWS costs: a practical checklist",
             description,
             path: "/blog/reduce-aws-costs",
             datePublished: "2026-06-16",
-            dateModified: "2026-12-14",
+            dateModified: "2026-12-22",
           }),
           breadcrumbSchema([
             { name: "Home", path: "/" },
@@ -105,7 +104,7 @@ export default function AwsCostReductionBlog() {
           </>
         }
         published="16 June 2026"
-        updated="14 December 2026"
+        updated="22 December 2026"
         readTime="16 minute read"
         toc={toc}
         ctaTitle="Want help with your AWS bill?"
@@ -181,6 +180,7 @@ export default function AwsCostReductionBlog() {
             <li><strong>Results:</strong> costs before and after, cost per workload unit, and the next action.</li>
           </ul>
           <WorksheetDownloads />
+          <p>Want an engineer to check your figures? <TrackedLink to="/aws-cost-optimization#aws-review" eventName="Service Click" eventSource="worksheet-review-scope">See what the US$500 AWS review covers</TrackedLink> or <TrackedLink to="/contact?focus=aws-review" eventSource="worksheet-review-enquiry">request a review of one workload</TrackedLink>.</p>
           <p>The completed example includes the EC2 rates, calculation and checks. Use the Results sheet to record your measurements after rollout.</p>
           <DownloadNotice />
         </section>
@@ -467,6 +467,9 @@ export default function AwsCostReductionBlog() {
             Hours vary by month. Use your actual region, operating system, rates and running hours.
           </p>
         </div>
+        <GuideExample image={image} imageAlt={imageAlt} section="/blog/reduce-aws-costs#worksheet"
+          summary="For three Linux instances running 730 hours each in Ohio, switching from c6i.xlarge to c6i.large would halve the monthly On-Demand compute estimate from US$372.30 to US$186.15. Test how the smaller instances handle peak traffic and a failure before you resize." />
+
         <h3>What happens to the rest of the bill?</h3>
         <ul>
           <li><strong>EBS volumes and snapshots:</strong> keeping the same storage and retention leaves those charges in place.</li>

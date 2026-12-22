@@ -55,11 +55,11 @@ export default function CloudRunMinimumInstances() {
     <SEO title="Cloud Run Minimum Instances Cost Calculator | Anrotex" description={description} path={path} type="article"
       image={image} imageAlt="Cloud Run in Iowa for 30 idle days. One vCPU costs US$6.48 and 512 MiB of memory costs US$3.24 before free allowances."
       structuredData={[
-        articleSchema({ headline: title, description, path, image, datePublished: "2026-12-18", dateModified: "2026-12-18", reviewed: false }),
+        articleSchema({ headline: title, description, path, image, datePublished: "2026-12-18", dateModified: "2026-12-22", reviewed: false }),
         breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Insights", path: "/blog" }, { name: "Cloud Run costs", path }]),
       ]} />
     <InsightArticle eyebrow="Google Cloud costs" title={title} description="Your API is fast all day. The first call after lunch takes three seconds. Would you pay about ten dollars a month to keep an instance ready?"
-      published="18 December 2026" updated="18 December 2026" reviewed={false} readTime="5 minute read" toc={toc}
+      published="18 December 2026" updated="22 December 2026" reviewed={false} readTime="5 minute read" toc={toc}
       ctaTitle="Is the delay worth paying for?" ctaDescription="We can compare cold starts, active time and cost across your Cloud Run services." ctaHref="/contact?cloud=gcp&focus=cost-review" ctaLabel="Discuss a Google Cloud cost review">
       <p>In Iowa, one idle Cloud Run instance with one vCPU and 512 MiB of memory costs <strong>US$9.72 over 30 days</strong> at request-based list prices, before free allowances. With zero minimum instances, idle time costs nothing under the same billing mode.</p>
       <p>The first thing to check is whether an instance startup caused the delay. A slow database connection or a third-party call can leave customers waiting even if you keep a container warm.</p>
@@ -74,6 +74,7 @@ export default function CloudRunMinimumInstances() {
       <h2 className="scroll-mt-28" id="calculator">Cloud Run pricing calculator</h2>
       <p>Compare the same traffic on one revision with a minimum of zero or one. For a small API active for 20 hours, the difference is the other 700 hours. At 100,000 requests the estimate moves from <strong>US$1.86 to US$11.31</strong>. Keeping the instance warm adds US$9.45.</p>
       <Calculator />
+      <p>Comparing several services? <TrackedLink to="/google-cloud-consulting#cost-review" eventName="Service Click" eventSource="cloud-run-calculator-review">See how we review Cloud Run costs</TrackedLink>.</p>
       <p>Use billable active time for one instance, including startup and shutdown. Ten requests can run at the same time. Adding all ten response times would count some seconds more than once. This estimate holds active time constant and assumes no extra instances, overlapping revisions or startup CPU boost.</p>
       <p>The calculator shows cost before discounts, networking, builds, storage and taxes. Google applies monthly free allowances across the billing account. For request-based billing these are based on 180,000 active vCPU-seconds, 360,000 GiB-seconds and two million requests at the Iowa rates. Other services can use that allowance first. Check billing credits before assuming the full amount will appear on your invoice.</p>
       <h2 id="timing">Check the first request after a quiet period</h2>

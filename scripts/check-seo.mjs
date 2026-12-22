@@ -20,15 +20,19 @@ const readAsset = async (path) => {
     checkedAssets.add(path);
   }
 };
+const exampleImages = new Map([
+  ["/blog/reduce-aws-costs", "/images/og/aws-cost-worksheet.png"],
+  ["/blog/stopped-ec2-instance-charges", "/images/og/stopped-ec2-charges.png"],
+  ["/blog/ecs-fargate-nat-gateway-vpc-endpoints", "/images/og/fargate-network-costs.png"],
+  ["/blog/aws-lambda-rollback-github-actions", "/images/og/lambda-rollback.png"],
+]);
 const guideImages = new Map([
-  ["/blog/reduce-aws-costs", "/images/og/aws-cost-guide.png"],
-  ["/blog/stopped-ec2-instance-charges", "/images/og/aws-cost-guide.png"],
+  ...exampleImages,
   ["/azure-consulting", "/images/og/azure-consulting.png"],
   ["/google-cloud-consulting", "/images/og/gcp-consulting.png"],
   ["/blog/cloud-run-minimum-instances-cost", "/images/og/cloud-run-minimum-instances.png"],
   ["/blog/azure-vm-stopped-vs-deallocated", "/images/og/azure-vm-billing.png"],
   ["/blog/cicd-best-practices", "/images/og/cicd-guide.png"],
-  ["/blog/aws-lambda-rollback-github-actions", "/images/og/cicd-guide.png"],
   ["/blog/kubernetes-scaling-best-practices", "/images/og/kubernetes-scaling-guide.png"],
 ]);
 const reviewedGuides = new Set([
@@ -126,6 +130,13 @@ for (const url of urls) {
   assert(imageAlt, `Missing image description: ${url.pathname}`);
   assert(html.includes(`name="twitter:image:alt" content="${imageAlt}"`), `Mismatched image descriptions: ${url.pathname}`);
   const png = await readFile(`dist${new URL(image).pathname}`);
+  if (exampleImages.has(url.pathname)) {
+    const diagram = exampleImages.get(url.pathname);
+    assert.equal(png.readUInt32BE(16), 1200);
+    assert.equal(png.readUInt32BE(20), 630);
+    assert(html.includes('id="example-summary"') && html.includes('Copy summary and link'));
+    assert(html.includes(`src="${diagram}"`) && html.includes(`href="${diagram}" download`), `Missing diagram on ${url.pathname}`);
+  }
   assert.equal(png.subarray(0, 8).toString("hex"), "89504e470d0a1a0a", `Invalid PNG: ${image}`);
   assert(html.includes(`property="og:image:width" content="${png.readUInt32BE(16)}"`), `Wrong image width: ${url.pathname}`);
   assert(html.includes(`property="og:image:height" content="${png.readUInt32BE(20)}"`), `Wrong image height: ${url.pathname}`);
@@ -136,7 +147,19 @@ for (const url of urls) {
     schemaTypes.add(schema["@type"]);
     if (schema["@id"] === `${url.href}#webpage`) assert.equal(schema.url, url.href, `Wrong structured page URL: ${url.pathname}`);
     if (schema["@type"] === "BlogPosting") {
-      if (["/blog/reduce-aws-costs", "/blog/fixed-price-aws-cost-audit", "/blog/scheduled-predictive-kubernetes-autoscaling",
+      if (url.pathname === "/blog/aws-lambda-rollback-github-actions") {
+        const video = schema.video;
+        assert.equal(video?.["@type"], "VideoObject");
+        assert.equal(video["@id"], url.href + "#watch-rollback");
+        assert.equal(video.uploadDate, "2026-11-23");
+        assert.equal(video.duration, "PT1M12S");
+        assert(video.name && video.description.includes("simulated AWS responses"));
+        for (const [attr, value] of [["poster", video.thumbnailUrl], ["src", video.contentUrl]]) {
+          assert.equal(new URL(value).origin, url.origin);
+          assert(html.includes(`${attr}="${new URL(value).pathname}"`), "Video schema must match the player");
+        }
+      }
+      if (exampleImages.has(url.pathname) || ["/blog/fixed-price-aws-cost-audit", "/blog/scheduled-predictive-kubernetes-autoscaling",
         "/blog/ecs-fargate-task-keeps-stopping", "/blog/github-actions-aws-oidc-trust-policy"].includes(url.pathname)) {
         const modified = sitemapDates.get(url.href);
         assert(modified, "Missing article modification date");
@@ -264,7 +287,7 @@ for (const [slug, cloud] of [["azure-consulting", "azure"], ["google-cloud-consu
   assert(services.indexOf('href="/' + slug + '"') >= 0 && services.indexOf('href="/' + slug + '"') < services.indexOf('class="project-comparison"'));
 }
 const azureVM = await readFile("dist/blog/azure-vm-stopped-vs-deallocated/index.html", "utf8");
-for (const phrase of ["US$44.60", "US$8.60", "US$16.60", "PowerState/deallocated", 'href="/azure-consulting"', 'href="/contact?cloud=azure&amp;focus=cost-review"']) {
+for (const phrase of ["US$44.60", "US$8.60", "US$16.60", "PowerState/deallocated", 'href="/azure-consulting#cost-review"', 'href="/contact?cloud=azure&amp;focus=cost-review"']) {
   assert(azureVM.includes(phrase), "Missing Azure billing detail " + phrase);
 }
 const comparison = services.match(/<nav class="project-comparison"[^>]*>(.*?)<\/nav>/s)?.[1];
@@ -358,6 +381,24 @@ for (const html of [blog, terraform, awsGuide, ecsGuide]) {
 }
 for (const html of [homepage, terraform, awsGuide, await readFile("dist/aws-cost-optimization/index.html", "utf8")]) {
   assert(html.includes('href="/blog/ecs-fargate-nat-gateway-vpc-endpoints#cost-calculator"'), "Calculator links must lead directly to the estimate");
+}
+const ec2Guide = await readFile("dist/blog/stopped-ec2-instance-charges/index.html", "utf8");
+for (const marker of ['id="ec2-calculator"', 'id="ec2-volumeGb"', 'id="ec2-snapshots"', 'id="ec2-addresses"', 'id="ec2-days"', "US$19.60", "PublicIPv4:IdleAddress", "EBS:SnapshotUsage", "EBS:VolumeUsage.gp3"]) {
+  assert(ec2Guide.includes(marker), "Missing stopped EC2 calculator detail " + marker);
+}
+assert(networkGuide.includes("NAT Gateway vs VPC Endpoints Cost Calculator") && networkGuide.indexOf('id="cost-calculator"') < networkGuide.indexOf('id="map-connections"'));
+assert(networkGuide.includes("Copy estimate link") && networkGuide.includes('download="fargate-network-costs.csv"'));
+assert(aws.includes("AWS cost optimization and infrastructure reviews") && aws.includes("Account-wide AWS cost audit"));
+assert(clusterService.includes("Kubernetes consulting and autoscaling services") && clusterService.includes('id="scaling-delay"'));
+for (const [source, destination] of [
+  [networkGuide, "/aws-cost-optimization#aws-review"], [awsGuide, "/aws-cost-optimization#aws-review"],
+  [awsGuide, "/contact?focus=aws-review"], [lambdaGuide, "/ci-cd-automation#cicd-setup"],
+  [replayGuide, "/kubernetes-scaling#scaling-delay"], [cloudRun, "/google-cloud-consulting#cost-review"],
+  [azureVM, "/azure-consulting#cost-review"], [aws, "/blog/stopped-ec2-instance-charges#ec2-calculator"],
+]) {
+  assert(source.includes('href="' + destination + '"'), "Missing contextual link to " + destination);
+  const [path, anchor] = destination.split("#");
+  if (anchor) assert((await readFile("dist" + path + "/index.html", "utf8")).includes('id="' + anchor + '"'), "Missing anchor at " + destination);
 }
 assert(networkGuide.includes('id="cost-calculator"'), "Calculator links need a matching destination");
 assert(networkGuide.includes('href="/contact?focus=aws-review"') && networkGuide.includes('href="/aws-review-preview"'), "Networking guide must lead to the review and preview");

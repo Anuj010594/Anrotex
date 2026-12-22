@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { ArrowDownIcon as ArrowDown, DownloadSimpleIcon as Download } from "@phosphor-icons/react";
+import GuideExample from "@/components/GuideExample";
 import InsightArticle from "@/components/InsightArticle";
 import SEO from "@/components/SEO";
 import TrackedLink from "@/components/TrackedLink";
@@ -8,10 +9,11 @@ import DownloadNotice from "@/components/DownloadNotice";
 import releaseSource from "../../../public/downloads/lambda-rollback/release.py?raw";
 import testSource from "../../../public/downloads/lambda-rollback/test_release.py?raw";
 
+const image = `${SITE_URL}/images/og/lambda-rollback.png`;
+const imageAlt = "Version 8 passes initial checks, the API returns HTTP 500 and the script restores version 7. A separate check verifies recovery.";
 const path = "/blog/aws-lambda-rollback-github-actions";
 const title = "AWS Lambda Deployment Rollback with GitHub Actions";
 const description = "Learn how to check an AWS Lambda release and switch back when it fails. Includes Python code, GitHub Actions steps and tests you can run on your computer.";
-const sharingImage = `${SITE_URL}/images/og/cicd-guide.png`;
 const releaseCode = releaseSource.slice(releaseSource.indexOf("def release("), releaseSource.indexOf('\n\ndef main('));
 const rollbackTest = testSource.slice(testSource.indexOf("    def test_gateway_failure"), testSource.indexOf("    def test_concurrent_alias"));
 const workflow = `release:
@@ -50,11 +52,23 @@ function Code({ label, children }: { label: string; children: ReactNode }) {
 
 export default function LambdaDeploymentRollback() {
   return <>
-    <SEO title={`${title} | Anrotex`} description={description} path={path} type="article" image={sharingImage} imageAlt="CI/CD from pull request to production — a release pipeline with a recovery path, by Anrotex." imageWidth={1731} imageHeight={909} structuredData={[
-      articleSchema({ headline: title, description, path, datePublished: "2026-11-03", dateModified: "2026-11-23", image: sharingImage }),
+    <SEO title={`${title} | Anrotex`} description={description} path={path} type="article" image={image} imageAlt={imageAlt} structuredData={[
+      {
+        ...articleSchema({ headline: title, description, path, datePublished: "2026-11-03", dateModified: "2026-12-22", image }),
+        video: {
+          "@type": "VideoObject",
+          "@id": `${SITE_URL}${path}#watch-rollback`,
+          name: "AWS Lambda rollback with GitHub Actions",
+          description: "A local test with simulated AWS responses shows an API failure on version 8, the switch back to version 7 and a separate recovery check.",
+          thumbnailUrl: `${SITE_URL}/media/lambda-rollback/rollback-poster.jpg`,
+          contentUrl: `${SITE_URL}/media/lambda-rollback/rollback-walkthrough.mp4`,
+          uploadDate: "2026-11-23",
+          duration: "PT1M12S",
+        },
+      },
       breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Insights", path: "/blog" }, { name: "Lambda deployment rollback", path }]),
     ]} />
-    <InsightArticle eyebrow="AWS deployments" title={title} description="Check that a new version works before sending users to it. If the release fails, have a clear way to switch back to the previous version." published="3 November 2026" updated="23 November 2026" readTime="12 minute read" toc={toc} ctaTitle="Make releases easier to manage." ctaDescription="Set up a release process for one application in your existing AWS test environment. Get checks, a rollback test and clear instructions for your team." ctaHref="/services#cicd-setup" ctaLabel="See the US$1,500 pipeline setup">
+    <InsightArticle eyebrow="AWS deployments" title={title} description="Check that a new version works before sending users to it. If the release fails, have a clear way to switch back to the previous version." published="3 November 2026" updated="22 December 2026" readTime="12 minute read" toc={toc} ctaTitle="Make releases easier to manage." ctaDescription="Set up a release process for one application in your existing AWS test environment. Get checks, a rollback test and clear instructions for your team." ctaHref="/ci-cd-automation#cicd-setup" ctaLabel="See the US$1,500 pipeline setup">
       <p>A deployment can finish without errors while the application still fails for users. The new code might be running, but can it save data, read it back and allow the right people to use it?</p>
       <p>This guide explains how to check an AWS Lambda release and switch back to the previous version when those checks fail. Switching back is called a <strong>rollback</strong>. We use Python code from Anrotex's <TrackedLink to="/portfolio/cloud-operations" eventName="Case Study Click" eventSource="lambda-guide-project">Cloud Operations project</TrackedLink> and show how it connects to GitHub Actions.</p>
       <p>You can also <a href="#test-rollback">download the tests to run on your computer</a>. They let you try the release and safety checks without an AWS account.</p>
@@ -62,7 +76,7 @@ export default function LambdaDeploymentRollback() {
       <h2 id="watch-rollback">Watch a failed release switch back</h2>
       <p>This 72-second walkthrough follows a test of the code in this guide. It runs on a computer with simulated AWS responses, so you can see the steps without creating cloud resources.</p>
       <figure className="mx-auto my-8 max-w-lg">
-        <video controls playsInline preload="none" width={1080} height={1350} poster="/media/lambda-rollback/rollback-poster.jpg" aria-label="Lambda rollback walkthrough, with text on screen and no audio" aria-describedby="rollback-video-caption" className="aspect-[4/5] w-full rounded-2xl bg-brand-navy">
+        <video data-rollback-demo="" controls playsInline preload="none" width={1080} height={1350} poster="/media/lambda-rollback/rollback-poster.jpg" aria-label="Lambda rollback walkthrough, with text on screen and no audio" aria-describedby="rollback-video-caption" className="aspect-[4/5] w-full rounded-2xl bg-brand-navy">
           <source src="/media/lambda-rollback/rollback-walkthrough.mp4" type="video/mp4" />
           <a href="/media/lambda-rollback/rollback-walkthrough.mp4">Download the Lambda rollback video</a>
         </video>
@@ -79,7 +93,10 @@ export default function LambdaDeploymentRollback() {
         </ol>
         <p>The download includes the code, instructions and 23 local tests. Use a separate test environment before connecting it to AWS.</p>
       </details>
-      <p><TrackedLink to="/services#cicd-setup" eventName="Service Click" eventSource="lambda-walkthrough-pipeline">See the US$1,500 pipeline setup</TrackedLink> for one application in your existing AWS test environment.</p>
+      <GuideExample image={image} imageAlt={imageAlt} section={path + "#watch-rollback"}
+        summary="In this local test, Lambda version 8 passes its first checks. When the API returns HTTP 500, the script switches traffic back to version 7. Separate checks confirm that users can save and read data again. The release still counts as failed. The video uses simulated AWS responses." />
+
+      <p><TrackedLink to="/ci-cd-automation#cicd-setup" eventName="Service Click" eventSource="lambda-walkthrough-pipeline">See the US$1,500 pipeline setup</TrackedLink> for one application in your existing AWS test environment.</p>
 
       <h2 id="release-path">1. Keep the working version available</h2>
       <p>Keep the current version running while you check the new one. Lambda supports this through an <strong>alias</strong>: a name that points to a particular version of your code. In this example, that name is <code>live</code>.</p>
@@ -189,7 +206,7 @@ export default function LambdaDeploymentRollback() {
         <li>Practise recovery when the release job stops or someone else changes the alias. Check its current version and revision, switch to the approved version, then test the application.</li>
       </ol>
       <p>This script tries to switch back after the first failed check through API Gateway. Temporary errors or a delay in the version switch could trigger that action too. Decide how long checks should wait and how many retries your application needs. If you want to move users gradually between versions, use a release approach designed for that and test it separately.</p>
-      <div className="mt-10 rounded-3xl bg-brand-mint/60 p-6 md:p-8"><h2 className="!pt-0">Make your next release easier to manage</h2><p>The <TrackedLink to="/services#cicd-setup" eventName="Service Click" eventSource="lambda-guide-offer">US$1,500 CI/CD Pipeline Setup</TrackedLink> covers one application and one repository, deploying to an existing AWS test environment. We agree what to check and how to recover before starting the work.</p><p><TrackedLink to="/contact?focus=cicd-setup" eventSource="lambda-guide-enquiry">Discuss your pipeline setup</TrackedLink>, or use the <TrackedLink to="/blog/cicd-best-practices#release-kit" eventName="Article Click" eventSource="lambda-guide-checklist">release checklist</TrackedLink> to record the steps, who handles the release and what to do if it fails.</p></div>
+      <div className="mt-10 rounded-3xl bg-brand-mint/60 p-6 md:p-8"><h2 className="!pt-0">Make your next release easier to manage</h2><p>The <TrackedLink to="/ci-cd-automation#cicd-setup" eventName="Service Click" eventSource="lambda-guide-offer">US$1,500 CI/CD Pipeline Setup</TrackedLink> covers one application and one repository, deploying to an existing AWS test environment. We agree what to check and how to recover before starting the work.</p><p><TrackedLink to="/contact?focus=cicd-setup" eventSource="lambda-guide-enquiry">Discuss your pipeline setup</TrackedLink>, or use the <TrackedLink to="/blog/cicd-best-practices#release-kit" eventName="Article Click" eventSource="lambda-guide-checklist">release checklist</TrackedLink> to record the steps, who handles the release and what to do if it fails.</p></div>
     </InsightArticle>
   </>;
 }

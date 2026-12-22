@@ -48,3 +48,47 @@ export function calculateNetworkCosts(values: NetworkCostValues, needsPublicIpv4
     },
   };
 }
+
+export const networkPresets = [
+  { label: "Small app", awsGb: "25", internetGb: "0" },
+  { label: "Growing app", awsGb: "500", internetGb: "20" },
+  { label: "High traffic", awsGb: "2000", internetGb: "20" },
+];
+
+// Keep the field order stable for links saved by readers.
+const linkFields: NetworkCostField[] = [
+  "zones", "services", "hours", "awsGb", "internetGb",
+  "natHourly", "ipv4Hourly", "natPerGb", "endpointHourly", "endpointPerGb",
+];
+
+export function networkLink(values: NetworkCostValues, needsPublicIpv4: boolean) {
+  return ["v1", Number(needsPublicIpv4), ...linkFields.map(key => Number(values[key]))].join(",");
+}
+
+export function readNetworkLink(encoded: string) {
+  if (encoded.length > 320) return null;
+  const [version, flag, ...numbers] = encoded.split(",");
+  if (version !== "v1" || !/^[01]$/.test(flag) || numbers.length !== linkFields.length ||
+    numbers.some(value => !/^\d+(?:\.\d+)?(?:e-\d+)?$/.test(value))) return null;
+  const values = Object.fromEntries(linkFields.map((key, i) => [key, numbers[i]])) as NetworkCostValues;
+  const needsPublicIpv4 = flag === "1";
+  if ((!needsPublicIpv4 && Number(values.internetGb)) || !calculateNetworkCosts(values, needsPublicIpv4).costs) return null;
+  return { values, needsPublicIpv4 };
+}
+
+export function networkCsv(values: NetworkCostValues, needsPublicIpv4: boolean) {
+  const { costs } = calculateNetworkCosts(values, needsPublicIpv4);
+  if (!costs) return "";
+  const row = (name: string, cost: typeof costs.nat) =>
+    [name, cost.fixed.toFixed(2), cost.processing.toFixed(2), cost.total.toFixed(2)];
+  return [
+    ["Monthly Fargate networking estimates (USD)", "Hours and addresses", "Data processing", "Total"],
+    row("NAT gateways", costs.nat),
+    costs.endpoints ? row("Interface endpoints", costs.endpoints) : ["Interface endpoints", "Public IPv4 route required", "", "Unavailable"],
+    row("NAT and endpoints", costs.combined),
+    ["Break-even GB/month when keeping NAT", costs.breakEvenGb?.toFixed(2) ?? "No processing savings"],
+    ["Public IPv4 required", needsPublicIpv4 ? "Yes" : "No"],
+    ...linkFields.map(key => [networkCostFields[key].label, Number(values[key])]),
+    ["Excludes transfer fees and other AWS services and taxes. Assumes one endpoint processing tier."],
+  ].map(fields => fields.join(",")).join("\r\n");
+}
