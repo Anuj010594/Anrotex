@@ -135,3 +135,22 @@ it("keeps migration interest distinct from a confirmed submission", async () => 
   expect(events().at(-1)).toEqual(["event", "generate_lead", { form_name: "enquiry", service_interest: "AWS application migration" }]);
   expect(JSON.stringify(events())).not.toContain("private");
 });
+
+it("records the AWS assessment download only with consent", async () => {
+  const { setAnalyticsConsent, trackEvent } = await import("./analytics");
+  const { installContactTracking } = await import("./contact-tracking");
+  const stop = installContactTracking();
+  class Download {
+    closest() { return { dataset: { contactSource: "aws-sample-preview" }, hasAttribute: () => true, getAttribute: () => "/downloads/aws-review-sample.pdf" }; }
+  }
+  vi.stubGlobal("Element", Download);
+  const click = () => listeners.get("click")?.({ type: "click", button: 0, target: new Download() } as unknown as Event);
+  click();
+  expect(window.vaq).toBeUndefined();
+  setAnalyticsConsent("granted");
+  click();
+  expect(events().at(-1)).toEqual(["event", "assessment_download_click", { event_source: "aws-sample-preview" }]);
+  trackEvent("Enquiry Link Click");
+  expect(events().at(-1)?.[2]).toMatchObject({ last_resource: "aws_assessment" });
+  stop();
+});

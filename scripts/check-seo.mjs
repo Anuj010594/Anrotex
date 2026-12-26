@@ -287,7 +287,7 @@ for (const [slug, cloud] of [["azure-consulting", "azure"], ["google-cloud-consu
   assert(services.indexOf('href="/' + slug + '"') >= 0 && services.indexOf('href="/' + slug + '"') < services.indexOf('class="project-comparison"'));
 }
 const azureVM = await readFile("dist/blog/azure-vm-stopped-vs-deallocated/index.html", "utf8");
-for (const phrase of ["US$44.60", "US$8.60", "US$16.60", "PowerState/deallocated", 'href="/azure-consulting#cost-review"', 'href="/contact?cloud=azure&amp;focus=cost-review"']) {
+for (const phrase of ['id="azure-calculator"', 'id="vm-count"', 'download="azure-vm-costs.csv"', "Copy estimate link", "US$44.60", "US$8.60", "US$16.60", "PowerState/deallocated", 'href="/azure-consulting#cost-review"', 'href="/contact?cloud=azure&amp;focus=cost-review"']) {
   assert(azureVM.includes(phrase), "Missing Azure billing detail " + phrase);
 }
 const comparison = services.match(/<nav class="project-comparison"[^>]*>(.*?)<\/nav>/s)?.[1];
@@ -319,6 +319,12 @@ for (const [file, source] of [
   assert(link?.includes("download=") && link.includes(`data-contact-source="${source}"`), `Missing tracked workbook in guide opening: ${file}`);
 }
 const buyingGuide = await readFile("dist/blog/fixed-price-aws-cost-audit/index.html", "utf8");
+assert(buyingGuide.includes('id="review-fit"') && buyingGuide.includes('id="scope-resources"'), "Missing AWS review scope check");
+for (const html of [reviewPreview, buyingGuide, aws]) {
+  assert(html.includes('href="/downloads/aws-review-sample.pdf" download='), "Missing AWS review sample download");
+}
+const sample = await readFile("dist/downloads/aws-review-sample.pdf");
+assert(sample.subarray(0, 5).toString() === "%PDF-" && sample.equals(await readFile("public/downloads/aws-review-sample.pdf")), "Missing or changed AWS sample PDF");
 const buyerIntro = buyingGuide.match(/<header\b[^>]*>(.*?)<\/header>/s)?.[1]?.split('href="/contact?focus=aws-review"')[0];
 for (const detail of ["US$500", "20 agreed resources", "5 business days", 'href="/aws-review-preview"']) {
   assert(buyerIntro?.includes(detail), `Missing detail before the AWS enquiry: ${detail}`);

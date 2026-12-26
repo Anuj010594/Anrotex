@@ -2,6 +2,7 @@ import { useState } from "react";
 import { stoppedCosts, stoppedDefaults, stoppedFields, volumeRates, type StoppedField } from "@/lib/stopped-ec2-costs";
 import TrackedLink from "./TrackedLink";
 import "./cost-tools.css";
+import { createCalculatorTracker } from "@/lib/calculator-analytics";
 
 const money = (value: number) => "US$" + value.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
@@ -9,6 +10,14 @@ export default function StoppedEC2Calculator() {
   const [values, setValues] = useState(stoppedDefaults);
   const [type, setType] = useState<keyof typeof volumeRates>("gp3");
   const { costs, errors } = stoppedCosts(values);
+
+  const [trackUse] = useState(() => createCalculatorTracker("stopped-ec2-calculator"));
+  function update(next: typeof values, nextType = type) {
+    setValues(next);
+    setType(nextType);
+    const changed = nextType !== type || (Object.keys(values) as StoppedField[]).some(k => Number(next[k]) !== Number(values[k]));
+    trackUse(changed && !!stoppedCosts(next).costs);
+  }
 
   function field(key: StoppedField) {
     const { label, whole, max } = stoppedFields[key];
@@ -18,7 +27,7 @@ export default function StoppedEC2Calculator() {
       <input id={id} type="number" required inputMode={whole ? "numeric" : "decimal"} min={0} max={max}
         step={whole ? 1 : "any"} value={values[key]} aria-invalid={!!errors[key]}
         aria-describedby={errors[key] ? id + "-error" : undefined}
-        onChange={event => setValues({ ...values, [key]: event.target.value })} />
+        onChange={event => update({ ...values, [key]: event.target.value })} />
       {errors[key] && <span className="block text-sm text-red-800" id={id + "-error"}>{errors[key]}</span>}
     </div>;
   }
@@ -31,8 +40,7 @@ export default function StoppedEC2Calculator() {
         <label htmlFor="ec2-type">EBS volume type</label>
         <select id="ec2-type" value={type} onChange={event => {
           const next = event.target.value as keyof typeof volumeRates;
-          setType(next);
-          setValues({ ...values, volumeRate: volumeRates[next] });
+          update({ ...values, volumeRate: volumeRates[next] }, next);
         }}>
           <option value="gp3">gp3 · General Purpose SSD</option>
           <option value="gp2">gp2 · General Purpose SSD</option>

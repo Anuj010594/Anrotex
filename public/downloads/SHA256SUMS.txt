@@ -1,3 +1,4 @@
+2da0c9a57ea0850f1255058de738127ef5423cb8d9b7f73dc345c24dcf2a77c2  aws-review-sample.pdf
 9f7152da9774ad2376b1da0c885bc04f654833a000194ba1611e82d57397ca8b  aws-cost-review-worksheet.xlsx
 f7b5d36fc48131522039a64c5d7558aefe39012e10c8db417de7da2203a4a2a7  aws-ec2-cost-review-example.xlsx
 1114bca314d9f230945cc3928f295a9d2897965bda5e78d19396b8c391d3b849  cicd-release-checklist.txt

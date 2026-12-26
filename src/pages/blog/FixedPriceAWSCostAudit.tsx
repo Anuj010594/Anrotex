@@ -1,3 +1,4 @@
+import { SampleDownload, ReviewScopeCheck } from "@/components/AwsReviewSample";
 import InsightArticle from "@/components/InsightArticle";
 import SEO from "@/components/SEO";
 import TrackedLink from "@/components/TrackedLink";
@@ -7,9 +8,10 @@ import { STARTING_PROJECTS } from "@/lib/starting-projects";
 const path = "/blog/fixed-price-aws-cost-audit";
 const title = "Fixed-price AWS cost audits: what to check before you buy";
 const review = STARTING_PROJECTS[0];
-const description = `See what Anrotex’s ${review.price} AWS review covers for one workload and up to 20 resources. Preview a finding and compare scope, access and fees before you book.`;
+const description = `See what Anrotex’s ${review.price} AWS review covers for one workload and up to 20 resources. Download the sample assessment and check whether the scope fits.`;
 const toc = [
   { id: "fixed-price-review", label: "Who offers a fixed-price review?" },
+  { id: "review-fit", label: "Check if the US$500 review fits" },
   { id: "compare-scope", label: "Compare the scope" },
   { id: "useful-findings", label: "What useful findings look like" },
   { id: "access-and-inputs", label: "Access and information to prepare" },
@@ -19,18 +21,19 @@ const toc = [
 
 export default function FixedPriceAWSCostAudit() {
   return <>
-    <SEO title="Fixed-Price AWS Cost Audit: Scope & Pricing | Anrotex" description={description} path={path} type="article" structuredData={[
-      articleSchema({ headline: title, description, path, datePublished: "2026-11-23", dateModified: "2026-12-14", reviewed: false }),
+    <SEO title="US$500 AWS Review for One Workload | Sample Audit PDF" description={description} path={path} type="article" structuredData={[
+      articleSchema({ headline: title, description, path, datePublished: "2026-11-23", dateModified: "2026-12-26", reviewed: false }),
       breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Insights", path: "/blog" }, { name: "Fixed-price AWS cost audits", path }]),
     ]} />
     <InsightArticle eyebrow="Choosing an AWS review" title={title}
       description={`For ${review.price}, we review one AWS workload in one account and one primary region, covering up to 20 agreed resources. We deliver findings in ${review.days} business days after we agree on the scope and receive the access and information we need. Implementation costs extra.`}
-      introActions={
+      introActions={<>
         <TrackedLink to={review.evidence.path} eventName="Service Click" eventSource="fixed-price-audit-preview" className="mt-5 inline-flex min-h-11 items-center font-semibold text-brand-navy underline underline-offset-4">
           See a sample finding and action plan
         </TrackedLink>
-      }
-      published="23 November 2026" updated="14 December 2026" readTime="6 minute read" reviewed={false} toc={toc}
+        <SampleDownload source="aws-sample-audit-guide" />
+      </>}
+      published="23 November 2026" updated="26 December 2026" readTime="6 minute read" reviewed={false} toc={toc}
       ctaTitle="Start with one AWS workload." ctaDescription="Discuss a US$500 review of the cost, access and reliability questions affecting your workload." ctaHref="/contact?focus=aws-review" ctaLabel="Discuss an AWS review">
 
       <h2 id="fixed-price-review">Who offers a fixed-price cloud cost audit for AWS?</h2>
@@ -41,6 +44,8 @@ export default function FixedPriceAWSCostAudit() {
         <ul>{review.deliverables.map(item => <li key={item}>{item}</li>)}</ul>
         <p>Prices are in US dollars. Applicable taxes and cloud usage are additional. We agree the scope in writing before work starts.</p>
       </div>
+
+      <ReviewScopeCheck />
 
       <h2 id="compare-scope">Compare the scope before comparing the fee</h2>
       <p>Two proposals called an “AWS cost audit” can cover very different work. Use these questions to compare them on the same basis.</p>

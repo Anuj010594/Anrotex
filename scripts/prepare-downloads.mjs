@@ -3,6 +3,7 @@ import { lstat, readdir, readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 
 const files = [
+  "aws-review-sample.pdf",
   "aws-cost-review-worksheet.xlsx",
   "aws-ec2-cost-review-example.xlsx",
   "cicd-release-checklist.txt",

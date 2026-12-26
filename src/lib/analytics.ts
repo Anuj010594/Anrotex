@@ -32,6 +32,16 @@ let googleStarted = false;
 let page: { path: string; title: string } | undefined;
 let previousPage = "";
 
+// Keep attribution in memory only for the active, consented visit.
+let lastCalculator: string | undefined;
+let lastResource: "calculator" | "aws_assessment" | undefined;
+let lastActivity = 0;
+
+function clearResource() {
+  lastCalculator = undefined;
+  lastResource = undefined;
+}
+
 export function getAnalyticsConsent(): Consent {
   if (consentStorageUnavailable) return consent;
   try {
@@ -57,6 +67,7 @@ export function isAnalyticsExcluded() {
   if (mode === "on") excluded = false;
   const skip = excluded || !import.meta.env.PROD || !["www.anrotex.com", "anrotex.com"].includes(window.location.hostname);
   if (skip && GA4_CONFIGURED) (window as unknown as Record<string, unknown>)[`ga-disable-${GA4_ID}`] = true;
+  if (skip) clearResource();
   return skip;
 }
 
@@ -81,6 +92,19 @@ export function analyticsUrl(value: string) {
 
 function googleEvent(name: string, data: Record<string, AnalyticsValue>) {
   if (!googleStarted || getAnalyticsConsent() !== "granted" || isAnalyticsExcluded() || !window.gtag) return false;
+  const now = Date.now();
+  if (now - lastActivity >= 30 * 60 * 1000) clearResource();
+  lastActivity = now;
+  if (name === "calculator_use" && typeof data.event_source === "string") {
+    lastCalculator = data.event_source;
+    lastResource = "calculator";
+  } else if (name === "assessment_download_click") {
+    lastResource = "aws_assessment";
+  }
+  if (["enquiry_link_click", "form_start", "generate_lead"].includes(name)) {
+    if (lastCalculator) data.calculator_source = lastCalculator;
+    if (lastResource) data.last_resource = lastResource;
+  }
   window.gtag?.("event", name, data);
   return true;
 }
@@ -134,6 +158,7 @@ export function startGoogleAnalytics() {
 }
 
 export function setAnalyticsConsent(value: Exclude<Consent, null>) {
+  if (value !== "granted") clearResource();
   consent = value;
   try { window.localStorage.setItem(ANALYTICS_CONSENT_KEY, value); } catch { consentStorageUnavailable = true; }
   if (value === "granted") {
@@ -155,6 +180,7 @@ const googleEvents = new Map([
   ["Article Click", "article_click"],
   ["Case Study Click", "case_study_click"],
   ["Calculator Used", "calculator_use"],
+  ["Assessment Download Click", "assessment_download_click"],
   ["Enquiry Link Click", "enquiry_link_click"],
   ["Email Click", "email_click"],
   ["Phone Click", "phone_click"],
@@ -168,6 +194,8 @@ export function trackEvent(
   data?: Record<string, AnalyticsValue>,
 ) {
   if (isAnalyticsExcluded()) return;
+  if ((name === "Calculator Used" || name === "Assessment Download Click") &&
+    (!googleStarted || getAnalyticsConsent() !== "granted")) return false;
 
   if (!window.va) {
     window.va = (...args) => {

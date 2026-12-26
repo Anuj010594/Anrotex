@@ -267,8 +267,8 @@ it("connects calculator use to the existing AWS review enquiry events without cr
   expect(commands().filter(([type, name]) => type === "event" && name !== "page_view")).toEqual([
     ["event", "calculator_use", { event_source: "fargate-network-calculator" }],
     ["event", "service_click", { event_source: "fargate-calculator-review", link_url: "https://www.anrotex.com/contact?focus=aws-review" }],
-    ["event", "form_start", { form_name: "enquiry", service_interest: "AWS Infrastructure Review" }],
-    ["event", "generate_lead", { form_name: "enquiry", service_interest: "AWS Infrastructure Review" }],
+    ["event", "form_start", { form_name: "enquiry", service_interest: "AWS Infrastructure Review", last_resource: "calculator", calculator_source: "fargate-network-calculator" }],
+    ["event", "generate_lead", { form_name: "enquiry", service_interest: "AWS Infrastructure Review", last_resource: "calculator", calculator_source: "fargate-network-calculator" }],
   ]);
 });
 
@@ -284,3 +284,36 @@ it("does not repeatedly queue calculator activity when GA4 is unconfigured", asy
   expect(window.vaq).toBeUndefined();
   expect(commands()).toHaveLength(0);
 });
+
+it.each(["azure-vm-calculator", "cloud-run-calculator", "stopped-ec2-calculator"] as const)(
+  "attributes an enquiry to the valid change on %s only with consent", async source => {
+    const { setAnalyticsConsent, trackEvent, trackPageView } = await import("./analytics");
+    const { createCalculatorTracker } = await import("./calculator-analytics");
+    const record = createCalculatorTracker(source);
+    record(true);
+    expect(window.vaq).toBeUndefined();
+    setAnalyticsConsent("granted");
+    trackPageView("/blog/azure-vm-stopped-vs-deallocated", "Azure");
+    record(false);
+    expect(commands().filter(([, name]) => name === "calculator_use")).toHaveLength(0);
+    record(true);
+    record(true);
+    expect(commands().filter(([, name]) => name === "calculator_use")).toEqual([
+      ["event", "calculator_use", { event_source: source }],
+    ]);
+    trackEvent("Enquiry Link Click");
+    trackPageView("/contact", "Contact");
+    trackEvent("Lead Form Started");
+    trackEvent("Lead Form Submitted");
+    for (const event of ["enquiry_link_click", "form_start", "generate_lead"]) {
+      expect(commands().find(([, name]) => name === event)?.[2]).toMatchObject({
+        calculator_source: source, last_resource: "calculator",
+      });
+    }
+    setAnalyticsConsent("denied");
+    setAnalyticsConsent("granted");
+    trackPageView("/contact", "Contact");
+    trackEvent("Lead Form Started");
+    expect(commands().filter(([, name]) => name === "form_start").at(-1)?.[2]).not.toHaveProperty("calculator_source");
+  },
+);

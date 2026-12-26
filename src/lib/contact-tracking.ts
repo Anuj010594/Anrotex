@@ -28,7 +28,13 @@ export function installContactTracking() {
     if (event.type === "click" ? event.button !== 0 : event.button !== 1) return;
     if (!(event.target instanceof Element)) return;
     const link = event.target.closest<HTMLAnchorElement>("a[href]");
-    if (!link || link.hasAttribute("download")) return;
+    if (!link) return;
+    if (link.hasAttribute("download")) {
+      if (link.getAttribute("href") === "/downloads/aws-review-sample.pdf") {
+        trackEvent("Assessment Download Click", { source: link.dataset.contactSource });
+      }
+      return;
+    }
     const source = link.dataset.contactSource || (link.closest("footer") ? "footer-contact" : link.closest("nav,header,[aria-label='Main navigation']") ? "navigation-contact" : "page-contact");
     trackContactLink(link.getAttribute("href") ?? "", window.location.href, source);
   };

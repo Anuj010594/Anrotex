@@ -32,3 +32,10 @@
   .cost-summary div {display:flex; align-items:baseline; justify-content:space-between; gap:.5rem}
   .cost-summary strong {text-align:right; font-size:1rem; max-width:50%}
 }
+.cost-tool .cost-export {display:inline-flex; align-items:center; padding:.55rem .9rem; min-height:44px; border-radius:6px; background:#342a22; color:#fff3df; font-size:.92rem; font-weight:600; text-decoration:none}
+.cost-tool .cost-export:hover {background:#543829; color:white}
+.cost-tool .cost-lines div {flex-wrap:wrap; gap:.25rem .8rem}
+.cost-tool .cost-lines dd {margin-left:auto; text-align:right}
+.cost-fields > div {min-width:0}
+.cost-fields label {display:flex; flex-direction:column; justify-content:flex-end}
+.cost-fields {align-items:end}

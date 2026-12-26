@@ -3,6 +3,7 @@ import InsightArticle from "@/components/InsightArticle";
 import SEO from "@/components/SEO";
 import TrackedLink from "@/components/TrackedLink";
 import { articleSchema, breadcrumbSchema, SITE_URL } from "@/lib/seo";
+import { createCalculatorTracker } from "@/lib/calculator-analytics";
 import { estimateRun } from "@/lib/cloud-run-cost";
 
 const title = "What does one warm Cloud Run instance cost when traffic is quiet?";
@@ -17,24 +18,32 @@ const toc = [
 ];
 const price = (n: number) => "US$" + n.toFixed(2);
 
-function Calculator() {
-  const [hours, setHours] = useState("20");
-  const [requests, setRequests] = useState("100000");
-  const [cpu, setCpu] = useState(1);
-  const [memory, setMemory] = useState(0.5);
-  const error = hours === "" || !Number.isFinite(+hours) || +hours < 0 || +hours > 720
+function inputError({ hours, requests }: { hours: string; requests: string }) {
+  return hours === "" || !Number.isFinite(+hours) || +hours < 0 || +hours > 720
     ? "Enter a value from 0 to 720 hours."
     : requests === "" || !Number.isSafeInteger(+requests) || +requests < 0
       ? "Enter a whole number of requests, starting at zero." : "";
+}
+
+function Calculator() {
+  const [values, setValues] = useState({ hours: "20", requests: "100000", cpu: 1, memory: 0.5 });
+  const [trackUse] = useState(() => createCalculatorTracker("cloud-run-calculator"));
+  const { hours, requests, cpu, memory } = values;
+  function update<K extends keyof typeof values>(key: K, value: typeof values[K]) {
+    const next = { ...values, [key]: value };
+    setValues(next);
+    trackUse(!inputError(next) && Number(value) !== Number(values[key]));
+  }
+  const error = inputError(values);
   const cost = error ? null : estimateRun(+hours, +requests, cpu, memory);
   const field = "mt-2 block w-full rounded-md border border-brand-navy/40 bg-white px-3 py-3 text-brand-navy";
   return <div className="not-prose my-8 rounded-2xl border border-brand-navy/20 p-5 md:p-8">
     <fieldset className="grid min-w-0 gap-4 sm:grid-cols-2">
       <legend className="mb-5 text-lg font-semibold">Your 30-day workload in Iowa</legend>
-      <label>Active hours<input className={field} id="run-hours" type="number" min="0" max="720" step="any" value={hours} onChange={e => setHours(e.target.value)} /></label>
-      <label>Requests<input className={field} id="run-requests" type="number" min="0" step="1" value={requests} onChange={e => setRequests(e.target.value)} /></label>
-      <label>vCPU<select className={field} value={cpu} onChange={e => setCpu(+e.target.value)}>{[1,2].map(x => <option key={x}>{x}</option>)}</select></label>
-      <label>Memory in GiB<select className={field} value={memory} onChange={e => setMemory(+e.target.value)}>{[0.5,1,2].map(x => <option key={x}>{x}</option>)}</select></label>
+      <label>Active hours<input className={field} id="run-hours" type="number" min="0" max="720" step="any" value={hours} onChange={e => update("hours", e.target.value)} /></label>
+      <label>Requests<input className={field} id="run-requests" type="number" min="0" step="1" value={requests} onChange={e => update("requests", e.target.value)} /></label>
+      <label>vCPU<select className={field} value={cpu} onChange={e => update("cpu", +e.target.value)}>{[1,2].map(x => <option key={x}>{x}</option>)}</select></label>
+      <label>Memory in GiB<select className={field} value={memory} onChange={e => update("memory", +e.target.value)}>{[0.5,1,2].map(x => <option key={x}>{x}</option>)}</select></label>
     </fieldset>
     <div aria-live="polite" className="mt-6">
       {cost ? <>

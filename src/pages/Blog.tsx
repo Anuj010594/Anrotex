@@ -22,9 +22,10 @@ const posts = [
     topic: "Azure costs",
     problem: "Find out if a stopped virtual machine is still using paid capacity.",
     title: "Why am I still paying for a stopped Azure VM?",
-    description: "Check the power state and compare 30 days of compute, disk and public IP charges for a stopped and a deallocated VM.",
+    description: "Compare schedules for your Azure VMs. Enter your rates, check which charges continue and download your estimate.",
     link: "/blog/azure-vm-stopped-vs-deallocated",
     sections: [
+      { id: "azure-calculator", label: "Calculate Azure VM costs" },
       { id: "power-state", label: "Check the power state" },
       { id: "cost-example", label: "Compare 30 days of charges" },
     ],
@@ -91,6 +92,7 @@ const posts = [
     description: "Compare scope, fees, access and findings. See when Anrotex’s US$500 infrastructure review fits and when to scope a broader audit.",
     link: "/blog/fixed-price-aws-cost-audit",
     sections: [
+      { id: "review-fit", label: "Check whether the US$500 review fits" },
       { id: "compare-scope", label: "Compare audit scope and fees" },
       { id: "questions-before-booking", label: "Questions to ask before booking" },
     ],

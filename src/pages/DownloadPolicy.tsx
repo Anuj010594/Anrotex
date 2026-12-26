@@ -9,7 +9,7 @@ const downloads = checksumList.trim().split("\n").map((line) => {
 
 export default function DownloadPolicy() {
   return <PolicyPage title="Download terms and safe use" description="Check what a file does before running it. Use a separate test environment and protect your data and cloud access." path="/downloads-policy">
-    <p>Our downloads include sample code, workflows, checklists and worksheets. Sample code and workflow files are for learning and evaluation only, in a separate test environment. A successful test does not make a file safe for every computer or cloud account.</p>
+    <p>Our downloads include a sample assessment, code, workflows, checklists and worksheets. Sample code and workflow files are for learning and evaluation only, in a separate test environment. A successful test does not make a file safe for every computer or cloud account.</p>
     <p>The <Link to="/terms-of-use#code-permission">website terms</Link> explain permission to use and modify our code. Any separate licence included with a file also applies.</p>
 
     <h2>Before running downloaded code</h2>
