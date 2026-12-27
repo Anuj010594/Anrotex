@@ -4,16 +4,16 @@ import Footer from "@/components/Footer";
 import ServiceHero from "@/components/ServiceHero";
 import SEO from "@/components/SEO";
 import TrackedLink from "@/components/TrackedLink";
-import { breadcrumbSchema, serviceSchema } from "@/lib/seo";
+import { breadcrumbSchema, projectOffer, serviceSchema } from "@/lib/seo";
 import { STARTING_PROJECTS } from "@/lib/starting-projects";
 
 const [, , foundation] = STARTING_PROJECTS;
-const description = `Terraform AWS setup for one containerized application on ECS Fargate. ${foundation.price} for staging and production configuration, checks, documentation and handover.`;
+const description = `Anrotex imports existing AWS resources into Terraform by quote or builds a new ECS Fargate setup for ${foundation.price}. See the checks before approval.`;
 const faqs = [
   ["What kind of application fits this project?", "A stateless HTTP application with a working container image and health endpoint. Stateless means the application does not rely on files stored inside a running container to retain customer data. We confirm the application's dependencies before agreeing the scope."],
   ["Can our application connect to an existing database?", "Tell us which database and other services the application uses, where they run and how it connects to them. We review those dependencies before confirming fit. Creating a database, moving data or changing an existing database is outside the foundation's fixed scope."],
   ["Does the foundation include Kubernetes or several AWS accounts?", "The fixed-price foundation uses ECS Fargate in one AWS account and region. Kubernetes, EKS, multiple accounts and multiple regions need a separate design and quote."],
-  ["Can you bring our existing AWS resources into Terraform?", "That needs a separate scope. This foundation creates new infrastructure. Importing existing resources requires a review of ownership, dependencies and the risk of changing running services."],
+  ["What do you need to quote a Terraform import?", "Tell us which AWS services you use, how many accounts and regions are involved and whether another tool already manages the resources. A short description is enough. Please leave out credentials and Terraform state files."],
   ["Does the price include AWS running costs?", "No. We prepare a running-cost estimate and agree a budget before provisioning. AWS usage, applicable taxes and third-party licenses are additional to the project fee. Actual usage can differ from the estimate."],
   ["Will you move our live traffic or build a deployment pipeline?", "Live traffic cutover and CI/CD pipeline creation are separate projects. This engagement validates the supplied application in staging and provisions the agreed production infrastructure after approval."],
   ["Who owns the Terraform code and access afterwards?", "Your team receives the project configuration and operating instructions. Handover covers the remote state location, access, environment settings and how to review a proposed change before applying it. Ongoing operations need a separate agreement."],
@@ -22,13 +22,33 @@ const faqs = [
 export default function TerraformAWS() {
   return (
     <>
-      <SEO title="Terraform AWS Setup & Consulting | Anrotex" description={description} path="/terraform-aws" structuredData={[
-        serviceSchema({ name: foundation.name, description, path: "/terraform-aws", serviceType: "Terraform AWS infrastructure setup" }),
+      <SEO title="Terraform AWS Setup & Existing Resource Imports | Anrotex" description={description} path="/terraform-aws" structuredData={[
+        serviceSchema({ name: "Terraform consulting for AWS", description, path: "/terraform-aws", serviceType: "Terraform AWS infrastructure setup and resource imports" }),
+        { "@context": "https://schema.org", ...projectOffer(foundation) },
         breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Services", path: "/services" }, { name: "Terraform AWS setup", path: "/terraform-aws" }]),
       ]} />
       <Navbar />
       <main id="main-content" tabIndex={-1} className="service-studio-page text-brand-navy">
         <ServiceHero service="terraform" />
+        <section id="terraform-import" aria-labelledby="import-heading" className="scroll-mt-28 px-6 py-16">
+          <div className="container grid gap-10 lg:grid-cols-[1.1fr_1fr]">
+            <div>
+              <h2 id="import-heading" className="max-w-xl text-3xl font-bold tracking-tight md:text-4xl">Can we move existing AWS resources into Terraform without rebuilding them?</h2>
+              <p className="mt-5 max-w-2xl leading-relaxed text-brand-teal">Yes, if the resource supports import. Anrotex writes Terraform code to match what’s already running. Importing tells Terraform which AWS resource that code manages. It does not require moving application data or switching traffic.</p>
+              <p className="mt-4 max-w-2xl leading-relaxed text-brand-teal">We quote imports separately from the <a href="#terraform-foundation" className="font-semibold underline underline-offset-4">{foundation.price} foundation for new applications</a>. Tell us which services you want to manage and how your team changes them today.</p>
+              <TrackedLink to="/contact?cloud=aws&focus=terraform" eventSource="terraform-import" className="mt-6 inline-flex items-center gap-2 font-bold underline underline-offset-4">Request a Terraform import quote <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" /></TrackedLink>
+            </div>
+            <div>
+              <h3 className="text-2xl font-bold">What we check before and after import</h3>
+              <ol className="mt-5 list-decimal space-y-4 pl-5 leading-relaxed text-brand-teal">
+                <li>We check who manages each resource and what depends on it. We agree who can update Terraform’s record of these resources, called state.</li>
+                <li>We review the plan together. If importing an existing load balancer would also replace it or change a setting, we stop and resolve the difference before asking for approval.</li>
+                <li>After approval, we import the agreed resources and run the plan again to check for unexpected changes. You get the code, the plan and instructions for reviewing the next change.</li>
+              </ol>
+              <p className="mt-5 leading-relaxed"><a href="https://developer.hashicorp.com/terraform/language/import/single-resource" className="font-semibold underline underline-offset-4">Read the Terraform import instructions</a> or <TrackedLink to="/blog/terraform-aws-console-changes#read-the-plan" eventName="Article Click" eventSource="terraform-import-plan" className="font-semibold underline underline-offset-4">see how a manual AWS change appears in a plan</TrackedLink>.</p>
+            </div>
+          </div>
+        </section>
         <section id="terraform-foundation" aria-labelledby="foundation-heading" className="service-scope-section scroll-mt-24 px-6 pb-20">
           <div className="container grid gap-10 lg:grid-cols-[1.1fr_1fr]">
             <div>
@@ -48,7 +68,7 @@ export default function TerraformAWS() {
         </section>
         <section aria-labelledby="aws-environments" className="border-y border-brand-navy/10 bg-brand-stone/40 px-6 py-20">
           <div className="container">
-            <h2 id="aws-environments" className="text-3xl font-bold tracking-tight md:text-4xl">One application. Two environments. A clear path to change.</h2>
+            <h2 id="aws-environments" className="text-3xl font-bold tracking-tight md:text-4xl">How staging and production work on ECS Fargate</h2>
             <p className="mt-5 max-w-3xl leading-relaxed text-brand-teal">ECS Fargate runs your application containers without a server fleet for your team to manage. Terraform defines the network, application services and permissions. We agree capacity, access and expected costs before creating resources.</p>
             <figure className="mt-9 rounded-3xl border border-brand-navy/15 bg-brand-off-white p-6 md:p-8">
               <div className="grid gap-6 md:grid-cols-2">

@@ -283,6 +283,15 @@ assert(services.includes('id="starting-projects"'), "Missing starting-projects d
 for (const [slug, cloud] of [["azure-consulting", "azure"], ["google-cloud-consulting", "gcp"]]) {
   const page = await readFile("dist/" + slug + "/index.html", "utf8");
   assert(page.includes('"@type":"Service"') && page.includes('href="/contact?cloud=' + cloud + '"'));
+  const review = page.match(/<section id="cost-review"[^>]*>(.*?)<\/section>/s)?.[1];
+  const [calculator, ...amounts] = cloud === "azure"
+    ? ["/blog/azure-vm-stopped-vs-deallocated#azure-calculator", "44.60", "16.60", "8.60"]
+    : ["/blog/cloud-run-minimum-instances-cost#calculator", "1.86", "11.31", "9.45"];
+  assert(page.includes('href="#cost-review"') && review?.includes(`href="${calculator}"`), `${slug}: missing cost comparison or calculator`);
+  assert(amounts.every(amount => review.includes(`<dd>US$${amount}</dd>`)), `${slug}: check the monthly estimates`);
+  const enquiry = `/contact?cloud=${cloud}&focus=cost-review`;
+  assert(review.includes(`href="${escapeHtml(enquiry)}"`), `${slug}: missing cost review enquiry`);
+  assert.match((await render(enquiry)).html, /<option[^>]*selected=""[^>]*>Reduce cloud costs<\/option>/);
   assert(!page.includes("US$1,500") && !page.includes("US$500"), "Prevent AWS prices on provider pages");
   assert(services.indexOf('href="/' + slug + '"') >= 0 && services.indexOf('href="/' + slug + '"') < services.indexOf('class="project-comparison"'));
 }
@@ -364,6 +373,18 @@ for (const focus of ["aws-review", "cicd-setup", "terraform-foundation"]) {
 }
 const agency = await readFile("dist/solutions/index.html", "utf8");
 const terraform = await readFile("dist/terraform-aws/index.html", "utf8");
+for (const [page, focus] of [[aws, "aws-review"], [terraform, "terraform-foundation"]]) {
+  const expected = catalog.itemListElement.find(item => item.url.endsWith("#" + focus));
+  const offer = [...page.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>(.*?)<\/script>/gs)]
+    .map(([, json]) => JSON.parse(json)).find(schema => schema["@type"] === "Offer");
+  assert.deepEqual(offer, { "@context": "https://schema.org", ...expected }, `${focus}: offer differs from Services`);
+  assert(page.includes(escapeHtml(offer.itemOffered.description)), `${focus}: show the scope beside the price`);
+  assert(page.includes(`href="/contact?focus=${focus}"`), `${focus}: missing enquiry`);
+}
+assert(aws.includes('href="/aws-review-preview#cost-finding"') && aws.includes('href="#choose-aws-review"'));
+const importEnquiry = "/contact?cloud=aws&focus=terraform";
+assert(terraform.includes('href="#terraform-import"') && terraform.includes(`href="${escapeHtml(importEnquiry)}"`));
+assert.match((await render(importEnquiry)).html, /<option[^>]*selected=""[^>]*>Terraform infrastructure<\/option>/);
 const ecsGuide = await readFile("dist/blog/ecs-fargate-task-keeps-stopping/index.html", "utf8");
 assert.match(ecsGuide, /<title[^>]*>[^<]*Essential container in task exited/, "Keep the exact error in the ECS title");
 assert(ecsGuide.indexOf('id="other-causes"') > 0 && ecsGuide.indexOf('id="other-causes"') < ecsGuide.indexOf('id="try-the-failure"'), "Show the ECS lookup before the startup exercise");

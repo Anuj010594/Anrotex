@@ -72,13 +72,8 @@ export const websiteSchema: JsonLd = {
   inLanguage: "en",
 };
 
-export const projectCatalogSchema: JsonLd = {
-  "@context": "https://schema.org",
-  "@type": "OfferCatalog",
-  "@id": `${SITE_URL}/services#project-catalog`,
-  name: "Anrotex cloud engineering projects",
-  url: `${SITE_URL}/services#starting-projects`,
-  itemListElement: STARTING_PROJECTS.map(project => ({
+export function projectOffer(project: (typeof STARTING_PROJECTS)[number]): JsonLd {
+  return {
     "@type": "Offer",
     "@id": `${SITE_URL}/services#${project.focus}-offer`,
     name: project.name,
@@ -96,7 +91,16 @@ export const projectCatalogSchema: JsonLd = {
       termsOfService: `${SITE_URL}/services#pricing-terms`,
       areaServed: SERVICE_COUNTRIES.map(name => ({ "@type": "Country", name })),
     },
-  })),
+  };
+}
+
+export const projectCatalogSchema: JsonLd = {
+  "@context": "https://schema.org",
+  "@type": "OfferCatalog",
+  "@id": `${SITE_URL}/services#project-catalog`,
+  name: "Anrotex cloud engineering projects",
+  url: `${SITE_URL}/services#starting-projects`,
+  itemListElement: STARTING_PROJECTS.map(projectOffer),
 };
 
 export function breadcrumbSchema(items: Array<{ name: string; path: string }>): JsonLd {

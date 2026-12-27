@@ -5,7 +5,7 @@ import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
 import SEO from "@/components/SEO";
 import TrackedLink from "@/components/TrackedLink";
-import { breadcrumbSchema, serviceSchema } from "@/lib/seo";
+import { breadcrumbSchema, projectOffer, serviceSchema } from "@/lib/seo";
 import { STARTING_PROJECTS } from "@/lib/starting-projects";
 
 const [awsReview] = STARTING_PROJECTS;
@@ -142,7 +142,7 @@ const faqs = [
   {
     question: "How long does the audit take?",
     answer:
-      "A focused audit typically takes 3–7 business days after the required access and context are available. Larger multi-account estates are scoped separately before work begins.",
+      "The US$500 review takes five business days once we have the agreed access and information. For a wider audit, we confirm the delivery date with your quote.",
   },
   {
     question: "What happens after the audit?",
@@ -155,17 +155,18 @@ export default function AwsCostOptimization() {
   return (
     <>
       <SEO
-        title="AWS Cost Optimization Services & Reviews | Anrotex"
-        description="Compare a US$500 AWS infrastructure review for one workload with an account-wide cost audit. See what we check, what you receive and how to get started."
+        title="AWS Cost Optimization & US$500 Infrastructure Review | Anrotex"
+        description="Anrotex reviews one AWS workload for US$500 in 5 business days. See a sample assessment or request a quote for an account-wide cost audit."
         path="/aws-cost-optimization"
         structuredData={[
           serviceSchema({
-            name: "AWS Cost Optimization Audit",
+            name: "AWS cost optimization and infrastructure reviews",
             description:
               "Review one AWS workload for US$500 or request a separate quote for an account-wide audit of compute, storage, network costs and commitments.",
             path: "/aws-cost-optimization",
-            serviceType: "AWS cost optimization audit",
+            serviceType: "AWS infrastructure reviews and cost optimization audits",
           }),
+          { "@context": "https://schema.org", ...projectOffer(awsReview) },
           breadcrumbSchema([
             { name: "Home", path: "/" },
             { name: "Services", path: "/services" },
@@ -181,12 +182,12 @@ export default function AwsCostOptimization() {
         <div className="service-studio-inner service-resource-links"><TrackedLink to="/blog/reduce-aws-costs#why-bill-increased" eventName="Article Click" eventSource="aws-audit-hero">Find why your AWS bill grew</TrackedLink><TrackedLink to="/blog/reduce-aws-costs#worksheet" eventName="Article Click" eventSource="aws-audit-worksheet">Get the free cost-review worksheet</TrackedLink><TrackedLink to="/blog/ecs-fargate-nat-gateway-vpc-endpoints#cost-calculator" eventName="Article Click" eventSource="aws-audit-network-calculator">Calculate NAT gateway and VPC endpoint costs</TrackedLink></div>
         <section aria-labelledby="choose-aws-review" className="border-y border-brand-navy/10 bg-brand-stone px-6 py-14">
           <div className="container">
-            <h2 id="choose-aws-review" className="text-3xl font-bold">Which AWS review fits your team?</h2>
+            <h2 id="choose-aws-review" className="scroll-mt-28 text-3xl font-bold">Do we need a fixed-price AWS review or a wider cost audit?</h2>
             <div className="mt-8 grid gap-8 md:grid-cols-2">
               <article>
-                <h3 className="text-xl font-bold">US$500 infrastructure review for one workload</h3>
-                <p className="mt-3 leading-relaxed text-brand-teal">Choose the {awsReview.price} infrastructure review for up to 20 agreed resources in one account and region. It covers cost, access and reliability, with findings and a walkthrough in {awsReview.days} business days after the agreed inputs are ready.</p>
-                <TrackedLink to="/aws-review-preview" eventName="Service Click" eventSource="aws-review-choice-preview" className="mt-4 inline-block font-bold underline underline-offset-4">See what the review delivers</TrackedLink>
+                <h3 className="text-xl font-bold">One application is getting more expensive</h3>
+                <p className="mt-3 leading-relaxed text-brand-teal">Choose the {awsReview.price} review if you can name the workload. In our sample assessment, three smaller EC2 instances would cost US$175.20 less per month at the example rates. Before resizing, the team needs to check peak demand and whether two instances could cope if one failed.</p>
+                <TrackedLink to="/aws-review-preview#cost-finding" eventName="Service Click" eventSource="aws-review-choice-preview" className="mt-4 inline-block font-bold underline underline-offset-4">See the EC2 calculation and safety checks</TrackedLink>
               </article>
               <article>
                 <h3 className="text-xl font-bold">Account-wide AWS cost audit</h3>
@@ -194,7 +195,7 @@ export default function AwsCostOptimization() {
                 <TrackedLink to="/contact?focus=aws-audit" eventSource="aws-broader-audit-choice" className="mt-4 inline-block font-bold underline underline-offset-4">Discuss a broader AWS cost audit</TrackedLink>
               </article>
             </div>
-            <p className="mt-7 text-sm leading-relaxed text-brand-teal">Both reviews provide recommendations. Your team can make the changes, or we can agree a separate implementation project.</p>
+            <p className="mt-7 text-sm leading-relaxed text-brand-teal">Both reviews use read-only access or agreed exports. Your team decides which changes to make. We quote implementation separately.</p>
           </div>
         </section>
         <section id={awsReview.focus} aria-labelledby="aws-review-heading" className="service-scope-section scroll-mt-28 bg-brand-mint px-6 py-16 md:py-20">
@@ -205,7 +206,7 @@ export default function AwsCostOptimization() {
               <p className="mt-5 text-3xl font-bold text-brand-navy">{awsReview.price}<span className="ml-2 text-base font-normal">one-time fee</span></p>
               <p className="mt-3 font-semibold text-brand-navy">{awsReview.days} business days after scope, access and inputs are agreed.</p>
               <p className="mt-5 leading-relaxed text-brand-navy">{awsReview.scope}</p>
-              <p className="mt-4 leading-relaxed text-brand-navy">For a broader cost audit across workloads or accounts, we agree a separate scope and price.</p>
+              <p className="mt-4 leading-relaxed text-brand-navy">To get started, tell us which application you run, where it runs and what changed on the bill. Please leave out credentials and customer data.</p>
               <TrackedLink to={`/contact?focus=${awsReview.focus}`} eventSource="aws-audit-review-enquiry" className="mt-7 inline-flex items-center gap-2 rounded-full bg-brand-navy px-6 py-3.5 font-bold text-brand-off-white transition hover:bg-brand-teal">
                 {awsReview.action}<ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
               </TrackedLink>

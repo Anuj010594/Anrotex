@@ -8,7 +8,12 @@
 .cloud-intro > div p { margin-block:1.75rem; max-width:45ch }
 .cloud-scope { align-items:start; border-top:1px solid #a7978080 }
 .cloud-scope p:first-child { margin-top:0 }
-.cloud-scope a:not(.studio-button),.cloud-consulting nav a { text-decoration:underline; text-underline-offset:4px; color:#68391e }
+.cloud-actions { display:flex; flex-wrap:wrap; align-items:center; gap:1rem 1.5rem }
+.cloud-actions a:not(.studio-button),.cloud-scope a:not(.studio-button),.cloud-consulting nav a { text-decoration:underline; text-underline-offset:4px; color:#68391e }
+.cloud-estimate { margin-top:1.4rem; border-top:1px solid #a7978080 }
+.cloud-estimate div { display:flex; align-items:baseline; justify-content:space-between; gap:1rem; padding:.85rem 0; border-bottom:1px solid #a7978080 }
+.cloud-estimate dd { font-weight:600; font-variant-numeric:tabular-nums; color:#68391e; white-space:nowrap }
+.cloud-scope .cloud-assumptions { font-size:.925rem; max-width:65ch; margin-top:.8rem }
 .cloud-scope article + article { margin-top:2rem; padding-top:2rem; border-top:1px solid #a7978070 }
 .cloud-console { background:#24211d; color:#fff3df; border:1px solid #50483d; padding:clamp(1rem,3vw,3rem); border-radius:1.25rem; box-shadow:0 20px 40px #53341020 }
 .cloud-console figcaption { font-weight:600; display:flex; gap:.6rem; align-items:baseline; flex-wrap:wrap; justify-content:space-between }

@@ -14,7 +14,17 @@ type CloudPage = {
   path: string;
   description: string;
   introduction: string;
-  services: [string, string, string?, string?, "cost-review"?][];
+  services: [string, string, string?, string?][];
+  review: {
+    question: string;
+    answer: string;
+    scope: string;
+    comparison: [string, number][];
+    assumptions: string;
+    decision: string;
+    calculator: string;
+    link: string;
+  };
   example: string;
   source: string;
   sourceLabel: string;
@@ -50,9 +60,9 @@ function ReleaseExample({ cloud }: Pick<CloudPage, "cloud">) {
 }
 
 export default function CloudConsulting(props: CloudPage) {
-  const { cloud, path, name, description, services } = props;
+  const { cloud, path, name, description, services, review } = props;
   const label = cloud === "azure" ? "Azure" : name;
-  const title = name + " Consulting Services";
+  const title = cloud === "azure" ? "Azure Consulting & Cost Optimization" : "Google Cloud Consulting & Cloud Run Cost Reviews";
   const destination = "/contact?cloud=" + cloud;
   const ask = (position: string) => <TrackedLink to={destination} eventSource={cloud + "-" + position} className="studio-button">Discuss your {label} project<span><ArrowUpRightIcon size={19} aria-hidden="true" /></span></TrackedLink>;
   return <>
@@ -64,21 +74,41 @@ export default function CloudConsulting(props: CloudPage) {
     <main id="main-content" tabIndex={-1} className="cloud-consulting site-container">
       <nav aria-label="Breadcrumb"><Link to="/">Home</Link> / <Link to="/services">Services</Link> / {name}</nav>
       <div className="cloud-intro">
-        <div><h1>{label} consulting for product teams and agencies</h1><p>{props.introduction}</p>{ask("opening")}</div>
+        <div>
+          <h1>{label} consulting for product teams and agencies</h1>
+          <p>{props.introduction}</p>
+          <div className="cloud-actions">{ask("opening")}<a href="#cost-review">{cloud === "azure" ? "Investigate an Azure bill" : "Compare Cloud Run costs"}</a></div>
+        </div>
         <ReleaseExample cloud={cloud} />
       </div>
+      <section id="cost-review" aria-labelledby="cost-question" className="cloud-scope scroll-mt-28">
+        <div>
+          <h2 id="cost-question">{review.question}</h2>
+          <p>{review.answer}</p>
+          <p>{review.scope}</p>
+          <TrackedLink to={destination + "&focus=cost-review"} eventSource={cloud + "-cost-review"}>Discuss your {label} cost review</TrackedLink>
+        </div>
+        <div>
+          <h3>One {cloud === "azure" ? "Azure VM" : "Cloud Run service"} over 30 days</h3>
+          <dl className="cloud-estimate">
+            {review.comparison.map(([option, cost]) => <div key={option}><dt>{option}</dt><dd>{"US$" + cost.toFixed(2)}</dd></div>)}
+          </dl>
+          <p className="cloud-assumptions">{review.assumptions}</p>
+          <p>{review.decision}</p>
+          <TrackedLink to={review.calculator} eventSource={cloud + "-scope"} eventName="Article Click">{review.link}</TrackedLink>
+        </div>
+      </section>
       <section className="cloud-scope">
         <h2>What happens if a release fails?</h2>
         <div><p>{props.example}</p><p>Changing the live version won’t undo database writes. We check those separately before a release.</p><a href={props.source}>{props.sourceLabel}</a></div>
       </section>
       <section className="cloud-scope">
-        <h2>How we can help</h2>
-        <div>{services.map(([heading, text, href, link, focus]) => (
-          <article key={heading} id={focus} className="scroll-mt-28">
+        <h2>What else can we do for your {label} project?</h2>
+        <div>{services.map(([heading, text, href, link]) => (
+          <article key={heading}>
             <h3>{heading}</h3>
             <p>{text}</p>
             {href && <TrackedLink to={href} eventSource={cloud + "-scope"} eventName={href.startsWith("/blog") ? "Article Click" : "Service Click"}>{link}</TrackedLink>}
-            {focus && <p><TrackedLink to={destination + "&focus=" + focus} eventSource={cloud + "-cost-review"}>Discuss your {label} cost review</TrackedLink></p>}
           </article>
         ))}</div>
       </section>

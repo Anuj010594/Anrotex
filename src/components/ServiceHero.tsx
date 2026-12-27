@@ -3,15 +3,18 @@ import { Helmet } from "react-helmet";
 import { Link } from "react-router-dom";
 import { ArrowDownIcon, ArrowUpRightIcon } from "@phosphor-icons/react";
 import TrackedLink from "./TrackedLink";
+import { STARTING_PROJECTS } from "@/lib/starting-projects";
+
+const [review, , foundation] = STARTING_PROJECTS;
 
 const pages = {
   aws: {
     alt: "Three connected metal modules of different sizes represent a comparison of AWS capacity.",
     label: "AWS cost optimization", image: "aws", number: "01",
     title: "AWS cost optimization and infrastructure reviews",
-    description: "Review one workload for US$500 or ask us to trace costs across your AWS accounts. We’ll show you what drives the bill and how to test each change.",
-    action: "Discuss a wider audit", focus: "aws-audit", scope: "aws-review", scopeLabel: "See the US$500 review",
-    note: "Read-only discovery. Scope and price agreed before work starts.",
+    description: `Anrotex offers a fixed-price AWS Infrastructure Review for ${review.price}. We check cost, access and reliability for one workload and walk you through what to fix first.`,
+    action: review.action, focus: review.focus, scope: "choose-aws-review", scopeLabel: "Compare review options",
+    note: `Up to 20 resources in one account and one primary region. Allow ${review.days} business days once we have the agreed access and information.`,
     stages: [
       ["Understand the spend", "Compare billing and resource use with the workload your application actually serves."],
       ["Check the tradeoffs", "Weigh potential savings against performance, recovery capacity and existing commitments."],
@@ -33,14 +36,14 @@ const pages = {
   },
   terraform: {
     alt: "Two matching modules represent staging and production built from the same Terraform foundation.",
-    label: "Terraform AWS foundation", image: "terraform", number: "03",
-    title: "Build it once. Know how to rebuild it.",
-    description: "AWS infrastructure defined in Terraform, tested with your application and handed over with instructions your engineers can use.",
-    action: "Discuss your AWS setup", focus: "terraform-foundation", scope: "terraform-foundation", scopeLabel: "See the US$3,000 foundation",
-    note: "One application. Staging and production configuration. Your code.",
+    label: "Terraform consulting", image: "terraform", number: "03",
+    title: "Terraform for new and existing AWS infrastructure",
+    description: `For ${foundation.price}, Anrotex sets up staging and production for one application on ECS Fargate. Already running on AWS? We quote separately to import existing resources into Terraform.`,
+    action: "Discuss a new setup", focus: foundation.focus, scope: "terraform-import", scopeLabel: "Import existing resources",
+    note: `The new setup takes ${foundation.days} business days once we have the agreed access and inputs.`,
     stages: [
       ["Agree the foundation", "Choose the network, access rules, capacity and running-cost budget for your application."],
-      ["Build & check staging", "Create the Terraform configuration and test the supplied container image in staging."],
+      ["Test staging", "Create the Terraform configuration and test the supplied container image in staging."],
       ["Prepare production", "Provision after approval and hand over the configuration. Moving live traffic is agreed separately."],
     ],
   },
@@ -152,7 +155,7 @@ export default function ServiceHero({ service, children }: { service: keyof type
   const page = pages[service];
   const [stage, setStage] = useState(0);
   const stageId = `service-${service}-stage`;
-  const enquirySource = service === "aws" ? "aws-audit-hero" : service === "preview" ? "aws-review-preview-intro" : `${service}-hero`;
+  const enquirySource = service === "aws" ? "aws-review-hero" : service === "preview" ? "aws-review-preview-intro" : `${service}-hero`;
   const image = (service === "services" ? ["aws", "cicd", "terraform"][stage] : page.image) as keyof typeof diagrams;
   const imageSrc = `/images/studio/service-${image}.webp`;
   const imageSrcSet = `/images/studio/service-${image}-small.webp 750w, ${imageSrc} 1350w`;
@@ -173,7 +176,7 @@ export default function ServiceHero({ service, children }: { service: keyof type
           <div className="service-opening">
             <div className="service-opening-copy">
               <p className="service-eyebrow">{page.label}</p>
-              <h1 className={service === "aws" || service === "kubernetes" ? "service-long-title" : undefined}>{page.title}</h1>
+              <h1 className={service === "aws" || service === "kubernetes" || service === "terraform" ? "service-long-title" : undefined}>{page.title}</h1>
               <p className="service-introduction">{page.description}</p>
               {children}
               <div className="service-opening-actions">
